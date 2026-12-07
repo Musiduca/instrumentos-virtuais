@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="gl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Omnichord virtual · A Guía Musical</title>
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box}
+html{background:#fff}
+body{margin:0;font:16px/1.4 'Trebuchet MS',Arial,sans-serif;color:#374e41;background:#fff}
+.page{width:min(1100px,100%);margin:0 auto;padding:15px 15px 30px}
+.head{display:flex;align-items:center;gap:13px;padding:7px 4px 16px}
+.head svg{width:98px;height:75px;flex:none}
+h1{margin:0;font-size:clamp(26px,3.2vw,38px);color:#3c6b50;letter-spacing:-.025em}
+.subtitle{margin:3px 0 0;color:#62766a;font-size:14px}
+.lab{position:relative;padding:clamp(13px,2vw,22px);border-radius:26px 23px 28px 24px;border:3px solid #cedfc9;box-shadow:5px 6px 0 #edf0e8;background:#fffefa;overflow:hidden}
+.lab:before{content:'';position:absolute;inset:0;pointer-events:none;opacity:.22;background:
+ linear-gradient(112deg,transparent 10%,#fda9ae 11%,transparent 13%),
+ repeating-linear-gradient(161deg,transparent 0 75px,#f9ca5f 78px 82px,transparent 89px 160px),
+ repeating-linear-gradient(21deg,transparent 0 100px,#8cccbf 102px 107px,transparent 112px 215px);}
+.lab>*{position:relative;z-index:1}
+.toolbar{display:flex;gap:9px 15px;flex-wrap:wrap;align-items:end;margin-bottom:16px;padding:12px 13px;border-radius:15px;background:rgba(255,255,255,.89);border:1.5px solid #e5e9db}
+.field{display:flex;flex-direction:column;gap:3px;font-size:12px;color:#4f6656;font-weight:bold}
+.field select,.field input,.button{min-height:39px;border:1.7px solid #a9c7ae;border-radius:11px;background:#fff;color:#355a41;font:700 14px 'Trebuchet MS',Arial,sans-serif;padding:8px 10px}
+.field select{min-width:134px}
+.field input[type=number]{width:72px;text-align:center;font-variant-numeric:tabular-nums}
+.field input[type=range]{width:90px;accent-color:#6ea581;padding:0;min-height:38px}
+.button{background:#eaf4e2;cursor:pointer;box-shadow:2px 2px 0 #dbe8d4}
+.button:hover,.root:hover,.quality:hover{filter:brightness(.97)}
+.button:active,.root:active,.quality:active{transform:translateY(1px)}
+.button.primary{background:#d9efc7;border-color:#8fb780}
+.button.playing{background:#ffe1dc;border-color:#db9a95;color:#963d3d}
+.button.recording{background:#fbced2;border-color:#da8492;color:#8e3541}
+.button:disabled{opacity:.5;cursor:not-allowed}
+.instrument{display:grid;grid-template-columns:minmax(250px,.9fr) minmax(300px,1.1fr);gap:13px}
+.panel{border:2px solid #dce4d3;border-radius:19px;padding:15px;background:rgba(255,255,255,.92);min-width:0}
+.panel h2{margin:0 0 4px;font-size:18px;color:#355f48}
+.hint{color:#6a7a6a;font-size:12px;margin:0 0 11px}
+.roots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.root,.quality{border:2px solid var(--edge,#c0c9bb);background:var(--bg,#fff);min-height:45px;border-radius:12px 10px 13px 11px;color:#354e42;font:800 15px 'Trebuchet MS',Arial,sans-serif;cursor:pointer;position:relative;box-shadow:2px 3px 0 #e8e9df}
+.root.selected,.quality.selected{outline:3px solid #476d64;outline-offset:1px;box-shadow:inset 0 2px 0 #ffffffa0}
+.root small{font-size:10px;display:block;line-height:1}
+.qualities{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:13px}
+.quality{font-size:12px;min-height:42px;background:#f2e9fa;border-color:#dfc8ef}
+.quality.selected{background:#e5d8f6}
+.chord-chip{margin-top:12px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;min-height:54px;padding:9px 12px;background:#f0f7e9;border-radius:12px}
+.chord-name{font-size:23px;font-weight:900;color:#375f49}
+.notes{font-size:12px;font-weight:800;color:#526a57}
+.strum-wrap{position:relative;overflow:hidden;min-height:370px;border:3px solid #d1a6d7;border-radius:21px 18px 23px 19px;background:#f7eff9;box-shadow:inset 0 0 0 5px #fff9ff}
+.strum-wrap:before{content:'';position:absolute;inset:0;pointer-events:none;opacity:.55;background:repeating-linear-gradient(-10deg,transparent 0 38px,#fff8fe 39px 49px,transparent 51px 90px),radial-gradient(ellipse at 20% 30%,#f3dbfc,transparent 65%)}
+.strum{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;touch-action:none;user-select:none;padding:18px 14px 14px;height:345px;cursor:ew-resize}
+.string{position:relative;border:0;border-radius:15px;background:rgba(255,255,255,.5);min-width:0;box-shadow:1px 1px 0 #ffffffb5}
+.string:before{content:'';position:absolute;left:50%;top:10px;bottom:10px;width:3px;border-radius:8px;transform:translateX(-50%);background:linear-gradient(#a37bb2,#f7e3a4 40%,#b57b9a);box-shadow:1px 0 2px #c29ba7}
+.string:nth-child(3n+2):before{width:4px}
+.string.hit{background:#fbe2c4;box-shadow:inset 0 0 0 2px #db9f64}
+.string.hit:before{background:#e3802e;box-shadow:0 0 7px #f9be71}
+.plate-label{position:absolute;bottom:7px;left:0;right:0;text-align:center;font-size:12px;color:#6a467a;font-weight:bold;pointer-events:none;background:rgba(255,255,255,.73);padding:4px 10px}
+.strum-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 9px;flex-wrap:wrap}
+.strum-button{background:#f3e1f9;border-color:#ce9de2;color:#6c497d}
+.footer{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:12px 0 0}
+.status{margin:0;color:#58725f;font-size:12px;flex:1}
+.help{margin-top:13px;border:1.5px solid #dbe5d6;background:rgba(255,255,255,.94);border-radius:13px;padding:2px 13px}
+.help summary{cursor:pointer;font-weight:bold;padding:10px 0;color:#4e6e57;font-size:13px}
+.help p{margin:5px 0 11px;color:#62746a;font-size:13px}
+.small-note{font-size:11px;margin:12px 0 0;color:#6c7d70}
+button:focus-visible,select:focus-visible,input:focus-visible,.strum:focus-visible{outline:3px solid #487dba;outline-offset:2px}
+@media(max-width:750px){.instrument{grid-template-columns:1fr}.strum-wrap{min-height:290px}.strum{height:275px}.head svg{width:72px;height:59px}.panel{padding:12px}}
+@media(max-width:450px){.page{padding:9px 8px 22px}.lab{padding:10px}.toolbar{gap:6px 9px;padding:10px}.field select{min-width:117px}.root{min-height:43px}.qualities{gap:4px}.quality{font-size:11px}.strum{padding:12px 9px}.strum-wrap{border-width:2px}}
+</style>
+<style id="agm-touch-protection-v1">
+/* A Guía Musical: protección fronte á pulsación prolongada. */
+body, body * {-webkit-touch-callout:none; -webkit-user-select:none; user-select:none;}
+body input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=button]):not([type=submit]), body textarea, body [contenteditable]:not([contenteditable=false]), body [contenteditable]:not([contenteditable=false]) * {-webkit-user-select:text; user-select:text; -webkit-touch-callout:default;}
+body img, body svg {-webkit-user-drag:none;}
+</style>
+</head>
+<body>
+<main class="page" id="agm-omnichord">
+ <header class="head">
+  <svg viewBox="0 0 120 86" role="img" aria-label="Omnichord debuxado con ceras">
+   <path d="M12 13 Q4 18 8 31 L14 73 Q16 81 27 79 L108 73 Q116 70 111 57 L104 13 Q101 7 93 9Z" fill="#faf0fc" stroke="#8256b3" stroke-width="5" stroke-linejoin="round"/>
+   <path d="M16 17 Q7 16 13 29 L19 69 Q21 76 28 74 L105 68" fill="none" stroke="#cfa1dc" stroke-width="3" stroke-linecap="round"/>
+   <g fill="#f49eaf" stroke="#9f6178" stroke-width="2"><circle cx="24" cy="28" r="8"/><circle cx="24" cy="49" r="8"/><circle cx="42" cy="28" r="8"/><circle cx="42" cy="49" r="8"/></g>
+   <g stroke="#c49b6f" stroke-width="2.1" stroke-linecap="round"><path d="M62 20L67 64M70 18L75 64M78 18L83 63M86 17L91 62M94 17L99 62"/></g>
+   <path d="M6 6l7 4M108 79l6 4M57 3l-3 7" stroke="#ffbb42" stroke-width="4" stroke-linecap="round"/>
+  </svg>
+  <div><h1>O noso Omnichord</h1><p class="subtitle">Escolle un acorde e rasguea a arpa electrónica.</p></div>
+ </header>
+ <section class="lab" aria-label="Omnichord virtual">
+  <div class="toolbar">
+   <label class="field">Timbre<select id="tone"><option value="harp">Arpa electrónica</option><option value="strings">Cordas sintéticas</option><option value="bells">Campás suaves</option></select></label>
+   <label class="field">Ritmo<select id="rhythm"><option value="none">Sen ritmo</option><option value="pop">Pop · 4/4</option><option value="waltz">Vals · 3/4</option><option value="funk">Funk · 4/4</option><option value="bossa">Bossa · 4/4</option></select></label>
+   <label class="field">Tempo · BPM<input id="bpm" type="number" min="50" max="180" value="100" step="1" inputmode="numeric"></label>
+   <label class="field">Volume<input id="volume" type="range" min="0" max="100" value="68"></label>
+   <button class="button primary" id="play" type="button" aria-pressed="false">▶ Acompañar</button>
+   <button class="button" id="record" type="button" aria-pressed="false">● Gravar</button>
+  </div>
+  <div class="instrument">
+   <section class="panel" aria-label="Acordes"><h2>1. Escolle un acorde</h2><p class="hint">Preme nunha nota e escolle Maior, Menor, 7 ou Sus4.</p>
+    <div class="roots" id="roots"></div>
+    <div class="qualities" id="qualities"></div>
+    <div class="chord-chip"><span class="chord-name" id="chord">Do maior</span><span class="notes" id="notes">Do · Mi · Sol</span></div>
+   </section>
+   <section class="panel" aria-label="Arpa electrónica">
+    <div class="strum-top"><div><h2>2. Toca a arpa</h2><p class="hint">Desliza o dedo ou o rato polas cordas.</p></div><button class="button strum-button" type="button" id="strum-all">♫ Rasguear</button></div>
+    <div class="strum-wrap"><div class="strum" id="strum" tabindex="0" role="group" aria-label="Arpa táctil de doce cordas"></div><span class="plate-label">Desliza aquí para facer soar o acorde</span></div>
+   </section>
+  </div>
+  <div class="footer"><p class="status" id="status" role="status" aria-live="polite">Preparado para tocar.</p><button class="button" type="button" id="stop">Parar todos os sons</button></div>
+  <details class="help"><summary>Como tocar e usar os acordes</summary><p>Escolle a nota (Do, Re, Mi...) e o tipo de acorde. Pasa o dedo ou o rato polas cordas da arpa. Tamén podes tocar coa barra espazadora para rasguear. As teclas A–S–D–F–G–H–J seleccionan Do–Re–Mi–Fa–Sol–La–Si; as teclas 1–4 escollen Maior, Menor, 7 e Sus4. O acompañamento é independente da arpa: selecciona un ritmo e preme «Acompañar».</p></details>
+  <details class="help"><summary>Sobre os sons e o instrumento</summary><p>Instrumento virtual inspirado no funcionamento dos Omnichord electrónicos: unha man escolle acordes e a outra rasguea a superficie táctil. Os sons créanse no navegador por síntese electrónica; non precisan descargas nin arquivos externos. As gravacións de audio, cando o navegador o permite, descárganse como ficheiro de son.</p></details>
+ </section>
+ <p class="small-note">A Guía Musical · Instrumento educativo de creación propia, inspirado nunha familia de instrumentos electrónicos.</p>
+</main>
+<style id="agm-common-recorder-css">
+#agm-common-recorder{box-sizing:border-box;flex:0 0 100%;grid-column:1/-1;width:100%;max-width:980px;margin:12px auto;padding:10px 12px;border:2px solid #c9dfc1;border-radius:14px;background:#f4faef;color:#304d3c;font:14px/1.35 Arial,sans-serif;touch-action:manipulation;user-select:none;position:relative}
+#agm-common-recorder .agm-rec-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px}
+#agm-common-recorder #agm-rec-clock{font-variant-numeric:tabular-nums;font-weight:bold}
+#agm-common-recorder .agm-rec-buttons{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+#agm-common-recorder button{appearance:none;box-sizing:border-box;min-height:40px;padding:7px 12px;border:1px solid #8eae88;border-radius:10px;background:#fff;color:#304d3c;font:bold 14px/1.2 Arial,sans-serif;cursor:pointer;touch-action:manipulation;white-space:normal;box-shadow:none}
+#agm-common-recorder button:disabled{opacity:.47;cursor:default}
+#agm-common-recorder #agm-rec-start{background:#fce2e1;border-color:#d19a99;color:#803d3a}
+#agm-common-recorder #agm-rec-start[aria-pressed=true]{background:#e8a29e;color:#702d29}
+#agm-common-recorder #agm-rec-mp3{background:#dcefd4}
+#agm-common-recorder audio{width:100%;max-width:450px;margin-top:8px}
+#agm-common-recorder [hidden],.agm-legacy-rec{display:none!important}
+#agm-common-recorder p{font:12px/1.4 Arial,sans-serif;color:#506657;margin:8px 0 0;min-height:17px}
+#agm-common-recorder .agm-legacy-toggle{font:11px/1.3 Arial,sans-serif;min-height:24px;padding:2px 6px;margin-top:5px;border:0;background:transparent;text-decoration:underline;color:#536d58;box-shadow:none}
+</style>
+<script id="agm-common-recorder-script">
+window.AGMInstrumentName="Omnichord";window.AGMOldRecordingSelectors="#record";
+(function(){
+'use strict';
+if(window.AGMRecorder)return;
+const contexts=new Map(), limit=300;
+let mode='idle',capture=null,blocks=[],frames=0,rate=44100,peak=0,wavURL='',mp3=null,serial=0,worker=null,ui=null;
+const title=document.title||'Instrumento';
+const name=(window.AGMInstrumentName||title).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-zA-Z0-9]+/g,'-').replace(/^-|-$/g,'')||'instrumento';
+function status(s){if(ui)ui.status.textContent=s;}
+function refresh(){if(!ui)return;const busy=mode==='recording'||mode==='stopping',has=frames>0;ui.start.disabled=busy||mode==='encoding';ui.stop.disabled=mode!=='recording';ui.listen.disabled=busy||!has;ui.mp3.disabled=busy||!has||mode==='encoding';ui.clear.disabled=busy||(!has&&mode!=='encoding');ui.wav.disabled=busy||!has;ui.start.setAttribute('aria-pressed',String(busy));ui.clock.textContent=String(Math.floor(frames/rate/60)).padStart(2,'0')+':'+String(Math.floor(frames/rate)%60).padStart(2,'0');}
+function attach(ctx,entry){if(mode!=='recording'||capture||ctx.state==='closed')return;try{
+ const mix=ctx.createGain(),proc=ctx.createScriptProcessor(4096,2,2),mute=ctx.createGain();mute.gain.value=0;
+ mix.connect(proc);proc.connect(mute);mute.connect(ctx.destination);
+ capture={ctx,entry,mix,proc,mute,connected:new Set()};rate=ctx.sampleRate;
+ for(const source of entry.sources)connectTap(source);
+ proc.onaudioprocess=function(e){if(!capture||capture.proc!==proc||(mode!=='recording'&&mode!=='stopping'))return;
+ const input=e.inputBuffer,l=input.getChannelData(0),r=input.numberOfChannels>1?input.getChannelData(1):l;
+ const n=Math.min(l.length,Math.max(0,Math.floor(limit*rate)-frames));if(n<=0)return;
+ const left=new Int16Array(n),right=new Int16Array(n);for(let i=0;i<n;i++){let a=Math.max(-1,Math.min(1,l[i])),b=Math.max(-1,Math.min(1,r[i]));peak=Math.max(peak,Math.abs(a),Math.abs(b));left[i]=a<0?a*32768:a*32767;right[i]=b<0?b*32768:b*32767;}
+ blocks.push({left,right});frames+=n;refresh();if(mode==='recording'&&frames>=limit*rate)finish('Límite de 5 minutos alcanzado.');};
+ status('Gravando o son do instrumento…');
+ }catch(e){cleanup();mode='idle';status('Non se puido iniciar a gravación neste navegador.');refresh();}}
+function connectTap(source){if(!capture||capture.connected.has(source))return;source.connect(capture.mix);capture.connected.add(source);}
+// Preserves the original connection and return value; taps only live output, never offline rendering.
+function connect(source,ctx){const result=source.connect(ctx.destination);let entry=contexts.get(ctx);if(!entry){entry={sources:new Set()};contexts.set(ctx,entry);}entry.sources.add(source);if(mode==='recording'){if(!capture)attach(ctx,entry);if(capture&&capture.ctx===ctx)connectTap(source);}return result;}
+window.AGMRecorder={connect};
+function cleanup(){if(!capture)return;const c=capture;capture=null;c.proc.onaudioprocess=null;for(const n of c.connected){try{n.disconnect(c.mix);}catch(e){}}for(const n of [c.mix,c.proc,c.mute]){try{n.disconnect();}catch(e){}}}
+function reset(){serial++;if(worker){worker.terminate();worker=null;}if(ui){ui.player.pause();ui.player.removeAttribute('src');ui.player.load();ui.player.hidden=true;ui.listen.textContent='Escoitar';ui.wav.hidden=true;}if(wavURL){URL.revokeObjectURL(wavURL);wavURL='';}blocks=[];frames=0;peak=0;mp3=null;}
+function start(){if(mode==='recording'||mode==='stopping'||mode==='encoding')return;if(frames&&!confirm('Queres substituír a gravación anterior?'))return;reset();mode='recording';status('Preparado: toca o instrumento para comezar.');let live=[...contexts].reverse().find(([c])=>c.state==='running')||[...contexts].reverse().find(([c])=>c.state!=='closed');if(live){attach(...live);if(live[0].state==='suspended')live[0].resume().catch(()=>{});}refresh();}
+function finish(note){if(mode!=='recording'&&mode!=='stopping')return;cleanup();mode=frames?'ready':'idle';if(frames){status(peak<.0001?'Non se detectou son. Podes escoitar ou repetir.':(note||'Gravación lista. Podes escoitala ou descargala.'));}else status('Non se gravou audio. Toca o instrumento e volve probar.');refresh();}
+function stop(){if(mode!=='recording')return;mode='stopping';refresh();const id=serial;setTimeout(()=>{if(serial===id&&mode==='stopping')finish();},capture?Math.ceil(4096/rate*1000)+25:0);}
+function wav(){const buf=new ArrayBuffer(44+frames*4),d=new DataView(buf);const str=(p,s)=>{for(let i=0;i<s.length;i++)d.setUint8(p+i,s.charCodeAt(i));};str(0,'RIFF');d.setUint32(4,36+frames*4,true);str(8,'WAVE');str(12,'fmt ');d.setUint32(16,16,true);d.setUint16(20,1,true);d.setUint16(22,2,true);d.setUint32(24,rate,true);d.setUint32(28,rate*4,true);d.setUint16(32,4,true);d.setUint16(34,16,true);str(36,'data');d.setUint32(40,frames*4,true);let pos=44;for(const b of blocks){for(let i=0;i<b.left.length;i++){d.setInt16(pos,b.left[i],true);d.setInt16(pos+2,b.right[i],true);pos+=4;}}return new Blob([buf],{type:'audio/wav'});}
+function listen(){if(!frames)return;if(!ui.player.paused){ui.player.pause();return;}if(!wavURL){wavURL=URL.createObjectURL(wav());ui.player.src=wavURL;}ui.player.hidden=false;ui.player.play().catch(()=>status('Preme no reprodutor para escoitar.'));}
+function download(blob,ext){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='AGM-'+name+'-'+new Date().toISOString().slice(0,10)+'.'+ext;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);}
+function encode(){if(!frames||mode==='encoding')return;if(mp3){download(mp3,'mp3');return;}mode='encoding';refresh();status('Preparando MP3…');const id=serial;
+const workerSource=`self.onmessage=function(e){try{let last;for(const url of [e.data.localEncoder,'https://cdnjs.cloudflare.com/ajax/libs/lamejs/1.2.1/lame.min.js','https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js','https://cdn.jsdelivr.net/npm/beacon-lamejs@1.2.1-hotfix-2/lame.min.js'].filter(Boolean)){try{importScripts(url);if(typeof lamejs!=='undefined'&&lamejs.Mp3Encoder){new lamejs.Mp3Encoder(2,44100,128);break;}}catch(err){last=err;}}if(typeof lamejs==='undefined'||!lamejs.Mp3Encoder)throw last||Error('encoder');const {blocks,rate}=e.data;let sr=rate;const valid=[8000,11025,12000,16000,22050,24000,32000,44100,48000];if(!valid.includes(sr)){sr=44100;const n=blocks.reduce((a,b)=>a+b.left.length,0),l=new Int16Array(n),r=new Int16Array(n);let p=0;for(const b of blocks){l.set(b.left,p);r.set(b.right,p);p+=b.left.length;}const outN=Math.max(1,Math.round(n*sr/rate)),L=new Int16Array(outN),R=new Int16Array(outN);for(let i=0;i<outN;i++){const j=Math.min(n-1,i*rate/sr),k=Math.floor(j),f=j-k;L[i]=l[k]*(1-f)+l[Math.min(n-1,k+1)]*f;R[i]=r[k]*(1-f)+r[Math.min(n-1,k+1)]*f;}blocks.splice(0,blocks.length,{left:L,right:R});}const enc=new lamejs.Mp3Encoder(2,sr,128),parts=[];let count=0;for(const b of blocks){for(let i=0;i<b.left.length;i+=1152){const data=enc.encodeBuffer(b.left.subarray(i,i+1152),b.right.subarray(i,i+1152));if(data.length)parts.push(new Uint8Array(data));}if(++count%30===0)self.postMessage({progress:Math.round(count/blocks.length*100)});}const end=enc.flush();if(end.length)parts.push(new Uint8Array(end));const blob=new Blob(parts,{type:'audio/mpeg'});if(!blob.size)throw Error('empty');self.postMessage({blob});}catch(e){self.postMessage({error:String(e)});}};`;
+ function fail(){if(serial!==id||mode!=='encoding')return;if(worker){worker.terminate();worker=null;}mode='ready';ui.wav.hidden=false;status('Non foi posible cargar o codificador MP3. Podes descargar o WAV ou volver intentar.');refresh();}
+ try{const u=URL.createObjectURL(new Blob([workerSource],{type:'text/javascript'}));worker=new Worker(u);URL.revokeObjectURL(u);worker.onmessage=e=>{if(serial!==id||mode!=='encoding')return;if(e.data.error){fail();return;}if(e.data.blob){mp3=e.data.blob;worker.terminate();worker=null;mode='ready';refresh();status('MP3 preparado. Se non se descarga, preme de novo.');download(mp3,'mp3');}else if(e.data.progress!==undefined)status('Codificando MP3: '+e.data.progress+' %');};worker.onerror=fail;worker.postMessage({blocks,rate,localEncoder:/^https?:$/.test(location.protocol)?new URL('lame.min.js',location.href).href:null});setTimeout(()=>{if(serial===id&&mode==='encoding')fail();},180000);}catch(e){fail();}}
+function mount(){if(document.getElementById('agm-common-recorder'))return;const section=document.createElement('section');section.id='agm-common-recorder';section.setAttribute('aria-label','Gravación de audio');section.innerHTML='<div class="agm-rec-head"><strong>Gravación de audio</strong><span id="agm-rec-clock" aria-label="Tempo gravado">00:00</span></div><div class="agm-rec-buttons"><button type="button" id="agm-rec-start">Gravar</button><button type="button" id="agm-rec-stop" disabled>Deter</button><button type="button" id="agm-rec-listen" disabled>Escoitar</button><button type="button" id="agm-rec-mp3" disabled>Descargar MP3</button><button type="button" id="agm-rec-clear" disabled>Borrar</button><button type="button" id="agm-rec-wav" hidden disabled>Descargar WAV</button></div><audio id="agm-rec-player" controls hidden preload="none"></audio><p id="agm-rec-status" role="status" aria-live="polite">Grava o son do instrumento (ata 5 minutos).</p>';
+ const legacy=[...document.querySelectorAll(window.AGMOldRecordingSelectors||'[data-agm-never-match]')];for(const el of legacy)el.classList.add('agm-legacy-rec');
+ const first=legacy.find(el=>el.tagName==='BUTTON'), group=first&&first.parentElement;
+ // Put the shared bar adjacent to the existing recording controls, not on the musical surface.
+ if(group&&group!==document.body&&group.parentNode){group.insertAdjacentElement('afterend',section);}else{const main=document.querySelector('main')||document.body;main.appendChild(section);}
+ const $=s=>section.querySelector('#agm-rec-'+s);ui={start:$('start'),stop:$('stop'),listen:$('listen'),mp3:$('mp3'),clear:$('clear'),wav:$('wav'),clock:$('clock'),status:$('status'),player:$('player')};
+ ui.start.onclick=start;ui.stop.onclick=stop;ui.listen.onclick=listen;ui.mp3.onclick=encode;ui.wav.onclick=()=>download(wav(),'wav');ui.clear.onclick=()=>{reset();mode='idle';status('Gravación borrada.');refresh();};ui.player.onplay=()=>{ui.listen.textContent='Pausar';};ui.player.onpause=ui.player.onended=()=>{ui.listen.textContent='Escoitar';};
+ if(legacy.length){const toggle=document.createElement('button');toggle.type='button';toggle.className='agm-legacy-toggle';toggle.textContent='Controis de gravación orixinais';toggle.setAttribute('aria-expanded','false');toggle.onclick=()=>{const show=toggle.getAttribute('aria-expanded')==='false';toggle.setAttribute('aria-expanded',String(show));for(const el of legacy)el.classList.toggle('agm-legacy-rec',!show);};section.appendChild(toggle);}refresh();}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();
+})();
+
+</script>
+<script>
+(()=>{
+'use strict';
+const root=document.getElementById('agm-omnichord'); if(!root||root.dataset.started)return;root.dataset.started='1';
+const $=id=>root.querySelector('#'+id);
+const roots=[
+ {id:0,n:'Do',key:'A',color:'#f9d9d9',edge:'#db9999'},
+ {id:1,n:'Do♯',color:'#efecf0',edge:'#c8b9ca'},
+ {id:2,n:'Re',key:'S',color:'#ffe3c3',edge:'#e9b67c'},
+ {id:3,n:'Mi♭',color:'#efecf0',edge:'#c8b9ca'},
+ {id:4,n:'Mi',key:'D',color:'#fff0b0',edge:'#dfc66a'},
+ {id:5,n:'Fa',key:'F',color:'#dcf1cf',edge:'#9fc68d'},
+ {id:6,n:'Fa♯',color:'#efecf0',edge:'#c8b9ca'},
+ {id:7,n:'Sol',key:'G',color:'#d7eefc',edge:'#93c7dc'},
+ {id:8,n:'Sol♯',color:'#efecf0',edge:'#c8b9ca'},
+ {id:9,n:'La',key:'H',color:'#dbe8ff',edge:'#7ea5df'},
+ {id:10,n:'Si♭',color:'#efecf0',edge:'#c8b9ca'},
+ {id:11,n:'Si',key:'J',color:'#f9dcef',edge:'#dea4c6'}];
+const qualities=[{id:'major',n:'Maior',suffix:'',intervals:[0,4,7]},{id:'minor',n:'Menor',suffix:'m',intervals:[0,3,7]},{id:'seven',n:'7',suffix:'7',intervals:[0,4,7,10]},{id:'sus',n:'Sus4',suffix:'sus4',intervals:[0,5,7]}];
+const noteNames=['Do','Do♯','Re','Mi♭','Mi','Fa','Fa♯','Sol','Sol♯','La','Si♭','Si'];
+let r=0,q='major',audio=null,master=null,comp=null,recDest=null,recorder=null,recParts=[],recUrl=null,playing=false,sched=null,beat=0,nextTime=0,visual=[],raf=null,voices=new Set(),lastIdx=-1,pointerDown=false;
+const strumCells=[];
+function say(s){$('status').textContent=s;}
+function currentQuality(){return qualities.find(x=>x.id===q)}
+function intervals(){return currentQuality().intervals}
+function notes(){return intervals().map(n=>noteNames[(r+n)%12])}
+function drawChord(){
+ $('chord').textContent=roots[r].n+' '+currentQuality().n.toLowerCase();$('notes').textContent=notes().join(' · ');
+ root.querySelectorAll('.root').forEach(b=>b.classList.toggle('selected',+b.dataset.note===r));
+ root.querySelectorAll('.quality').forEach(b=>b.classList.toggle('selected',b.dataset.quality===q));
+}
+function build(){
+ roots.forEach(t=>{const b=document.createElement('button');b.type='button';b.className='root';b.dataset.note=t.id;b.style.setProperty('--bg',t.color);b.style.setProperty('--edge',t.edge);b.setAttribute('aria-label','Acorde de '+t.n);b.innerHTML=t.n+(t.key?'<small>'+t.key+'</small>':'');b.onclick=()=>{r=t.id;drawChord();playChord(0.22);};$('roots').append(b)});
+ qualities.forEach((t,i)=>{const b=document.createElement('button');b.type='button';b.className='quality';b.dataset.quality=t.id;b.innerHTML=t.n+'<small style="display:block;font-size:10px">'+(i+1)+'</small>';b.onclick=()=>{q=t.id;drawChord();playChord(.20);};$('qualities').append(b)});
+ for(let i=0;i<12;i++){const b=document.createElement('div');b.className='string';b.dataset.index=i;b.setAttribute('aria-hidden','true');$('strum').append(b);strumCells.push(b);}
+ drawChord();
+}
+async function ensureAudio(){
+ try{
+  if(!audio){const AC=window.AudioContext||window.webkitAudioContext;if(!AC){say('Este navegador non permite o audio.');return false}audio=new AC();master=audio.createGain();master.gain.value=Number($('volume').value)/100*0.82;comp=audio.createDynamicsCompressor();comp.threshold.value=-17;comp.knee.value=15;comp.ratio.value=3;master.connect(comp);window.AGMRecorder.connect(comp,audio);
+   if(audio.createMediaStreamDestination){recDest=audio.createMediaStreamDestination();comp.connect(recDest);}}
+  if(audio.state==='suspended')await audio.resume();
+  return true;
+ }catch(e){say('Non se puido iniciar o audio. Proba cun clic na arpa.');return false;}
+}
+function freq(midi){return 440*Math.pow(2,(midi-69)/12)}
+function pitches(){const iv=intervals(),res=[];for(let i=0;i<12;i++){let oct=Math.floor(i/iv.length);res.push(60+r+12*oct+iv[i%iv.length]);}return res;}
+function tone(midi,at,kind,volume=1){if(!audio)return;const f=freq(midi),duration=kind==='bells'?2.8:kind==='strings'?2.5:1.55;
+ const g=audio.createGain();g.gain.setValueAtTime(.0001,at);g.gain.exponentialRampToValueAtTime(.11*volume,at+.01);g.gain.exponentialRampToValueAtTime(.0001,at+duration);g.connect(master);
+ const partials=kind==='bells'?[[1,'sine',1],[2.01,'sine',.17],[3.92,'sine',.075]]:kind==='strings'?[[1,'triangle',.75],[2,'sawtooth',.18],[.999,'sine',.22]]:[[1,'sine',1],[2,'triangle',.26],[3.01,'sine',.12]];
+ for(const [ratio,wave,mix] of partials){const osc=audio.createOscillator(),gain=audio.createGain();osc.type=wave;osc.frequency.value=f*ratio;gain.gain.value=mix;osc.connect(gain);gain.connect(g);osc.start(at);osc.stop(at+duration+.04);voices.add(osc);osc.onended=()=>{voices.delete(osc);try{osc.disconnect();gain.disconnect()}catch(e){}};}
+}
+function pluck(i,at){if(!audio)return;const nn=pitches()[i];tone(nn,at,$('tone').value,.95);const el=strumCells[i];if(!el)return;const delay=Math.max(0,(at-audio.currentTime)*1000);setTimeout(()=>{el.classList.add('hit');setTimeout(()=>el.classList.remove('hit'),190)},delay)}
+async function strumAll(){if(!await ensureAudio())return;const at=audio.currentTime+.025;for(let i=0;i<12;i++)pluck(i,at+i*.047)}
+async function playChord(v=.2){if(!await ensureAudio())return;const at=audio.currentTime+.02;[0,1,2].forEach((i)=>tone(60+r+intervals()[i%intervals().length],at+i*.032,$('tone').value,v));}
+function drum(kind,at,v=.6){if(!audio)return;
+ const gain=audio.createGain();gain.connect(master);
+ if(kind==='kick'){const o=audio.createOscillator();o.type='sine';o.frequency.setValueAtTime(147,at);o.frequency.exponentialRampToValueAtTime(48,at+.18);gain.gain.setValueAtTime(.18*v,at);gain.gain.exponentialRampToValueAtTime(.0001,at+.29);o.connect(gain);o.start(at);o.stop(at+.31);}
+ else{const len=kind==='hat'?.08:.19,b=audio.createBuffer(1,Math.floor(audio.sampleRate*len),audio.sampleRate),d=b.getChannelData(0);for(let j=0;j<d.length;j++)d[j]=Math.random()*2-1;
+  const src=audio.createBufferSource(),filt=audio.createBiquadFilter();src.buffer=b;filt.type='highpass';filt.frequency.value=kind==='hat'?6000:1150;gain.gain.setValueAtTime((kind==='hat'?.055:.105)*v,at);gain.gain.exponentialRampToValueAtTime(.0001,at+len);src.connect(filt);filt.connect(gain);src.start(at);src.stop(at+len+.01);}
+}
+function harmony(at,v=.16){const iv=intervals();for(let i=0;i<iv.length;i++){tone(48+r+iv[i],at+i*.024,$('tone').value,v)}}
+function bass(at,v=.6){tone(36+r,at,'harp',.34*v)}
+function rhythmBeat(b,at){const mode=$('rhythm').value,per=mode==='waltz'?3:4,p=60/Number($('bpm').value||100);
+ if(mode==='none')return;
+ if(mode==='waltz'){if(b===0){drum('kick',at,.8);bass(at,.45)}else{drum('snare',at,.25);harmony(at,.09)}drum('hat',at,.27);}
+ if(mode==='pop'){if(b===0||b===2){drum('kick',at,.9);bass(at,.55)}else drum('snare',at,.7);drum('hat',at,.39);drum('hat',at+p/2,.24);if(b===0||b===2)harmony(at,.13);}
+ if(mode==='funk'){if(b===0||b===2){drum('kick',at,.94);bass(at,.6)}if(b===1||b===3)drum('snare',at,.68);drum('hat',at,.4);drum('hat',at+p/2,.32);if(b===2)bass(at+p*.65,.38);if(b===1||b===3)harmony(at+p*.5,.12);}
+ if(mode==='bossa'){if(b===0||b===2){drum('kick',at,.55);bass(at,.5)}if(b===1||b===3)drum('snare',at,.25);drum('hat',at,.28);drum('hat',at+p*.5,.32);if(b===0||b===2)harmony(at+.15,.14);}
+ visual.push({at,beat:b,per});
+}
+function tick(){if(!playing||!audio)return;const mode=$('rhythm').value,per=mode==='waltz'?3:4,p=60/Number($('bpm').value||100);
+ while(nextTime<audio.currentTime+.12){rhythmBeat(beat,nextTime);beat=(beat+1)%per;nextTime+=p;}}
+function anim(){if(!playing||!audio)return;while(visual.length&&visual[0].at<=audio.currentTime+.01){const item=visual.shift();say('Compás '+(item.beat+1)+'/'+item.per+' · '+roots[r].n+' '+currentQuality().n)}raf=requestAnimationFrame(anim)}
+async function startRhythm(){if($('rhythm').value==='none'){say('Escolle primeiro un ritmo.');return;}if(!await ensureAudio())return;playing=true;nextTime=audio.currentTime+.07;beat=0;visual=[];tick();sched=setInterval(tick,25);anim();$('play').textContent='■ Deter ritmo';$('play').classList.add('playing');$('play').setAttribute('aria-pressed','true');}
+function stopRhythm(){playing=false;clearInterval(sched);sched=null;cancelAnimationFrame(raf);visual=[];$('play').textContent='▶ Acompañar';$('play').classList.remove('playing');$('play').setAttribute('aria-pressed','false');say('Acompañamento detido.');}
+function stopAll(){stopRhythm();voices.forEach(o=>{try{o.stop()}catch(e){}});voices.clear();}
+function pointerIndex(evt){const box=$('strum').getBoundingClientRect(),x=Math.max(0,Math.min(box.width-1,evt.clientX-box.left));return Math.min(11,Math.floor(x/box.width*12));}
+async function touchStart(evt){evt.preventDefault();if(!await ensureAudio())return;pointerDown=true;lastIdx=-1;try{$('strum').setPointerCapture(evt.pointerId)}catch(e){}const idx=pointerIndex(evt);lastIdx=idx;pluck(idx,audio.currentTime+.009);}
+function touchMove(evt){if(!pointerDown||!audio)return;evt.preventDefault();const idx=pointerIndex(evt);if(idx===lastIdx)return;const start=lastIdx,dir=idx>start?1:-1;let n=0;for(let i=start+dir;dir>0?i<=idx:i>=idx;i+=dir){pluck(i,audio.currentTime+.01+n*.025);n++;}lastIdx=idx;}
+function touchEnd(){pointerDown=false;lastIdx=-1;}
+async function recording(){if(recorder&&recorder.state==='recording'){recorder.stop();return;}if(!await ensureAudio())return;if(!recDest||typeof MediaRecorder==='undefined'){say('Este navegador non permite gravar aquí.');return;}
+ const choices=['audio/webm;codecs=opus','audio/webm','audio/mp4'];const format=choices.find(t=>MediaRecorder.isTypeSupported(t));
+ try{recParts=[];recorder=new MediaRecorder(recDest.stream,format?{mimeType:format}:undefined);recorder.ondataavailable=e=>{if(e.data.size)recParts.push(e.data)};
+ recorder.onstop=()=>{const blob=new Blob(recParts,{type:recorder.mimeType||'audio/webm'});if(recUrl)URL.revokeObjectURL(recUrl);recUrl=URL.createObjectURL(blob);const a=document.createElement('a');a.href=recUrl;a.download='omnichord_aguia_musical.'+(blob.type.includes('mp4')?'m4a':'webm');a.click();$('record').classList.remove('recording');$('record').textContent='● Gravar';$('record').setAttribute('aria-pressed','false');say('Gravación preparada para descargar.');};
+ recorder.start();$('record').textContent='■ Rematar gravación';$('record').classList.add('recording');$('record').setAttribute('aria-pressed','true');say('Gravando a interpretación...');}catch(e){say('Non se puido iniciar a gravación.');}
+}
+$('strum').addEventListener('pointerdown',touchStart);$('strum').addEventListener('pointermove',touchMove);$('strum').addEventListener('pointerup',touchEnd);$('strum').addEventListener('pointercancel',touchEnd);$('strum').addEventListener('lostpointercapture',touchEnd);
+$('strum-all').onclick=strumAll;$('play').onclick=()=>playing?stopRhythm():startRhythm();$('stop').onclick=stopAll;$('record').onclick=recording;
+$('rhythm').onchange=()=>{if(playing){stopRhythm();startRhythm();}};
+$('volume').oninput=()=>{if(master&&audio)master.gain.setTargetAtTime(Number($('volume').value)/100*.82,audio.currentTime,.03)};
+$('bpm').onchange=()=>{$('bpm').value=Math.max(50,Math.min(180,parseInt($('bpm').value,10)||100))};
+document.addEventListener('keydown',e=>{
+ const tag=(e.target?.tagName||'').toUpperCase();if(['INPUT','SELECT','TEXTAREA','BUTTON','SUMMARY'].includes(tag)||e.altKey||e.ctrlKey||e.metaKey||e.repeat)return;
+ if(e.code==='Space'){e.preventDefault();strumAll();return;}
+ const k=e.key.toLowerCase();const ref=roots.find(x=>x.key&&x.key.toLowerCase()===k);if(ref){e.preventDefault();r=ref.id;drawChord();playChord(.2);return;}
+ if(['1','2','3','4'].includes(k)){e.preventDefault();q=qualities[Number(k)-1].id;drawChord();playChord(.2);}
+});
+build();
+})();
+</script>
+<script id="agm-touch-protection-script-v1">
+(function(){
+  'use strict';
+  if(window.__agmTouchProtectionV1) return;
+  window.__agmTouchProtectionV1=true;
+  function editable(el){return !!(el && el.closest && el.closest('textarea, input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=button]):not([type=submit]), [contenteditable]:not([contenteditable=false])'));}
+  function block(e){if(!editable(e.target)) e.preventDefault();}
+  for(const type of ['contextmenu','selectstart','dragstart']) document.addEventListener(type,block,{capture:true,passive:false});
+})();
+</script>
+</body>
+</html>

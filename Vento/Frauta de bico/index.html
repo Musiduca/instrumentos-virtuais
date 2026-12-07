@@ -1,0 +1,476 @@
+<style id="agm-touch-protection-v1">
+/* A Guía Musical: protección fronte á pulsación prolongada. */
+body, body * {-webkit-touch-callout:none; -webkit-user-select:none; user-select:none;}
+body input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=button]):not([type=submit]), body textarea, body [contenteditable]:not([contenteditable=false]), body [contenteditable]:not([contenteditable=false]) * {-webkit-user-select:text; user-select:text; -webkit-touch-callout:default;}
+body img, body svg {-webkit-user-drag:none;}
+</style>
+<!-- Águia Musical | Frauta doce virtual horizontal | Versión con frecha de ceras -->
+<style>
+#ag-frauta{font-family:Arial,sans-serif;max-width:980px;margin:16px auto;color:#354738;font-size:15px;line-height:1.55}
+#ag-frauta *{box-sizing:border-box}
+#ag-frauta .af-card{background:#fffefb;border:2px solid #dceacb;border-radius:19px;padding:16px;box-shadow:3px 4px 0 #edf2e6}
+#ag-frauta .af-title{display:flex;align-items:center;gap:11px;margin-bottom:5px}
+#ag-frauta h2{margin:0;font-size:24px;color:#386344}
+#ag-frauta .af-mini-icon{width:51px;height:51px;border:2px solid #b9cf83;background:#f7fce9;border-radius:12px;padding:5px;flex:0 0 auto}
+#ag-frauta .af-intro{margin:6px 0 13px}
+#ag-frauta .af-controls{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin:9px 0 6px}
+#ag-frauta .af-volume{display:inline-flex;align-items:center;gap:7px;font-size:14px}
+#ag-frauta .af-volume input{width:100px;accent-color:#77ae4a}
+#ag-frauta .af-btn{border:1.5px solid #accaa8;border-radius:10px;background:#f2f9e9;color:#315e3d;padding:9px 12px;font:bold 14px Arial,sans-serif;cursor:pointer}
+#ag-frauta .af-btn:disabled{opacity:.45;cursor:default}
+#ag-frauta .af-btn.af-recording{background:#fff0ef;border-color:#d78f90;color:#a43c43}
+#ag-frauta .af-info{font-size:13px;color:#637564;margin:7px 0}
+#ag-frauta .af-activity{margin-top:11px;background:#fcfcf5;border:2px solid #e4e9d4;border-radius:17px;padding:12px 11px 15px;overflow:hidden}
+#ag-frauta .af-note{min-width:66px;min-height:66px;border:2px solid #655b52aa;border-radius:12px 9px 12px 11px;background:linear-gradient(135deg,#fffcf5e8,var(--note) 80%);box-shadow:inset -3px -4px #ffffff4f,3px 3px #c2c1a654;color:#273629;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:6px 7px;position:relative}
+#ag-frauta .af-note-name{font:bold 19px Arial,sans-serif;line-height:1.05}
+#ag-frauta .af-note-name sup{font-size:.7em;margin-left:1px}
+#ag-frauta .af-shortcut{background:#fffdf4d9;font-size:12px;color:#54604d;border:1px solid #d8d6c9;border-radius:5px;line-height:1.35;min-width:24px;text-align:center}
+#ag-frauta .af-note:active,#ag-frauta .af-note.af-pressed{box-shadow:inset 2px 3px #7b7a5a33;transform:translateY(2px);border-color:#356b40}
+#ag-frauta .af-note:focus-visible,#ag-frauta .af-btn:focus-visible{outline:3px solid #3278b5;outline-offset:3px}
+#ag-frauta .af-flute-svg{display:block;width:100%;height:auto;overflow:visible;max-height:290px}
+#ag-frauta .af-flute-svg .af-hcircle{fill:#fffdfa;stroke:#4e652d;stroke-width:3;transition:fill .1s ease}.af-flute-svg-real{filter:drop-shadow(0 3px 1px rgba(90,110,70,.05))}
+#ag-frauta .af-flute-svg .af-closed .af-hcircle{fill:#342f29;stroke:#5b4a30}
+#ag-frauta .af-flute-svg .af-half .af-hcircle{fill:url(#af-half-grad)}
+#ag-frauta .af-flute-svg .af-finger-ring{fill:none;stroke:#d8eba1;stroke-width:3;opacity:0}
+#ag-frauta .af-flute-svg .af-closed .af-finger-ring,#ag-frauta .af-flute-svg .af-half .af-finger-ring{opacity:1}
+#ag-frauta .af-notes-scroll{overflow-x:auto;overscroll-behavior-inline:contain;-webkit-overflow-scrolling:touch;scrollbar-color:#b7c9ad #f5f8ed;margin:3px 0 2px;border-radius:10px}
+#ag-frauta .af-natural{display:flex;flex-direction:row;justify-content:space-between;align-items:center;gap:9px;min-width:790px;padding:7px 5px 13px}
+#ag-frauta .af-low{position:relative;flex:1 0 67px;min-width:67px;max-width:95px}
+#ag-frauta .af-low:active,#ag-frauta .af-low.af-pressed{transform:translateY(2px)}
+#ag-frauta .af-low:before{display:none}
+#ag-frauta .af-caption{font-size:13px;color:#5b6b58;margin:9px 3px 0;text-align:center}
+#ag-frauta .af-direction{width:100%;margin:6px 0 8px;padding:0 2px;line-height:0;overflow:hidden}
+#ag-frauta .af-direction svg{display:block;width:100%;height:auto;max-height:82px}
+#ag-frauta .af-status{min-height:24px;font-size:13px;font-weight:bold;color:#41604a;text-align:center;margin-top:8px}
+@media(max-width:690px){
+#ag-frauta .af-card{padding:11px}
+#ag-frauta h2{font-size:21px}
+#ag-frauta .af-natural{min-width:720px;gap:7px;padding:7px 3px 12px}
+#ag-frauta .af-note{min-width:60px;min-height:66px;gap:4px}
+#ag-frauta .af-low{flex-basis:60px;min-width:60px}
+#ag-frauta .af-note-name{font-size:17px}
+#ag-frauta .af-flute-svg{max-height:190px}
+#ag-frauta .af-activity{padding:9px}
+#ag-frauta .af-caption{margin-top:7px}
+}
+@media(max-width:360px){#ag-frauta .af-note{min-width:60px;min-height:60px;padding:5px}#ag-frauta .af-shortcut{font-size:11px}}
+@media(prefers-reduced-motion:reduce){#ag-frauta .af-note,#ag-frauta .af-hcircle{transition:none!important}}
+</style>
+
+<section id="ag-frauta" aria-label="Frauta doce virtual para practicar melodías">
+<div class="af-card">
+  <div class="af-title"><svg class="af-mini-icon" viewBox="0 0 50 50" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <!-- Frauta doce vista en VERTICAL, con contorno irregular como cera -->
+  <path d="M18 4 Q24 2 30 5 L31 12 L30 18 L31 38 Q31 43 33 45 Q25 48 18 45 L20 39 L19 18 L18 12 Z"
+        fill="#b6df64" stroke="#749a37" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M21 7 Q24 6 28 8 L29 12 L20 13Z" fill="#d9ee8f" stroke="#7b9a45" stroke-width="1.4"/>
+  <rect x="22" y="10" width="6" height="4" rx="1" fill="#4c6e32"/>
+  <path d="M22 17 Q25 16 29 17 M22 39 Q26 40 31 39" stroke="#6b9131" stroke-width="1.5" fill="none"/>
+  <path d="M22 21 L22 34 M28 22 L29 34" fill="none" stroke="#e0f2ad" stroke-width="2" opacity=".8" stroke-linecap="round"/>
+  <circle cx="25" cy="21" r="1.8" fill="#414835"/><circle cx="25" cy="26" r="1.7" fill="#414835"/>
+  <circle cx="25" cy="31" r="1.7" fill="#414835"/><circle cx="25" cy="36" r="1.7" fill="#414835"/>
+</svg><h2>A nosa frauta doce virtual</h2></div>
+  <p class="af-intro">Toca unha nota e <strong>mantena premida</strong> para alongar o son. A frauta aparece agora cun deseño máis parecido a unha <strong>frauta doce soprano real</strong>, pero debuxada con ceras de cores.</p>
+  <div class="af-controls">
+    <label class="af-volume">Volume <input type="range" id="af-volume" min="0" max="100" value="60" aria-label="Volume da frauta"></label>
+    <button type="button" class="af-btn" id="af-rec">● Gravar</button>
+    <button type="button" class="af-btn" id="af-play" disabled>▶ Escoitar gravación</button>
+    <button type="button" class="af-btn" id="af-clear" disabled>Limpar</button>
+  </div>
+  <p class="af-info" id="af-info" aria-live="polite">Gravación temporal: perderase ao pechar ou actualizar a páxina.</p>
+  <div class="af-activity">
+    <svg class="af-flute-svg af-flute-svg-real" viewBox="0 0 980 270" role="img" aria-label="Debuxo horizontal dunha frauta doce soprano verde. Á esquerda está o pico e á dereita o pé; os círculos mostran a dixitación da nota seleccionada." xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <linearGradient id="af-body-grad" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#dff2a0"/><stop offset=".38" stop-color="#b4d95a"/><stop offset=".72" stop-color="#9fcf46"/><stop offset="1" stop-color="#8abb37"/></linearGradient>
+ <linearGradient id="af-half-grad"><stop stop-color="#312b27" offset="48%"/><stop stop-color="#f4f1cf" offset="52%"/></linearGradient>
+ <pattern id="af-wax" width="26" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(-8)">
+  <path d="M-2 5 L17 5 M8 13 L27 13" stroke="#eaf7c0" stroke-width="2" stroke-linecap="round" opacity=".45"/>
+ </pattern>
+</defs>
+<path d="M66 224 C228 242, 720 242, 906 224" stroke="#d7b5ea" stroke-width="8" opacity=".18" fill="none" stroke-linecap="round"/>
+<path d="M56 215 C236 233, 720 233, 916 216" stroke="#b8ddea" stroke-width="6" opacity=".16" fill="none" stroke-linecap="round"/>
+<!-- FONDO CON TRAZOS DE CERAS: manchas suaves e imperfectas -->
+<g aria-hidden="true" opacity=".7">
+ <path d="M52 47 Q156 16 260 43 Q342 64 402 40" fill="none" stroke="#f6c9dc" stroke-width="28" stroke-linecap="round" opacity=".22"/>
+ <path d="M72 39 L144 26 L216 33 L301 38 M89 55 L166 36 L249 51 M132 65 L203 46" stroke="#e99fc0" stroke-width="6" stroke-linecap="round" opacity=".35" fill="none"/>
+ <path d="M570 61 Q657 23 747 47 Q805 61 907 43" fill="none" stroke="#a8cdee" stroke-width="31" stroke-linecap="round" opacity=".21"/>
+ <path d="M596 48 L663 37 L732 49 L821 43 M626 63 L688 52 L760 60" stroke="#73b0e2" stroke-width="6.5" stroke-linecap="round" opacity=".3" fill="none"/>
+ <path d="M73 232 Q171 202 270 224 Q347 242 405 229" fill="none" stroke="#f1d27e" stroke-width="30" stroke-linecap="round" opacity=".25"/>
+ <path d="M90 228 L165 216 L240 225 L307 216 M138 244 L204 230 L277 240" stroke="#e0b65c" stroke-width="6.5" stroke-linecap="round" opacity=".4" fill="none"/>
+ <path d="M562 228 Q653 209 727 225 Q821 242 911 218" fill="none" stroke="#bcdaab" stroke-width="30" stroke-linecap="round" opacity=".24"/>
+ <path d="M591 225 L668 219 L742 229 L812 220 M624 243 L696 232 L774 244" stroke="#92bf80" stroke-width="7" stroke-linecap="round" opacity=".35" fill="none"/>
+ <path d="M447 30 L464 24 M480 32 L500 25 M447 240 L464 246 M478 238 L500 245" stroke="#d7b3db" stroke-width="9" stroke-linecap="round" opacity=".2"/>
+</g>
+<!-- mouthpiece -->
+<path d="M46 116 C58 99, 92 90, 132 94 L174 98 L174 176 L132 180 C92 184, 58 175, 46 158 Z" fill="#b8dc60" stroke="#769536" stroke-width="5" stroke-linejoin="round"/>
+<path d="M52 128 C82 122, 118 122, 168 127" fill="none" stroke="#edf8c7" stroke-width="6" stroke-linecap="round" opacity=".8"/>
+<rect x="107" y="108" width="28" height="11" rx="3" fill="#4e7031" stroke="#dff0a4" stroke-width="2.5"/>
+<path d="M106 122 L141 123" stroke="#7fa342" stroke-width="2.5" stroke-linecap="round"/>
+<!-- head joint -->
+<path d="M174 98 Q250 93 340 97 Q573 95 824 101 L836 173 Q572 180 340 178 Q250 180 174 176 Z" fill="url(#af-body-grad)" stroke="#739536" stroke-width="5" stroke-linejoin="round"/>
+<path d="M174 98 Q250 93 340 97 Q573 95 824 101 L836 173 Q572 180 340 178 Q250 180 174 176 Z" fill="url(#af-wax)" opacity=".9"/>
+<path d="M183 112 C320 108, 525 108, 818 114" fill="none" stroke="#ebf8be" stroke-width="6" stroke-linecap="round" opacity=".7" stroke-dasharray="120 10 45 14 110 8"/>
+<path d="M198 163 C366 168, 570 169, 818 164" fill="none" stroke="#85ac3d" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+<!-- decorative rings -->
+<path d="M206 99 L207 176 M214 100 L215 177" stroke="#6f9130" stroke-width="4" opacity=".85"/>
+<path d="M735 101 L736 174 M744 101 L745 174" stroke="#6f9130" stroke-width="4" opacity=".85"/>
+<!-- foot joint and bell -->
+<path d="M824 101 L871 104 Q901 108 916 118 Q924 128 924 136 Q924 148 916 157 Q901 168 871 171 L836 173 Z" fill="#a6cd49" stroke="#739536" stroke-width="5" stroke-linejoin="round"/>
+<path d="M846 109 C878 114, 898 118, 910 128" fill="none" stroke="#e8f5b9" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+<path d="M847 165 C881 161, 901 156, 911 148" fill="none" stroke="#6d8d31" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+<!-- thumb hole guide -->
+<path d="M250 88 Q264 66 288 72" stroke="#95a66f" stroke-width="3" stroke-dasharray="5 5" fill="none"/>
+<text x="226" y="58" font-family="Arial,sans-serif" fill="#59694c" font-size="17">Polgar</text>
+<g data-hole="0" transform="translate(292 74)"><circle class="af-finger-ring" r="13"/><circle class="af-hcircle" r="9"/></g>
+<!-- front holes on slight arc -->
+<g data-hole="1" transform="translate(340 137)"><circle class="af-finger-ring" r="14"/><circle class="af-hcircle" r="9"/></g>
+<g data-hole="2" transform="translate(412 136)"><circle class="af-finger-ring" r="14"/><circle class="af-hcircle" r="9"/></g>
+<g data-hole="3" transform="translate(484 136)"><circle class="af-finger-ring" r="14"/><circle class="af-hcircle" r="9"/></g>
+<g data-hole="4" transform="translate(556 137)"><circle class="af-finger-ring" r="14"/><circle class="af-hcircle" r="9"/></g>
+<g data-hole="5" transform="translate(628 138)"><circle class="af-finger-ring" r="14"/><circle class="af-hcircle" r="9"/></g>
+<g data-hole="6" transform="translate(700 138)"><circle class="af-finger-ring" r="14"/><circle class="af-hcircle" r="9"/><circle class="af-hcircle" cx="11" cy="14" r="4"/></g>
+<g data-hole="7" transform="translate(772 139)"><circle class="af-finger-ring" r="14"/><circle class="af-hcircle" r="9"/><circle class="af-hcircle" cx="11" cy="14" r="4"/></g>
+<!-- dotted helper lines -->
+<path d="M412 160 v36 M484 160 v36 M556 160 v36 M628 161 v36 M700 161 v36 M772 162 v34" stroke="#a7b88b" stroke-width="2" stroke-dasharray="3 5" opacity=".56"/>
+</svg>
+    <!-- FILA ÚNICA DE NOTAS: de dereita a esquerda van de grave a agudo -->
+    <div class="af-direction">
+ <svg viewBox="0 0 940 86" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AGUDO á esquerda; GRAVE á dereita. Frecha de cores que vai da dereita á esquerda, cara ás notas agudas.">
+  <title>Da dereita á esquerda: de grave a agudo</title>
+  <!-- Dúas palabras con letras debuxadas de maneira irregular a man -->
+  <g transform="translate(20 23) rotate(-6 12 16)">
+ <path d="M2 28 L10 4 Q11 1 14 7 L21 29 M5 20 L18 18" stroke="#a076cc" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity=".44"/>
+ <path d="M2 28 L10 4 Q11 1 14 7 L21 29 M5 20 L18 18" stroke="#a076cc" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+ </g>
+<g transform="translate(50 21) rotate(3 12 16)">
+ <path d="M22 8 Q15 0 7 6 Q0 12 5 23 Q10 32 21 25 L21 18 L14 18" stroke="#e59ab3" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity=".44"/>
+ <path d="M22 8 Q15 0 7 6 Q0 12 5 23 Q10 32 21 25 L21 18 L14 18" stroke="#e59ab3" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+ </g>
+<g transform="translate(80 24) rotate(-4 12 16)">
+ <path d="M3 4 L4 22 Q6 32 14 28 Q20 26 21 17 L21 4" stroke="#649bcf" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity=".44"/>
+ <path d="M3 4 L4 22 Q6 32 14 28 Q20 26 21 17 L21 4" stroke="#649bcf" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+ </g>
+<g transform="translate(110 20) rotate(5 12 16)">
+ <path d="M4 3 L5 29 M5 4 Q25 2 24 16 Q22 29 5 29" stroke="#d48f6f" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity=".44"/>
+ <path d="M4 3 L5 29 M5 4 Q25 2 24 16 Q22 29 5 29" stroke="#d48f6f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+ </g>
+<g transform="translate(140 22) rotate(-2 12 16)">
+ <path d="M13 4 Q3 3 3 16 Q4 30 15 30 Q25 28 22 13 Q21 4 13 4" stroke="#78a25a" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity=".44"/>
+ <path d="M13 4 Q3 3 3 16 Q4 30 15 30 Q25 28 22 13 Q21 4 13 4" stroke="#78a25a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+ </g>
+  <g transform="translate(768 23) rotate(-6 12 16)">
+ <path d="M22 8 Q15 0 7 6 Q0 12 5 23 Q10 32 21 25 L21 18 L14 18" stroke="#74a1ce" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity=".44"/>
+ <path d="M22 8 Q15 0 7 6 Q0 12 5 23 Q10 32 21 25 L21 18 L14 18" stroke="#74a1ce" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+ </g>
+<g transform="translate(798 21) rotate(3 12 16)">
+ <path d="M4 29 L4 3 Q22 1 22 12 Q21 18 5 18 M12 18 L23 29" stroke="#e1986f" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity=".44"/>
+ <path d="M4 29 L4 3 Q22 1 22 12 Q21 18 5 18 M12 18 L23 29" stroke="#e1986f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+ </g>
+<g transform="translate(828 24) rotate(-4 12 16)">
+ <path d="M2 28 L10 4 Q11 1 14 7 L21 29 M5 20 L18 18" stroke="#b08ccc" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity=".44"/>
+ <path d="M2 28 L10 4 Q11 1 14 7 L21 29 M5 20 L18 18" stroke="#b08ccc" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+ </g>
+<g transform="translate(858 20) rotate(5 12 16)">
+ <path d="M2 4 L12 29 L23 3" stroke="#74a68e" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity=".44"/>
+ <path d="M2 4 L12 29 L23 3" stroke="#74a68e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+ </g>
+<g transform="translate(888 22) rotate(-2 12 16)">
+ <path d="M21 4 L5 4 L4 29 L22 28 M5 16 L18 17" stroke="#e2ad5f" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity=".44"/>
+ <path d="M21 4 L5 4 L4 29 L22 28 M5 16 L18 17" stroke="#e2ad5f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+ </g>
+  <!-- Corpo ondulado da frecha: cada tramo parece coloreado cunha cera diferente -->
+  <path d="M735 48 L696 46 L661 49 L626 47 L593 50 L559 47 L529 49 L498 46 L466 50 L435 47 L406 49 L370 46 L340 50 L307 48 L280 49"
+        fill="none" stroke="#b8d7f2" stroke-width="13" stroke-linejoin="round" stroke-linecap="round" opacity=".52"/>
+  <path d="M733 47 L656 48" stroke="#7eacd6" stroke-width="6" stroke-linecap="round" fill="none" opacity=".85"/>
+  <path d="M654 48 L560 48" stroke="#e49bb7" stroke-width="6.8" stroke-linecap="round" fill="none" opacity=".9"/>
+  <path d="M559 48 L465 49" stroke="#d5b15c" stroke-width="6" stroke-linecap="round" fill="none" opacity=".9"/>
+  <path d="M466 49 L369 48" stroke="#89af8a" stroke-width="7.5" stroke-linecap="round" fill="none" opacity=".9"/>
+  <path d="M369 48 L280 49" stroke="#9a8bc8" stroke-width="7" stroke-linecap="round" fill="none" opacity=".86"/>
+  <!-- Marcas finas e saltos de cera sobre a liña principal -->
+  <path d="M713 44 L690 45 M633 44 L616 43 M547 52 L529 51 M503 52 L488 53 M439 44 L427 44 M360 52 L342 53 M316 45 L296 46"
+        stroke="#fff9ec" stroke-width="2" stroke-linecap="round" fill="none" opacity=".65"/>
+  <!-- Punta cara á esquerda, imperfecta e pintada con ceras -->
+  <path d="M307 25 Q293 37 269 49 Q290 56 304 69" stroke="#bd97d3" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".47"/>
+  <path d="M305 26 L282 45 L269 49 L286 55 L304 69" stroke="#8a9f63" stroke-width="5.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M303 30 L276 49 M276 49 L300 64" stroke="#e6b66d" stroke-width="2.3" fill="none" stroke-linecap="round" opacity=".8"/>
+ </svg>
+</div>
+    <div class="af-notes-scroll" id="af-notes-scroll" tabindex="0" aria-label="Notas: de dereita a esquerda, de graves a agudas; desprázate para ver todas">
+      <div class="af-natural">
+        <button type="button" class="af-note af-low" style="--note:#f2d567" data-midi="88" data-closed="p12345" data-label="Mi6" data-ky="Ñ" aria-label="Tocar Mi agudo; tecla Ñ"><span class="af-note-name">Mi<sup>′</sup></span><span class="af-shortcut">Ñ</span></button>
+        <button type="button" class="af-note af-low" style="--note:#f2a15b" data-midi="86" data-closed="2" data-label="Re6" data-ky="L" aria-label="Tocar Re agudo; tecla L"><span class="af-note-name">Re<sup>′</sup></span><span class="af-shortcut">L</span></button>
+        <button type="button" class="af-note af-low" style="--note:#e66a6e" data-midi="84" data-closed="02" data-label="Do6" data-ky="K" aria-label="Tocar Do agudo; tecla K"><span class="af-note-name">Do<sup>′</sup></span><span class="af-shortcut">K</span></button>
+        <button type="button" class="af-note af-low" style="--note:#efa2c6" data-midi="83" data-closed="01" data-label="Si5" data-ky="J" aria-label="Tocar Si; tecla J"><span class="af-note-name">Si</span><span class="af-shortcut">J</span></button>
+        <button type="button" class="af-note af-low" style="--note:#678ed6" data-midi="81" data-closed="012" data-label="La5" data-ky="H" aria-label="Tocar La; tecla H"><span class="af-note-name">La</span><span class="af-shortcut">H</span></button>
+        <button type="button" class="af-note af-low" style="--note:#9bd8ee" data-midi="79" data-closed="0123" data-label="Sol5" data-ky="G" aria-label="Tocar Sol; tecla G"><span class="af-note-name">Sol</span><span class="af-shortcut">G</span></button>
+        <button type="button" class="af-note af-low" style="--note:#88c587" data-midi="77" data-closed="01234" data-label="Fa5" data-ky="F" aria-label="Tocar Fa; tecla F"><span class="af-note-name">Fa</span><span class="af-shortcut">F</span></button>
+        <button type="button" class="af-note af-low" style="--note:#f2d567" data-midi="76" data-closed="012345" data-label="Mi5" data-ky="D" aria-label="Tocar Mi; tecla D"><span class="af-note-name">Mi</span><span class="af-shortcut">D</span></button>
+        <button type="button" class="af-note af-low" style="--note:#f2a15b" data-midi="74" data-closed="0123456" data-label="Re5" data-ky="S" aria-label="Tocar Re; tecla S"><span class="af-note-name">Re</span><span class="af-shortcut">S</span></button>
+        <button type="button" class="af-note af-low" style="--note:#e66a6e" data-midi="72" data-closed="01234567" data-label="Do5" data-ky="A" aria-label="Tocar Do; tecla A"><span class="af-note-name">Do</span><span class="af-shortcut">A</span></button>
+      </div>
+    </div>
+    <div class="af-status" id="af-current" aria-live="polite">Escolle unha nota</div>
+    <p class="af-caption">As notas soben de <strong>grave a agudo cara á esquerda</strong>. No teclado usa <strong>A S D F G H J K L Ñ</strong>, de Do a Mi’ agudo. Mantén premida cada nota para prolongar o son.</p>
+  </div>
+  <p class="af-info">Debuxo dunha frauta doce soprano en Do. O círculo separado representa o burato posterior do polgar. No <b>Fa</b> quedan abertos os tres buratos da dereita. A dixitación representada é <b>alemá</b> (non barroca), polo que o Fa pode ser diferente nalgunhas frautas.</p>
+</div></section>
+
+<style id="agm-common-recorder-css">
+#agm-common-recorder{box-sizing:border-box;flex:0 0 100%;grid-column:1/-1;width:100%;max-width:980px;margin:12px auto;padding:10px 12px;border:2px solid #c9dfc1;border-radius:14px;background:#f4faef;color:#304d3c;font:14px/1.35 Arial,sans-serif;touch-action:manipulation;user-select:none;position:relative}
+#agm-common-recorder .agm-rec-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px}
+#agm-common-recorder #agm-rec-clock{font-variant-numeric:tabular-nums;font-weight:bold}
+#agm-common-recorder .agm-rec-buttons{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+#agm-common-recorder button{appearance:none;box-sizing:border-box;min-height:40px;padding:7px 12px;border:1px solid #8eae88;border-radius:10px;background:#fff;color:#304d3c;font:bold 14px/1.2 Arial,sans-serif;cursor:pointer;touch-action:manipulation;white-space:normal;box-shadow:none}
+#agm-common-recorder button:disabled{opacity:.47;cursor:default}
+#agm-common-recorder #agm-rec-start{background:#fce2e1;border-color:#d19a99;color:#803d3a}
+#agm-common-recorder #agm-rec-start[aria-pressed=true]{background:#e8a29e;color:#702d29}
+#agm-common-recorder #agm-rec-mp3{background:#dcefd4}
+#agm-common-recorder audio{width:100%;max-width:450px;margin-top:8px}
+#agm-common-recorder [hidden],.agm-legacy-rec{display:none!important}
+#agm-common-recorder p{font:12px/1.4 Arial,sans-serif;color:#506657;margin:8px 0 0;min-height:17px}
+#agm-common-recorder .agm-legacy-toggle{font:11px/1.3 Arial,sans-serif;min-height:24px;padding:2px 6px;margin-top:5px;border:0;background:transparent;text-decoration:underline;color:#536d58;box-shadow:none}
+</style>
+<script id="agm-common-recorder-script">
+window.AGMInstrumentName="Frauta de bico";window.AGMOldRecordingSelectors="#af-rec,#af-play,#af-clear";
+(function(){
+'use strict';
+if(window.AGMRecorder)return;
+const contexts=new Map(), limit=300;
+let mode='idle',capture=null,blocks=[],frames=0,rate=44100,peak=0,wavURL='',mp3=null,serial=0,worker=null,ui=null;
+const title=document.title||'Instrumento';
+const name=(window.AGMInstrumentName||title).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-zA-Z0-9]+/g,'-').replace(/^-|-$/g,'')||'instrumento';
+function status(s){if(ui)ui.status.textContent=s;}
+function refresh(){if(!ui)return;const busy=mode==='recording'||mode==='stopping',has=frames>0;ui.start.disabled=busy||mode==='encoding';ui.stop.disabled=mode!=='recording';ui.listen.disabled=busy||!has;ui.mp3.disabled=busy||!has||mode==='encoding';ui.clear.disabled=busy||(!has&&mode!=='encoding');ui.wav.disabled=busy||!has;ui.start.setAttribute('aria-pressed',String(busy));ui.clock.textContent=String(Math.floor(frames/rate/60)).padStart(2,'0')+':'+String(Math.floor(frames/rate)%60).padStart(2,'0');}
+function attach(ctx,entry){if(mode!=='recording'||capture||ctx.state==='closed')return;try{
+ const mix=ctx.createGain(),proc=ctx.createScriptProcessor(4096,2,2),mute=ctx.createGain();mute.gain.value=0;
+ mix.connect(proc);proc.connect(mute);mute.connect(ctx.destination);
+ capture={ctx,entry,mix,proc,mute,connected:new Set()};rate=ctx.sampleRate;
+ for(const source of entry.sources)connectTap(source);
+ proc.onaudioprocess=function(e){if(!capture||capture.proc!==proc||(mode!=='recording'&&mode!=='stopping'))return;
+ const input=e.inputBuffer,l=input.getChannelData(0),r=input.numberOfChannels>1?input.getChannelData(1):l;
+ const n=Math.min(l.length,Math.max(0,Math.floor(limit*rate)-frames));if(n<=0)return;
+ const left=new Int16Array(n),right=new Int16Array(n);for(let i=0;i<n;i++){let a=Math.max(-1,Math.min(1,l[i])),b=Math.max(-1,Math.min(1,r[i]));peak=Math.max(peak,Math.abs(a),Math.abs(b));left[i]=a<0?a*32768:a*32767;right[i]=b<0?b*32768:b*32767;}
+ blocks.push({left,right});frames+=n;refresh();if(mode==='recording'&&frames>=limit*rate)finish('Límite de 5 minutos alcanzado.');};
+ status('Gravando o son do instrumento…');
+ }catch(e){cleanup();mode='idle';status('Non se puido iniciar a gravación neste navegador.');refresh();}}
+function connectTap(source){if(!capture||capture.connected.has(source))return;source.connect(capture.mix);capture.connected.add(source);}
+// Preserves the original connection and return value; taps only live output, never offline rendering.
+function connect(source,ctx){const result=source.connect(ctx.destination);let entry=contexts.get(ctx);if(!entry){entry={sources:new Set()};contexts.set(ctx,entry);}entry.sources.add(source);if(mode==='recording'){if(!capture)attach(ctx,entry);if(capture&&capture.ctx===ctx)connectTap(source);}return result;}
+window.AGMRecorder={connect};
+function cleanup(){if(!capture)return;const c=capture;capture=null;c.proc.onaudioprocess=null;for(const n of c.connected){try{n.disconnect(c.mix);}catch(e){}}for(const n of [c.mix,c.proc,c.mute]){try{n.disconnect();}catch(e){}}}
+function reset(){serial++;if(worker){worker.terminate();worker=null;}if(ui){ui.player.pause();ui.player.removeAttribute('src');ui.player.load();ui.player.hidden=true;ui.listen.textContent='Escoitar';ui.wav.hidden=true;}if(wavURL){URL.revokeObjectURL(wavURL);wavURL='';}blocks=[];frames=0;peak=0;mp3=null;}
+function start(){if(mode==='recording'||mode==='stopping'||mode==='encoding')return;if(frames&&!confirm('Queres substituír a gravación anterior?'))return;reset();mode='recording';status('Preparado: toca o instrumento para comezar.');let live=[...contexts].reverse().find(([c])=>c.state==='running')||[...contexts].reverse().find(([c])=>c.state!=='closed');if(live){attach(...live);if(live[0].state==='suspended')live[0].resume().catch(()=>{});}refresh();}
+function finish(note){if(mode!=='recording'&&mode!=='stopping')return;cleanup();mode=frames?'ready':'idle';if(frames){status(peak<.0001?'Non se detectou son. Podes escoitar ou repetir.':(note||'Gravación lista. Podes escoitala ou descargala.'));}else status('Non se gravou audio. Toca o instrumento e volve probar.');refresh();}
+function stop(){if(mode!=='recording')return;mode='stopping';refresh();const id=serial;setTimeout(()=>{if(serial===id&&mode==='stopping')finish();},capture?Math.ceil(4096/rate*1000)+25:0);}
+function wav(){const buf=new ArrayBuffer(44+frames*4),d=new DataView(buf);const str=(p,s)=>{for(let i=0;i<s.length;i++)d.setUint8(p+i,s.charCodeAt(i));};str(0,'RIFF');d.setUint32(4,36+frames*4,true);str(8,'WAVE');str(12,'fmt ');d.setUint32(16,16,true);d.setUint16(20,1,true);d.setUint16(22,2,true);d.setUint32(24,rate,true);d.setUint32(28,rate*4,true);d.setUint16(32,4,true);d.setUint16(34,16,true);str(36,'data');d.setUint32(40,frames*4,true);let pos=44;for(const b of blocks){for(let i=0;i<b.left.length;i++){d.setInt16(pos,b.left[i],true);d.setInt16(pos+2,b.right[i],true);pos+=4;}}return new Blob([buf],{type:'audio/wav'});}
+function listen(){if(!frames)return;if(!ui.player.paused){ui.player.pause();return;}if(!wavURL){wavURL=URL.createObjectURL(wav());ui.player.src=wavURL;}ui.player.hidden=false;ui.player.play().catch(()=>status('Preme no reprodutor para escoitar.'));}
+function download(blob,ext){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='AGM-'+name+'-'+new Date().toISOString().slice(0,10)+'.'+ext;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);}
+function encode(){if(!frames||mode==='encoding')return;if(mp3){download(mp3,'mp3');return;}mode='encoding';refresh();status('Preparando MP3…');const id=serial;
+const workerSource=`self.onmessage=function(e){try{let last;for(const url of [e.data.localEncoder,'https://cdnjs.cloudflare.com/ajax/libs/lamejs/1.2.1/lame.min.js','https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js','https://cdn.jsdelivr.net/npm/beacon-lamejs@1.2.1-hotfix-2/lame.min.js'].filter(Boolean)){try{importScripts(url);if(typeof lamejs!=='undefined'&&lamejs.Mp3Encoder){new lamejs.Mp3Encoder(2,44100,128);break;}}catch(err){last=err;}}if(typeof lamejs==='undefined'||!lamejs.Mp3Encoder)throw last||Error('encoder');const {blocks,rate}=e.data;let sr=rate;const valid=[8000,11025,12000,16000,22050,24000,32000,44100,48000];if(!valid.includes(sr)){sr=44100;const n=blocks.reduce((a,b)=>a+b.left.length,0),l=new Int16Array(n),r=new Int16Array(n);let p=0;for(const b of blocks){l.set(b.left,p);r.set(b.right,p);p+=b.left.length;}const outN=Math.max(1,Math.round(n*sr/rate)),L=new Int16Array(outN),R=new Int16Array(outN);for(let i=0;i<outN;i++){const j=Math.min(n-1,i*rate/sr),k=Math.floor(j),f=j-k;L[i]=l[k]*(1-f)+l[Math.min(n-1,k+1)]*f;R[i]=r[k]*(1-f)+r[Math.min(n-1,k+1)]*f;}blocks.splice(0,blocks.length,{left:L,right:R});}const enc=new lamejs.Mp3Encoder(2,sr,128),parts=[];let count=0;for(const b of blocks){for(let i=0;i<b.left.length;i+=1152){const data=enc.encodeBuffer(b.left.subarray(i,i+1152),b.right.subarray(i,i+1152));if(data.length)parts.push(new Uint8Array(data));}if(++count%30===0)self.postMessage({progress:Math.round(count/blocks.length*100)});}const end=enc.flush();if(end.length)parts.push(new Uint8Array(end));const blob=new Blob(parts,{type:'audio/mpeg'});if(!blob.size)throw Error('empty');self.postMessage({blob});}catch(e){self.postMessage({error:String(e)});}};`;
+ function fail(){if(serial!==id||mode!=='encoding')return;if(worker){worker.terminate();worker=null;}mode='ready';ui.wav.hidden=false;status('Non foi posible cargar o codificador MP3. Podes descargar o WAV ou volver intentar.');refresh();}
+ try{const u=URL.createObjectURL(new Blob([workerSource],{type:'text/javascript'}));worker=new Worker(u);URL.revokeObjectURL(u);worker.onmessage=e=>{if(serial!==id||mode!=='encoding')return;if(e.data.error){fail();return;}if(e.data.blob){mp3=e.data.blob;worker.terminate();worker=null;mode='ready';refresh();status('MP3 preparado. Se non se descarga, preme de novo.');download(mp3,'mp3');}else if(e.data.progress!==undefined)status('Codificando MP3: '+e.data.progress+' %');};worker.onerror=fail;worker.postMessage({blocks,rate,localEncoder:/^https?:$/.test(location.protocol)?new URL('lame.min.js',location.href).href:null});setTimeout(()=>{if(serial===id&&mode==='encoding')fail();},180000);}catch(e){fail();}}
+function mount(){if(document.getElementById('agm-common-recorder'))return;const section=document.createElement('section');section.id='agm-common-recorder';section.setAttribute('aria-label','Gravación de audio');section.innerHTML='<div class="agm-rec-head"><strong>Gravación de audio</strong><span id="agm-rec-clock" aria-label="Tempo gravado">00:00</span></div><div class="agm-rec-buttons"><button type="button" id="agm-rec-start">Gravar</button><button type="button" id="agm-rec-stop" disabled>Deter</button><button type="button" id="agm-rec-listen" disabled>Escoitar</button><button type="button" id="agm-rec-mp3" disabled>Descargar MP3</button><button type="button" id="agm-rec-clear" disabled>Borrar</button><button type="button" id="agm-rec-wav" hidden disabled>Descargar WAV</button></div><audio id="agm-rec-player" controls hidden preload="none"></audio><p id="agm-rec-status" role="status" aria-live="polite">Grava o son do instrumento (ata 5 minutos).</p>';
+ const legacy=[...document.querySelectorAll(window.AGMOldRecordingSelectors||'[data-agm-never-match]')];for(const el of legacy)el.classList.add('agm-legacy-rec');
+ const first=legacy.find(el=>el.tagName==='BUTTON'), group=first&&first.parentElement;
+ // Put the shared bar adjacent to the existing recording controls, not on the musical surface.
+ if(group&&group!==document.body&&group.parentNode){group.insertAdjacentElement('afterend',section);}else{const main=document.querySelector('main')||document.body;main.appendChild(section);}
+ const $=s=>section.querySelector('#agm-rec-'+s);ui={start:$('start'),stop:$('stop'),listen:$('listen'),mp3:$('mp3'),clear:$('clear'),wav:$('wav'),clock:$('clock'),status:$('status'),player:$('player')};
+ ui.start.onclick=start;ui.stop.onclick=stop;ui.listen.onclick=listen;ui.mp3.onclick=encode;ui.wav.onclick=()=>download(wav(),'wav');ui.clear.onclick=()=>{reset();mode='idle';status('Gravación borrada.');refresh();};ui.player.onplay=()=>{ui.listen.textContent='Pausar';};ui.player.onpause=ui.player.onended=()=>{ui.listen.textContent='Escoitar';};
+ if(legacy.length){const toggle=document.createElement('button');toggle.type='button';toggle.className='agm-legacy-toggle';toggle.textContent='Controis de gravación orixinais';toggle.setAttribute('aria-expanded','false');toggle.onclick=()=>{const show=toggle.getAttribute('aria-expanded')==='false';toggle.setAttribute('aria-expanded',String(show));for(const el of legacy)el.classList.toggle('agm-legacy-rec',!show);};section.appendChild(toggle);}refresh();}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();
+})();
+
+</script>
+<script>
+(function(){
+'use strict';
+const root=document.getElementById('ag-frauta');
+if(!root||root.dataset.ready==='yes')return;
+root.dataset.ready='yes';
+const buttons=[...root.querySelectorAll('.af-note')];
+const byKey=new Map(buttons.map(b=>[b.dataset.ky.toLowerCase(),b]));
+const byMidi=new Map(buttons.map(b=>[Number(b.dataset.midi),b]));
+const holes=[...root.querySelectorAll('[data-hole]')];
+const vol=root.querySelector('#af-volume'),rec=root.querySelector('#af-rec'),play=root.querySelector('#af-play'),clear=root.querySelector('#af-clear');
+const info=root.querySelector('#af-info'),status=root.querySelector('#af-current');
+const held=new Map();
+let audio,master,noiseBuffer,voice=null,selected=null;
+let recording=false,playing=false,recordStart=0,events=[],activeEvent=null,playTimers=[];
+let playbackVoice=null;
+const LIMIT=500;
+
+function audioInit(){
+ try {
+  if(!audio){
+   const A=window.AudioContext||window.webkitAudioContext;
+   if(!A)throw Error('Web Audio non dispoñible');
+   audio=new A();master=audio.createGain();master.gain.value=Number(vol.value)/100;window.AGMRecorder.connect(master,audio);
+   // Breath character: a quiet filtered noise layer.
+   const count=audio.sampleRate;
+   noiseBuffer=audio.createBuffer(1,count,audio.sampleRate);
+   const a=noiseBuffer.getChannelData(0);
+   for(let i=0;i<count;i++)a[i]=(Math.random()*2-1)*.18;
+  }
+  if(audio.state==='suspended')audio.resume().catch(()=>{});
+  return true;
+ }catch(e){info.textContent='O navegador non permite activar o son. Proba cun navegador actualizado.';return false;}
+}
+function showFingering(btn){
+ const f=btn?btn.dataset.closed:'';
+ holes.forEach(h=>{
+  h.classList.remove('af-closed','af-half');
+  if(!btn)return;
+  if(h.dataset.hole==='0'&&f.includes('p'))h.classList.add('af-half');
+  else if(f.includes(h.dataset.hole))h.classList.add('af-closed');
+ });
+ buttons.forEach(b=>b.classList.toggle('af-pressed',b===btn));
+ status.textContent=btn?'Soa: '+btn.dataset.label:'Escolle unha nota';
+}
+function startVoice(midi){
+ if(!audioInit())return null;
+ const now=audio.currentTime;
+ const freq=440*Math.pow(2,(midi-69)/12);
+ const group=audio.createGain();group.gain.setValueAtTime(.0001,now);group.gain.exponentialRampToValueAtTime(.19,now+.04);
+ group.connect(master);
+ const partials=[{type:'sine',gain:.74,mul:1},{type:'triangle',gain:.13,mul:2},{type:'sine',gain:.07,mul:3}];
+ const oscs=[];
+ partials.forEach(part=>{
+  const osc=audio.createOscillator(),g=audio.createGain();
+  osc.type=part.type;osc.frequency.value=freq*part.mul;g.gain.value=part.gain;
+  osc.connect(g);g.connect(group);osc.start(now);oscs.push(osc);
+ });
+ const air=audio.createBufferSource();air.buffer=noiseBuffer;air.loop=true;
+ const filt=audio.createBiquadFilter();filt.type='bandpass';filt.frequency.value=Math.min(6000,freq*3);filt.Q.value=.75;
+ const airGain=audio.createGain();airGain.gain.value=.018;
+ air.connect(filt);filt.connect(airGain);airGain.connect(group);air.start(now);
+ return {group,oscs,air,stopped:false};
+}
+function endVoice(v){
+ if(!v||v.stopped||!audio)return;
+ v.stopped=true;
+ const t=audio.currentTime;
+ try{v.group.gain.cancelScheduledValues(t);v.group.gain.setTargetAtTime(.0001,t,.018);
+  v.oscs.forEach(o=>o.stop(t+.16));v.air.stop(t+.16);
+ }catch(e){}
+ setTimeout(()=>{try{v.group.disconnect()}catch(e){}},450);
+}
+function recordClose(){
+ if(!activeEvent)return;
+ activeEvent.duration=Math.max(45,Math.round(performance.now()-recordStart)-activeEvent.time);
+ activeEvent=null;
+}
+function stopActive(){
+ if(voice){endVoice(voice);voice=null;}
+ if(selected){recordClose();selected=null;}
+ showFingering(null);
+}
+function setActive(btn){
+ if(selected===btn)return;
+ stopActive();
+ if(!btn)return;
+ selected=btn;voice=startVoice(+btn.dataset.midi);showFingering(btn);
+ if(recording&&events.length<LIMIT){
+  activeEvent={midi:+btn.dataset.midi,time:Math.round(performance.now()-recordStart),duration:0};
+  events.push(activeEvent);
+  info.textContent='Gravando: '+events.length+' notas.';
+  if(events.length>=LIMIT)stopRecord();
+ }
+}
+function mostRecent(){return [...held.values()].at(-1)||null;}
+function hold(id,btn){
+ if(playing)stopPlayback();
+ if(held.has(id))held.delete(id);
+ held.set(id,btn);setActive(btn);
+}
+function release(id){
+ if(!held.has(id))return;
+ held.delete(id);setActive(mostRecent());
+}
+function updateControls(){
+ rec.textContent=recording?'■ Deter gravación':'● Gravar';
+ rec.classList.toggle('af-recording',recording);
+ play.disabled=recording||playing||events.length===0;
+ clear.disabled=recording||events.length===0;
+}
+function startRecord(){
+ stopPlayback();
+ if(recording)return;
+ events=[];activeEvent=null;recording=true;recordStart=performance.now();
+ if(selected){activeEvent={midi:+selected.dataset.midi,time:0,duration:0};events.push(activeEvent);}
+ info.textContent='Gravando...';updateControls();
+}
+function stopRecord(){
+ if(!recording)return;
+ recordClose();recording=false;
+ info.textContent=events.length?'Gravación lista: '+events.length+' notas.':'Non gravaches ningunha nota.';
+ updateControls();
+}
+function stopPlayback(){
+ playTimers.forEach(clearTimeout);playTimers=[];
+ if(playbackVoice){endVoice(playbackVoice);playbackVoice=null;}
+ if(playing){playing=false;showFingering(null);updateControls();}
+}
+function doPlayback(){
+ if(recording||!events.length)return;
+ held.clear();stopActive();stopPlayback();
+ if(!audioInit())return;
+ playing=true;updateControls();info.textContent='Reproducindo a gravación...';
+ events.forEach(ev=>{
+  playTimers.push(setTimeout(()=>{
+   if(!playing)return;
+   if(playbackVoice)endVoice(playbackVoice);
+   playbackVoice=startVoice(ev.midi);showFingering(byMidi.get(ev.midi));
+  },ev.time));
+  playTimers.push(setTimeout(()=>{
+   if(!playing)return;
+   if(playbackVoice){endVoice(playbackVoice);playbackVoice=null;}
+   showFingering(null);
+  },ev.time+Math.max(ev.duration,45)));
+ });
+ const last=events[events.length-1];
+ playTimers.push(setTimeout(()=>{stopPlayback();info.textContent='Rematou a gravación.';},last.time+last.duration+180));
+}
+buttons.forEach(b=>{
+ b.addEventListener('pointerdown',e=>{
+  if(e.pointerType==='mouse'&&e.button!==0)return;
+  e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch(x){}
+  hold('p'+e.pointerId,b);
+ });
+ ['pointerup','pointercancel','lostpointercapture'].forEach(evt=>b.addEventListener(evt,e=>release('p'+e.pointerId)));
+ // Keyboard Enter / Space for accessibility (note letters handled below).
+ b.addEventListener('keydown',e=>{if(e.code==='Space'||e.code==='Enter'){e.preventDefault();if(!e.repeat)hold('focus-'+e.code,b);}});
+ b.addEventListener('keyup',e=>{if(e.code==='Space'||e.code==='Enter'){e.preventDefault();release('focus-'+e.code);}});
+ b.addEventListener('click',e=>e.preventDefault());
+});
+document.addEventListener('keydown',e=>{
+ if(e.repeat||e.altKey||e.metaKey||e.ctrlKey)return;
+ const tag=e.target?.tagName;
+ if(['INPUT','TEXTAREA','SELECT'].includes(tag)||e.target?.isContentEditable)return;
+ const key=(e.key||'').toLowerCase();
+ const b=byKey.get(key);if(!b)return;
+ e.preventDefault();hold('k'+key,b);
+});
+document.addEventListener('keyup',e=>release('k'+e.key.toLowerCase()));
+window.addEventListener('blur',()=>{held.clear();if(!playing)stopActive();});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){held.clear();if(playing)stopPlayback();stopActive();}});
+rec.addEventListener('click',()=>recording?stopRecord():startRecord());
+play.addEventListener('click',doPlayback);
+clear.addEventListener('click',()=>{stopRecord();stopPlayback();events=[];info.textContent='Gravación limpa.';updateControls();});
+vol.addEventListener('input',()=>{if(master)master.gain.value=Number(vol.value)/100;});
+updateControls();
+// Nas pantallas pequenas, comezar vendo as notas máis graves (á dereita).
+const filaNotas=root.querySelector('#af-notes-scroll');
+if(filaNotas && window.matchMedia('(max-width:690px)').matches){filaNotas.scrollLeft=filaNotas.scrollWidth;}
+})();
+</script>
+
+<script id="agm-touch-protection-script-v1">
+(function(){
+  'use strict';
+  if(window.__agmTouchProtectionV1) return;
+  window.__agmTouchProtectionV1=true;
+  function editable(el){return !!(el && el.closest && el.closest('textarea, input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=button]):not([type=submit]), [contenteditable]:not([contenteditable=false])'));}
+  function block(e){if(!editable(e.target)) e.preventDefault();}
+  for(const type of ['contextmenu','selectstart','dragstart']) document.addEventListener(type,block,{capture:true,passive:false});
+})();
+</script>

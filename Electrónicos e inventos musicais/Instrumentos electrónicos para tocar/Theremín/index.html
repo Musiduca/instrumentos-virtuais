@@ -1,0 +1,689 @@
+<!doctype html>
+<html lang="gl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>Theremín virtual V6.1 · A Guía Musical</title>
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box}
+html{background:white}
+body{margin:0;background:#fff;font:16px/1.45 'Trebuchet MS',Arial,sans-serif;color:#36493f}
+button,select,input{font:inherit}
+button{cursor:pointer}
+#theremin{max-width:1120px;margin:0 auto;padding:22px clamp(12px,3vw,30px) 35px}
+#theremin .header{display:flex;align-items:center;gap:16px;margin:0 0 17px}
+#theremin .icono{width:108px;max-width:24vw;flex:none;transform:rotate(-3deg)}
+#theremin h1{color:#396348;font-size:clamp(27px,3.7vw,39px);letter-spacing:-.7px;line-height:1.1;margin:0}
+#theremin .tagline{font-size:14px;color:#697b6d;margin:6px 0 0}
+#theremin .instrument{position:relative;border-radius:26px 21px 28px 23px;border:3px solid #d4ddcd;background:#fffefa;box-shadow:5px 6px 0 #eaf0e6;overflow:hidden;padding:clamp(12px,2.3vw,22px)}
+#theremin .scribbles{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.72}
+#theremin .instrument>*:not(.scribbles){position:relative;z-index:1}
+#theremin .toolbar{display:flex;flex-wrap:wrap;align-items:end;gap:10px 13px;padding:12px;border:1.5px solid #e0e9d9;border-radius:16px;background:#ffffffea}
+#theremin .control{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:800;color:#496855}
+#theremin .control select{border:2px solid #b3caaa;background:#fff;border-radius:11px;min-height:39px;padding:8px;color:#385742;font-size:13px;font-weight:700;min-width:119px}
+#theremin .control input[type=range]{width:117px;accent-color:#7eaf7b;cursor:pointer}
+#theremin .rng{display:flex;gap:7px;align-items:center;min-height:39px}
+#theremin output{font-size:12px;min-width:30px;text-align:right;font-variant-numeric:tabular-nums;color:#426449}
+#theremin .btn{min-height:40px;border:2px solid #a6c6a5;background:#e8f5dc;border-radius:12px;padding:8px 12px;color:#335f40;font-weight:800;font-size:13px;box-shadow:2px 2px 0 #e7eddf}
+#theremin .btn.active{background:#fae1d7;border-color:#dfa49b;color:#8b4941}
+#theremin .btn.rec{background:#ffe6ed;border-color:#e5b5c2;color:#903a54}
+#theremin .btn.rec.active{background:#f8abb7;border-color:#d26983}
+#theremin .btn:disabled{opacity:.45;cursor:not-allowed}
+#theremin button:focus-visible,#theremin select:focus-visible,#theremin input:focus-visible,#theremin #play-pad:focus-visible,#theremin summary:focus-visible{outline:3px solid #668add;outline-offset:3px}
+#theremin .wood-shell{position:relative;margin-top:16px;padding:16px clamp(10px,2vw,20px) 14px;border-radius:28px 22px 29px 25px;border:4px solid #ad7642;background:#f7dbaf;box-shadow:inset 0 0 0 4px #ffeccb,4px 5px 0 #ecdfc8;overflow:hidden}
+#theremin .wood-shell:before{content:"";position:absolute;inset:0;opacity:.18;pointer-events:none;background:repeating-linear-gradient(6deg,transparent 0 18px,#b68450 20px,transparent 23px 62px)}
+#theremin .wood-shell>*{position:relative}
+#theremin .antenna-row{display:grid;grid-template-columns:70px minmax(0,1fr) 70px;gap:7px;align-items:end;min-height:106px}
+#theremin .antenna{display:flex;flex-direction:column;align-items:center;justify-content:end;gap:2px;color:#735d54;font-size:11px;font-weight:900;line-height:1.1;text-align:center}
+#theremin .antenna svg{width:62px;height:73px;overflow:visible}
+#theremin .antenna.pitch svg{height:105px}
+#theremin .antenna-center{text-align:center;padding-bottom:8px}
+#theremin .antenna-center strong{display:block;font-size:15px;color:#694d6e}
+#theremin .antenna-center span{font-size:12px;color:#776c63}
+#theremin .pad-wrap{display:grid;grid-template-columns:minmax(0,1fr);position:relative;margin:5px 0 0}
+#theremin #play-pad{height:clamp(265px,37vw,375px);position:relative;overflow:hidden;touch-action:none;cursor:crosshair;border:3px solid #8eafa7;border-radius:20px 17px 22px 19px;background:#fcfffc;box-shadow:inset 0 0 0 5px #fffffff0;outline-offset:3px}
+#theremin #play-pad:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#fce4e8aa 0%,#fff2d6ad 18%,#eef8dce0 40%,#dff7ffba 62%,#d9e8ffad 80%,#fce8f5b0 100%);opacity:.6}
+#theremin .pad-doodles{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.3}
+#theremin #play-pad:after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(90deg,transparent 0 calc(100% / 8 - 1px),#ffffff85 calc(100% / 8 - 1px) calc(100% / 8));opacity:.45}
+#theremin .axis-y{position:absolute;left:12px;top:11px;bottom:43px;display:flex;flex-direction:column;justify-content:space-between;align-items:start;pointer-events:none;font-size:12px;font-weight:900;color:#426c6a;text-shadow:0 1px #fff}
+#theremin .axis-x{position:absolute;bottom:7px;left:8px;right:8px;display:flex;justify-content:space-between;pointer-events:none;color:#546a67;font-size:12px;font-weight:900}
+#theremin .note-labels{position:absolute;left:19px;right:19px;bottom:35px;height:31px;pointer-events:none}
+#theremin .tick{position:absolute;bottom:0;transform:translateX(-50%);text-align:center;white-space:nowrap;font-size:10px;font-weight:800;color:#3f4a43}
+#theremin .tick i{display:block;margin:3px auto 0;width:7px;height:12px;background:var(--note);border:1px solid #ffffff9a;border-radius:4px;transform:rotate(-7deg)}
+#theremin .track-h,#theremin .track-v{position:absolute;pointer-events:none;z-index:3;opacity:.6}
+#theremin .track-v{top:0;bottom:0;border-left:2px dashed #3d6870;left:50%}
+#theremin .track-h{left:0;right:0;border-top:2px dashed #3d6870;top:50%}
+#theremin .crosspoint{width:31px;height:31px;border:5px solid #f89e63;box-shadow:0 0 0 3px #fff,0 0 0 5px #7959a7;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none;z-index:5;border-radius:50%;background:#ffffffa3;transition:background .1s}
+#theremin .crosspoint.on{background:#fff2a6;box-shadow:0 0 0 3px #fff,0 0 0 6px #7959a7,0 0 19px #f5ba6b}
+#theremin #wave{position:absolute;left:10%;top:26%;width:80%;height:40%;pointer-events:none;opacity:.7;z-index:2}
+#theremin #wave path{fill:none;stroke:#7953af;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+#theremin .note-display{z-index:6;position:absolute;top:10px;right:12px;border-radius:13px;border:1.5px solid #b0c6b2;background:#ffffffea;padding:6px 10px;box-shadow:2px 2px 0 #e5e9da;color:#3c6247;font-weight:900;font-size:13px;font-variant-numeric:tabular-nums;pointer-events:none}
+#theremin .underpad{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;padding:9px 4px 0;font-size:12px;color:#5f735f;font-weight:750}
+#theremin .underpad .light{display:inline-block;width:10px;height:10px;border-radius:50%;background:#c5cbc1;margin-right:6px;vertical-align:middle;border:1px solid #a7baaa}
+#theremin .underpad .light.playing{background:#82bf72;box-shadow:0 0 0 4px #e6f5d8}
+#theremin .below{margin-top:13px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#theremin audio{max-width:300px;width:100%;height:36px}
+#theremin .help{margin-top:16px;background:#ffffffdf;border:1.5px solid #d7e4d1;border-radius:13px;padding:3px 12px}
+#theremin summary{cursor:pointer;font-weight:800;color:#477055;padding:9px 0;font-size:13px}
+#theremin .help p{margin:6px 0 11px;font-size:13px;color:#617162}
+#theremin .status{font-size:12px;color:#55715e;min-height:17px;margin:4px 0 0}
+@media(max-width:650px){#theremin .header{gap:8px}#theremin .icono{width:75px}#theremin .antenna-row{grid-template-columns:45px minmax(0,1fr) 45px;min-height:74px}#theremin .antenna svg{width:45px;height:57px}#theremin .antenna.pitch svg{height:83px}#theremin .antenna{font-size:9px}#theremin .antenna-center strong{font-size:12px}#theremin .antenna-center span{font-size:10px}#theremin .wood-shell{padding:8px}#theremin #play-pad{height:300px}#theremin .tick:not(.major){display:none}#theremin .axis-x{font-size:10px}#theremin .axis-y{font-size:10px}#theremin .toolbar{gap:7px;padding:9px}#theremin .control input[type=range]{width:88px}}
+@media(prefers-reduced-motion:reduce){#theremin .crosspoint{transition:none}}
+
+/* V5: dúas antenas manipuladas con dúas mans: ilustración, non plano XY. */
+#theremin .wood-shell{background:#fffdfa;border-color:#e0d7be;padding:14px 13px 10px;overflow:visible}
+#theremin .wood-shell:before{display:none}
+#theremin .experience-title{display:flex;gap:8px 16px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:0 4px 11px;color:#6c5d63;font-size:13px;font-weight:850}
+#theremin .world{position:relative;min-height:540px;border:2px solid #dddfcf;border-radius:24px;background:#fffef9;overflow:hidden;padding:14px 16px 132px}
+#theremin .world:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.7;background:repeating-linear-gradient(161deg,transparent 0 95px,#c0eadb40 98px 102px,transparent 110px 190px),repeating-linear-gradient(21deg,transparent 0 125px,#ffc9bd4a 129px 134px,transparent 142px 220px)}
+#theremin .scene-doodles{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.75;z-index:0}
+#theremin .world-art{position:absolute;left:0;bottom:0;width:100%;height:100%;pointer-events:none;z-index:0}
+#theremin .antenna-interactions{position:relative;z-index:2;display:grid;grid-template-columns:minmax(190px,30%) minmax(0,1fr);gap:18px;align-items:start}
+#theremin .interaction{min-width:0}
+#theremin .zone-title{margin:0 0 5px;color:#45614e;font-weight:900;font-size:14px;display:flex;gap:7px;align-items:center;justify-content:center}
+#theremin .zone-tip{text-align:center;font-size:11px;color:#6d796d;margin:0 0 8px;min-height:17px}
+#theremin .zone{position:relative;height:300px;border:2px dashed #a6bfa6;border-radius:22px;touch-action:none;user-select:none;cursor:none;background:rgba(255,255,255,.58);outline-offset:4px}
+#theremin .volume-zone{border-color:#deb8cc;background:linear-gradient(180deg,#f2e1f172,#ffffffb8 53%,#ffe7ed55)}
+#theremin .pitch-zone{border-color:#abcdd6;background:linear-gradient(90deg,#fff5db70,#e7f5e963,#d9efff8f)}
+#theremin .volume-zone:focus-visible,#theremin .pitch-zone:focus-visible{outline:3px solid #527ab7}
+#theremin .zone .guidetext{position:absolute;left:11px;right:11px;z-index:2;font-size:11px;font-weight:800;color:#766e76;pointer-events:none;display:flex;justify-content:space-between}
+#theremin .volume-zone .guidetext{justify-content:center}
+#theremin .guidetext.top{top:10px}
+#theremin .guidetext.bottom{bottom:8px}
+#theremin .volume-loop{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);width:128px;height:87px;opacity:.84;pointer-events:none}
+#theremin .volume-distance{position:absolute;inset:18px 12px 90px;display:flex;flex-direction:column;justify-content:space-around;align-items:center;pointer-events:none}
+#theremin .volume-distance span{width:68%;border-bottom:2px dashed #d6b3d0;border-radius:50%;transform:rotate(-4deg);opacity:.8}
+#theremin .pitch-antenna{position:absolute;right:17px;top:20px;height:218px;width:18px;z-index:2;pointer-events:none}
+#theremin .pitch-antenna svg{width:100%;height:100%;overflow:visible}
+#theremin .antenna-glow{position:absolute;right:0;top:30px;bottom:46px;width:30%;border-radius:50%;background:radial-gradient(ellipse at right,#bce4f85c,transparent 70%);pointer-events:none}
+#theremin .pitch-rule{position:absolute;left:22px;right:22px;bottom:30px;height:39px;z-index:4;pointer-events:none;border-top:2px solid #ffffffa6}
+#theremin .pitch-tick{position:absolute;top:3px;transform:translateX(-50%);display:flex;align-items:center;flex-direction:column;gap:2px;white-space:nowrap;font-weight:900;color:#39483e;font-size:9px}
+#theremin .pitch-tick i{width:5px;height:12px;border-radius:4px;background:var(--note);border:1px solid #6c7c7857;box-shadow:0 0 0 2px #ffffffce}
+#theremin .pitch-tick .name{padding:0 1px;background:#ffffffbb;border-radius:3px}
+#theremin .pitch-tick .name.minor-name{font-size:8px}
+#theremin .hand-marker{position:absolute;left:50%;top:50%;width:70px;height:87px;transform:translate(-41%,-60%) rotate(-8deg);z-index:7;pointer-events:none;filter:drop-shadow(2px 3px 0 #b0aa956e);transition:left .035s linear,top .035s linear}
+#theremin .hand-marker svg{width:100%;height:100%;overflow:visible}
+#theremin .hand-marker.on{filter:drop-shadow(1px 2px 0 #b0aa956e) drop-shadow(0 0 6px #ffcc92)}
+#theremin .volume-zone .hand-marker{left:55%;top:54%;transform:translate(-22%,-58%) rotate(12deg)}
+#theremin .pitch-zone .hand-marker{left:50%;top:47%}
+#theremin .hand-marker .handfill{fill:#ffe0b8;stroke:#966b58;stroke-width:3.6;stroke-linejoin:round;stroke-linecap:round}
+#theremin .hand-marker .handaccent{fill:none;stroke:#f1b07d;stroke-width:2.5;stroke-linecap:round}
+#theremin .hand-marker .sleeve{fill:#a5d0f7;stroke:#597fb3;stroke-width:3}
+#theremin .near-note{position:absolute;top:9px;left:12px;z-index:9;font-size:13px;min-width:90px;font-weight:900;color:#41634f;padding:5px 8px;background:#ffffffec;border:1.5px solid #d4e4d1;border-radius:10px;pointer-events:none}
+#theremin .vol-num{position:absolute;right:8px;top:9px;background:#fffdfcec;border:1px solid #dfd8de;border-radius:10px;padding:5px 7px;font-size:12px;color:#765372;font-weight:900;z-index:8;pointer-events:none}
+#theremin #wave{left:22%;top:auto;bottom:10px;width:56%;height:17%;opacity:.42;z-index:1}
+#theremin .cabinet-label{position:absolute;bottom:43px;left:0;right:0;z-index:1;font-size:14px;letter-spacing:.035em;font-weight:900;text-align:center;color:#765140;pointer-events:none}
+#theremin .note-guide{font-size:11px;font-weight:700;color:#527166;text-align:right;margin:5px 5px 0;position:relative;z-index:3}
+#theremin .underpad{padding-top:12px}
+@media(max-width:780px){
+ #theremin .antenna-interactions{grid-template-columns:minmax(100px,31%) minmax(0,1fr);gap:8px}
+ #theremin .world{padding:10px 8px 116px;min-height:465px}
+ #theremin .zone{height:255px}
+ #theremin .hand-marker{width:56px;height:72px}
+ #theremin .pitch-antenna{height:178px;right:7px}
+ #theremin .volume-loop{width:92px;height:67px}
+ #theremin .pitch-tick .name{display:none}
+ #theremin .pitch-tick.major .name{display:block;font-size:9px}
+ #theremin .pitch-tick{font-size:8px}
+ #theremin .pitch-rule{bottom:25px;left:13px;right:13px}
+ #theremin .zone-title{font-size:12px}
+ #theremin .zone-tip{font-size:10px}
+ #theremin .cabinet-label{bottom:29px;font-size:12px}
+}
+@media(max-width:420px){
+ #theremin .world{padding:7px 5px 100px;min-height:423px}
+ #theremin .zone{height:235px}
+ #theremin .zone-title{font-size:11px;gap:3px}
+ #theremin .zone-tip{font-size:9px}
+ #theremin .volume-loop{width:75px}
+ #theremin .hand-marker{width:47px;height:62px}
+ #theremin .near-note{font-size:11px;min-width:0;padding:3px 5px}
+ #theremin .pitch-antenna{height:150px}
+ #theremin .pitch-rule{left:7px;right:7px}
+}
+
+
+/* V6 · zona da man esquerda estreita, só vertical; zona de altura aberta */
+/* A regra antiga #play-pad tiña dous ID e sobrepoñíase á nova clase .pitch-zone. */
+#theremin #play-pad{height:344px;overflow:visible;border:none;border-radius:0;background:transparent;box-shadow:none;cursor:none;outline-offset:3px}
+#theremin #play-pad::before,#theremin #play-pad::after{display:none!important}
+#theremin .vol-num{white-space:nowrap}
+
+#theremin .world{min-height:575px;padding:14px 16px 150px;background:#fffefa;overflow:hidden}
+#theremin .antenna-interactions{grid-template-columns:clamp(115px,15vw,150px) minmax(0,1fr);gap:13px;align-items:start}
+#theremin .interaction{min-width:0}
+#theremin .zone-title{font-size:13px;white-space:nowrap}
+#theremin .zone-tip{font-size:10px;line-height:1.3;min-height:30px}
+#theremin .volume-zone{height:318px;border:2px dashed #d5a4c6;border-radius:18px;background:linear-gradient(180deg,#f8eafa8a,#fffdf5a1);box-shadow:inset 0 0 0 4px #fff9ffb8}
+#theremin .volume-distance{inset:30px 7px 65px}
+#theremin .volume-distance span{width:90%}
+#theremin .volume-zone .hand-marker{left:46%;width:51px;height:68px}
+#theremin .volume-zone .guidetext{font-size:10px;line-height:1.05;left:4px;right:4px}
+#theremin .volume-zone .vol-num{top:auto;bottom:39px;right:50%;transform:translateX(50%)}
+#theremin .pitch-zone{height:344px;overflow:visible;border:0;border-radius:0;background:transparent;box-shadow:none;outline-offset:2px;touch-action:none}
+#theremin .pitch-zone:before{display:none}
+#theremin .pitch-zone .guidetext.bottom{bottom:6px;left:18px;right:6%;background:transparent}
+#theremin .pitch-zone #wave{left:13%;bottom:27px;width:75%;height:19%;opacity:.27}
+#theremin .pitch-zone .hand-marker{top:42%}
+#theremin .pitch-zone .near-note{left:13px;top:8px;background:#fffffff0}
+#theremin .pitch-antenna{display:none}/* antena completa no debuxo, sen recortes nin duplicados */
+#theremin .pitch-rule{position:absolute;z-index:5;left:31%;right:6.5%;bottom:101px;height:30px;border-top:0;pointer-events:none}
+#theremin .pitch-tick{top:0;font-size:10px}
+#theremin .pitch-tick i{width:9px;height:11px;border-radius:4px;background:var(--note);box-shadow:0 1px 0 #704f3d55;border:1px solid #ffffff90}
+#theremin .pitch-tick .name{background:#fff9e3e8;border:1px solid #efcf9a;border-radius:4px;padding:1px 2px;color:#694731}
+#theremin .note-guide{text-align:left}
+@media(max-width:780px){
+ #theremin .world{padding:10px 7px 115px;min-height:477px}
+ #theremin .antenna-interactions{grid-template-columns:105px minmax(0,1fr);gap:4px}
+ #theremin .volume-zone{height:255px}
+ #theremin .pitch-zone{height:270px}
+ #theremin #play-pad{height:270px}
+ #theremin .pitch-rule{bottom:82px;left:30%;right:6%;height:26px}
+ #theremin .volume-zone .hand-marker{width:43px;height:59px}
+ #theremin .hand-marker{width:53px;height:69px}
+ #theremin .zone-title{font-size:11px}
+ #theremin .zone-tip{font-size:9px;min-height:27px}
+ #theremin .pitch-tick .name{display:none}
+ #theremin .pitch-tick.major .name{display:block;font-size:9px}
+ #theremin .pitch-tick i{height:10px;width:7px}
+}
+@media(max-width:430px){
+ #theremin .world{padding:7px 4px 100px;min-height:425px}
+ #theremin .antenna-interactions{grid-template-columns:88px minmax(0,1fr);gap:2px}
+ #theremin .volume-zone{height:227px}
+ #theremin .pitch-zone{height:232px}
+ #theremin #play-pad{height:232px}
+ #theremin .volume-zone .hand-marker{width:37px;height:52px}
+ #theremin .pitch-zone .hand-marker{width:46px;height:60px}
+ #theremin .volume-zone .guidetext{font-size:9px}
+ #theremin .pitch-rule{left:30%;right:6%;bottom:68px;height:22px}
+ #theremin .pitch-tick .name{display:none}
+ #theremin .pitch-tick.major .name{display:block;font-size:8px}
+ #theremin .pitch-tick i{height:9px;width:6px}
+ #theremin .zone-title{font-size:9px}
+ #theremin .zone-tip{font-size:8px}
+ #theremin .pitch-zone .guidetext.bottom{font-size:10px}
+}
+
+/* V6.1 — marcas no mesmo eixe de altura que utiliza a man dereita. */
+#theremin .pitch-zone #note-labels{
+ position:absolute;left:0;right:0;bottom:-53px;top:auto;
+ height:33px;border:0;z-index:6;pointer-events:none;
+}
+#theremin .pitch-zone .pitch-tick{
+ top:0;bottom:auto;transform:translateX(-50%);font-size:10px;
+ transition:filter .09s,opacity .09s;
+}
+#theremin .pitch-zone .pitch-tick i{height:14px;width:7px;box-shadow:0 1px 0 #705b4930,0 0 0 2px #fff;}
+#theremin .pitch-zone .pitch-tick.playing-note i{
+ height:19px;width:10px;box-shadow:0 0 0 3px #fff,0 0 0 5px var(--note);
+}
+#theremin .pitch-zone .pitch-tick.playing-note .name{
+ background:#fff7db;border-color:var(--note);font-weight:950;
+}
+@media(max-width:780px){
+ #theremin .pitch-zone #note-labels{bottom:-55px;height:28px}
+ #theremin .pitch-zone .pitch-tick i{height:11px;width:6px}
+ #theremin .pitch-zone .pitch-tick.playing-note i{height:15px;width:9px}
+}
+@media(max-width:430px){
+ #theremin .pitch-zone #note-labels{bottom:-61px;height:24px}
+ #theremin .pitch-zone .pitch-tick i{height:9px;width:5px}
+ #theremin .pitch-zone .pitch-tick.playing-note i{height:13px;width:8px}
+}
+</style>
+<style id="agm-touch-protection-v1">
+/* A Guía Musical: protección fronte á pulsación prolongada. */
+body, body * {-webkit-touch-callout:none; -webkit-user-select:none; user-select:none;}
+body input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=button]):not([type=submit]), body textarea, body [contenteditable]:not([contenteditable=false]), body [contenteditable]:not([contenteditable=false]) * {-webkit-user-select:text; user-select:text; -webkit-touch-callout:default;}
+body img, body svg {-webkit-user-drag:none;}
+</style>
+</head>
+<body>
+<main id="theremin">
+  <header class="header">
+    <svg class="icono" viewBox="0 0 126 100" role="img" aria-label="Debuxo dun theremín feito con ceras" xmlns="http://www.w3.org/2000/svg">
+      <g stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14 52 L78 44 L113 65 L51 76Z" fill="#eccb9a" stroke="#855742" stroke-width="5"/>
+      <path d="M14 52L18 70L52 87L51 76M52 87L113 74L113 65" fill="#d99d71" stroke="#91573c" stroke-width="4"/>
+      <path d="M96 54L97 9" stroke="#7a5b9d" stroke-width="6"/><path d="M100 56L100 10" stroke="#d7bedf" stroke-width="2"/>
+      <path d="M22 52 C-3 29 3 18 23 20 C44 22 49 39 28 54" fill="none" stroke="#8258a9" stroke-width="6"/>
+      <circle cx="56" cy="63" r="7" fill="#ef9b57" stroke="#91573c" stroke-width="2"/><circle cx="78" cy="60" r="6" fill="#98c978" stroke="#91573c" stroke-width="2"/>
+      <path d="M13 9l8 7M52 12l-5 10M111 31l7 7" stroke="#eeca53" stroke-width="5"/>
+      </g>
+    </svg>
+    <div><h1>O noso theremín virtual</h1><p class="tagline">Fai música movendo as mans... sen tocar as antenas!</p></div>
+  </header>
+  <div class="instrument">
+    <svg class="scribbles" viewBox="0 0 1000 800" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 60q70 -39 115 0t100 -20M790 24q42 54 101 0t109 24" stroke="#f5a2ba" stroke-width="14" fill="none" stroke-linecap="round" opacity=".55"/>
+      <path d="M12 380q38 -80 58 -29t-30 81M950 350q-30 -50 -55 5t18 97" stroke="#85c7e9" stroke-width="15" fill="none" stroke-linecap="round" opacity=".5"/>
+      <path d="M10 740l80 -48 48 30 47 -60M806 728q65 -70 108 0t85-40" stroke="#92d18b" stroke-width="16" fill="none" opacity=".5"/>
+      <path d="M288 20l12 33 16 -30 12 30 12 -34M541 755l30 16 32 -29 34 24 34 -25" stroke="#edbe4b" stroke-width="13" fill="none" opacity=".65"/>
+    </svg>
+    <div class="toolbar">
+      <label class="control">Timbre
+        <select id="tone">
+          <option value="classic">Theremín clásico</option>
+          <option value="soft">Suave</option>
+          <option value="space">Espacial</option>
+        </select>
+      </label>
+      <label class="control">Notas
+        <select id="mode"><option value="free">Glissando libre</option><option value="scale">Escala de Do</option></select>
+      </label>
+      <label class="control" for="vibrato">Vibrato
+        <span class="rng"><input id="vibrato" type="range" min="0" max="100" value="20"><output id="vibrato-val">20 %</output></span>
+      </label>
+      <label class="control" for="volume">Volume
+        <span class="rng"><input id="volume" type="range" min="0" max="100" value="75"><output id="volume-val">75 %</output></span>
+      </label>
+      <button class="btn" id="hold" type="button" aria-pressed="false">Manter son</button>
+      <button class="btn rec" id="record" type="button" aria-pressed="false">● Gravar</button>
+    </div>
+
+    
+<section class="wood-shell" aria-label="Theremín con antena de volume e antena de altura">
+  <div class="experience-title"><span>Dúas antenas · dúas mans</span><span>Sen tocar o metal, move as mans arredor das antenas</span></div>
+  <div class="world">
+    <svg class="scene-doodles" viewBox="0 0 960 550" preserveAspectRatio="none" aria-hidden="true">
+      <g fill="none" stroke-linecap="round" opacity=".64">
+      <path d="M18 40l48 12-37 22 53 15M752 34q58-47 124 5t77-1" stroke="#f1a9b7" stroke-width="12"/>
+      <path d="M0 277q35-24 58 12t42-17M832 283q52-43 102 6" stroke="#88cceb" stroke-width="14"/>
+      <path d="M8 528q50-60 102-8t90-19M643 512q60-52 125-12t152-2" stroke="#91c989" stroke-width="13"/>
+      <path d="M195 26l23 18 23-27 16 20M470 526l30-20 20 27 32-20" stroke="#eac95e" stroke-width="10"/>
+      </g>
+    </svg>
+    <svg class="world-art" viewBox="0 0 960 550" preserveAspectRatio="none" aria-hidden="true">
+      <!-- Madeira vista de fronte e perspectiva, como un theremín auténtico -->
+      <path d="M145 421L830 417L938 452L285 472Z" fill="#edc89b" stroke="#9c6545" stroke-width="8" stroke-linejoin="round"/>
+      <path d="M145 421L144 490L285 535L285 472Z" fill="#bd845c" stroke="#8a5741" stroke-width="8" stroke-linejoin="round"/>
+      <path d="M285 472L938 452L939 511L285 535Z" fill="#db9c6c" stroke="#966342" stroke-width="8" stroke-linejoin="round"/>
+      <path d="M165 427L825 425" stroke="#fce2b8" stroke-width="7" opacity=".7"/>
+      <path d="M308 484L920 466" stroke="#f7cc8d" stroke-width="5" opacity=".72"/>
+      <path d="M311 506q100-13 168-9t136-7 200-8" fill="none" stroke="#b77953" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+      <circle cx="445" cy="485" r="14" fill="#ffca69" stroke="#8f6547" stroke-width="5"/>
+      <circle cx="531" cy="480" r="12" fill="#a7cddb" stroke="#8f6547" stroke-width="5"/>
+      <circle cx="616" cy="474" r="11" fill="#d9a8e7" stroke="#8f6547" stroke-width="5"/>
+      <path d="M150 408C80 360 78 302 144 306S225 360 160 408" fill="none" stroke="#765392" stroke-width="13" stroke-linecap="round"/>
+      <path d="M150 408C91 356 94 312 144 315S206 359 159 399" fill="none" stroke="#cdaee9" stroke-width="4" stroke-linecap="round"/>
+      <path d="M900 453L900 75" fill="none" stroke="#775a9a" stroke-width="14" stroke-linecap="round"/>
+      <path d="M906 450L906 76" fill="none" stroke="#d7bfe9" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="900" cy="74" r="9" fill="#9c85b0"/>
+    </svg>
+    <div class="antenna-interactions">
+      <div class="interaction">
+        <p class="zone-title">Man esquerda · VOLUME</p>
+        <p class="zone-tip">↑ / ↓ · só vertical</p>
+        <div id="volume-pad" class="zone volume-zone" role="slider" tabindex="0" aria-label="Man esquerda: regular o volume coa antena de aro" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+          <div class="volume-distance" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+          <div class="guidetext top">↑ Máis son</div><div class="guidetext bottom">↓ Aro: silencio</div>
+          <div id="volume-hand" class="hand-marker"><svg viewBox="0 0 84 112" aria-hidden="true"><path class="sleeve" d="M29 91L30 112H72L71 86Z"/><path class="handfill" d="M31 98C24 89 18 85 15 73L5 47C4 39 12 36 17 43L29 64L21 30C18 19 29 15 34 24L43 52L37 17C35 7 47 7 49 17L54 49L53 20C53 10 64 10 65 22L67 57L67 38C67 29 79 29 79 41L79 70C77 91 68 98 57 101Z"/><path class="handaccent" d="M36 71Q44 65 53 71M53 71Q60 67 68 72"/></svg></div>
+          <div id="volume-display" class="vol-num">50 %</div>
+        </div>
+      </div>
+      <div class="interaction">
+        <p class="zone-title">Man dereita · ALTURA</p>
+        <p class="zone-tip">← / → · glissando libre</p>
+        <div id="play-pad" class="zone pitch-zone" role="slider" tabindex="0" aria-label="Man dereita: altura do son pola proximidade á antena vertical" aria-valuemin="60" aria-valuemax="84" aria-valuenow="72">
+          <div class="antenna-glow"></div>
+          <div id="note-display" class="near-note" aria-live="off">Do5 · 523 Hz</div>
+          <svg id="wave" viewBox="0 0 600 100" preserveAspectRatio="none" aria-hidden="true"><path id="wave-path" d="M0 50L600 50"/></svg>
+          <div id="pitch-hand" class="hand-marker"><svg viewBox="0 0 84 112" aria-hidden="true"><path class="sleeve" d="M29 91L30 112H72L71 86Z"/><path class="handfill" d="M31 98C24 89 18 85 15 73L5 47C4 39 12 36 17 43L29 64L21 30C18 19 29 15 34 24L43 52L37 17C35 7 47 7 49 17L54 49L53 20C53 10 64 10 65 22L67 57L67 38C67 29 79 29 79 41L79 70C77 91 68 98 57 101Z"/><path class="handaccent" d="M36 71Q44 65 53 71M53 71Q60 67 68 72"/></svg></div>
+          <!-- A regra comparte o mesmo espazo de coordenadas ca a man. -->
+          <div class="pitch-rule" id="note-labels" aria-label="Posicións exactas das notas naturais"></div>
+          <div class="guidetext bottom"><span>← Grave</span><span>Agudo →</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="cabinet-label" aria-hidden="true">O NOSO THEREMÍN</div>
+  </div>
+  <p class="note-guide">As marcas indican a posición exacta da man para cada nota natural.</p>
+  <div class="underpad"><span><i id="pilot" class="light"></i><span id="playing-status">Preparado para tocar</span></span><span>Rango: Do4 – Do6 · 2 oitavas</span></div>
+</section>
+    <div class="below"><button class="btn" id="listen" type="button" disabled>Escoitar gravación</button><button class="btn" id="download" type="button" disabled>Gardar audio</button><audio id="recorded-audio" controls hidden></audio></div>
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+    <details class="help"><summary>Como tocar o theremín</summary>
+      <p>A man dereita desprázase horizontalmente cara á antena vertical, sen recadro: canto máis preto, máis agudo. A man esquerda só se move arriba e abaixo: abaixo, menos volume; arriba, máis. Preme e arrastra na zona de altura para facer soar o instrumento. En pantallas multitáctiles pódense mover dúas mans á vez; co rato, activa «Manter son» para alternar entre as zonas. As marcas de cores indican a posición horizontal exacta de cada nota natural.</p>
+      <p><strong>Teclado:</strong> mantén premido <strong>Espazo</strong> para soar; mantén <strong>← →</strong> para facer glissando continuo e <strong>↑ ↓</strong> para regular o volume; as frechas poden utilizarse mentres mantés premido Espazo ou «Manter son». En «Escala de Do», as notas axústanse ás teclas brancas do piano.</p>
+      <p><strong>Son:</strong> síntese electrónica cálida, con harmónicos e expresión continua, inspirada nos theremíns analóxicos. Clásico: cálido e vocal, con harmónicos audibles; Suave: onda case pura, sen batementos e con ataque máis lento; Espacial: harmónicos metálicos, modulación e eco.</p>
+    </details>
+  </div>
+</main>
+<style id="agm-common-recorder-css">
+#agm-common-recorder{box-sizing:border-box;flex:0 0 100%;grid-column:1/-1;width:100%;max-width:980px;margin:12px auto;padding:10px 12px;border:2px solid #c9dfc1;border-radius:14px;background:#f4faef;color:#304d3c;font:14px/1.35 Arial,sans-serif;touch-action:manipulation;user-select:none;position:relative}
+#agm-common-recorder .agm-rec-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px}
+#agm-common-recorder #agm-rec-clock{font-variant-numeric:tabular-nums;font-weight:bold}
+#agm-common-recorder .agm-rec-buttons{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+#agm-common-recorder button{appearance:none;box-sizing:border-box;min-height:40px;padding:7px 12px;border:1px solid #8eae88;border-radius:10px;background:#fff;color:#304d3c;font:bold 14px/1.2 Arial,sans-serif;cursor:pointer;touch-action:manipulation;white-space:normal;box-shadow:none}
+#agm-common-recorder button:disabled{opacity:.47;cursor:default}
+#agm-common-recorder #agm-rec-start{background:#fce2e1;border-color:#d19a99;color:#803d3a}
+#agm-common-recorder #agm-rec-start[aria-pressed=true]{background:#e8a29e;color:#702d29}
+#agm-common-recorder #agm-rec-mp3{background:#dcefd4}
+#agm-common-recorder audio{width:100%;max-width:450px;margin-top:8px}
+#agm-common-recorder [hidden],.agm-legacy-rec{display:none!important}
+#agm-common-recorder p{font:12px/1.4 Arial,sans-serif;color:#506657;margin:8px 0 0;min-height:17px}
+#agm-common-recorder .agm-legacy-toggle{font:11px/1.3 Arial,sans-serif;min-height:24px;padding:2px 6px;margin-top:5px;border:0;background:transparent;text-decoration:underline;color:#536d58;box-shadow:none}
+</style>
+<script id="agm-common-recorder-script">
+window.AGMInstrumentName="Theremín";window.AGMOldRecordingSelectors="#record,#listen,#download,#recorded-audio";
+(function(){
+'use strict';
+if(window.AGMRecorder)return;
+const contexts=new Map(), limit=300;
+let mode='idle',capture=null,blocks=[],frames=0,rate=44100,peak=0,wavURL='',mp3=null,serial=0,worker=null,ui=null;
+const title=document.title||'Instrumento';
+const name=(window.AGMInstrumentName||title).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-zA-Z0-9]+/g,'-').replace(/^-|-$/g,'')||'instrumento';
+function status(s){if(ui)ui.status.textContent=s;}
+function refresh(){if(!ui)return;const busy=mode==='recording'||mode==='stopping',has=frames>0;ui.start.disabled=busy||mode==='encoding';ui.stop.disabled=mode!=='recording';ui.listen.disabled=busy||!has;ui.mp3.disabled=busy||!has||mode==='encoding';ui.clear.disabled=busy||(!has&&mode!=='encoding');ui.wav.disabled=busy||!has;ui.start.setAttribute('aria-pressed',String(busy));ui.clock.textContent=String(Math.floor(frames/rate/60)).padStart(2,'0')+':'+String(Math.floor(frames/rate)%60).padStart(2,'0');}
+function attach(ctx,entry){if(mode!=='recording'||capture||ctx.state==='closed')return;try{
+ const mix=ctx.createGain(),proc=ctx.createScriptProcessor(4096,2,2),mute=ctx.createGain();mute.gain.value=0;
+ mix.connect(proc);proc.connect(mute);mute.connect(ctx.destination);
+ capture={ctx,entry,mix,proc,mute,connected:new Set()};rate=ctx.sampleRate;
+ for(const source of entry.sources)connectTap(source);
+ proc.onaudioprocess=function(e){if(!capture||capture.proc!==proc||(mode!=='recording'&&mode!=='stopping'))return;
+ const input=e.inputBuffer,l=input.getChannelData(0),r=input.numberOfChannels>1?input.getChannelData(1):l;
+ const n=Math.min(l.length,Math.max(0,Math.floor(limit*rate)-frames));if(n<=0)return;
+ const left=new Int16Array(n),right=new Int16Array(n);for(let i=0;i<n;i++){let a=Math.max(-1,Math.min(1,l[i])),b=Math.max(-1,Math.min(1,r[i]));peak=Math.max(peak,Math.abs(a),Math.abs(b));left[i]=a<0?a*32768:a*32767;right[i]=b<0?b*32768:b*32767;}
+ blocks.push({left,right});frames+=n;refresh();if(mode==='recording'&&frames>=limit*rate)finish('Límite de 5 minutos alcanzado.');};
+ status('Gravando o son do instrumento…');
+ }catch(e){cleanup();mode='idle';status('Non se puido iniciar a gravación neste navegador.');refresh();}}
+function connectTap(source){if(!capture||capture.connected.has(source))return;source.connect(capture.mix);capture.connected.add(source);}
+// Preserves the original connection and return value; taps only live output, never offline rendering.
+function connect(source,ctx){const result=source.connect(ctx.destination);let entry=contexts.get(ctx);if(!entry){entry={sources:new Set()};contexts.set(ctx,entry);}entry.sources.add(source);if(mode==='recording'){if(!capture)attach(ctx,entry);if(capture&&capture.ctx===ctx)connectTap(source);}return result;}
+window.AGMRecorder={connect};
+function cleanup(){if(!capture)return;const c=capture;capture=null;c.proc.onaudioprocess=null;for(const n of c.connected){try{n.disconnect(c.mix);}catch(e){}}for(const n of [c.mix,c.proc,c.mute]){try{n.disconnect();}catch(e){}}}
+function reset(){serial++;if(worker){worker.terminate();worker=null;}if(ui){ui.player.pause();ui.player.removeAttribute('src');ui.player.load();ui.player.hidden=true;ui.listen.textContent='Escoitar';ui.wav.hidden=true;}if(wavURL){URL.revokeObjectURL(wavURL);wavURL='';}blocks=[];frames=0;peak=0;mp3=null;}
+function start(){if(mode==='recording'||mode==='stopping'||mode==='encoding')return;if(frames&&!confirm('Queres substituír a gravación anterior?'))return;reset();mode='recording';status('Preparado: toca o instrumento para comezar.');let live=[...contexts].reverse().find(([c])=>c.state==='running')||[...contexts].reverse().find(([c])=>c.state!=='closed');if(live){attach(...live);if(live[0].state==='suspended')live[0].resume().catch(()=>{});}refresh();}
+function finish(note){if(mode!=='recording'&&mode!=='stopping')return;cleanup();mode=frames?'ready':'idle';if(frames){status(peak<.0001?'Non se detectou son. Podes escoitar ou repetir.':(note||'Gravación lista. Podes escoitala ou descargala.'));}else status('Non se gravou audio. Toca o instrumento e volve probar.');refresh();}
+function stop(){if(mode!=='recording')return;mode='stopping';refresh();const id=serial;setTimeout(()=>{if(serial===id&&mode==='stopping')finish();},capture?Math.ceil(4096/rate*1000)+25:0);}
+function wav(){const buf=new ArrayBuffer(44+frames*4),d=new DataView(buf);const str=(p,s)=>{for(let i=0;i<s.length;i++)d.setUint8(p+i,s.charCodeAt(i));};str(0,'RIFF');d.setUint32(4,36+frames*4,true);str(8,'WAVE');str(12,'fmt ');d.setUint32(16,16,true);d.setUint16(20,1,true);d.setUint16(22,2,true);d.setUint32(24,rate,true);d.setUint32(28,rate*4,true);d.setUint16(32,4,true);d.setUint16(34,16,true);str(36,'data');d.setUint32(40,frames*4,true);let pos=44;for(const b of blocks){for(let i=0;i<b.left.length;i++){d.setInt16(pos,b.left[i],true);d.setInt16(pos+2,b.right[i],true);pos+=4;}}return new Blob([buf],{type:'audio/wav'});}
+function listen(){if(!frames)return;if(!ui.player.paused){ui.player.pause();return;}if(!wavURL){wavURL=URL.createObjectURL(wav());ui.player.src=wavURL;}ui.player.hidden=false;ui.player.play().catch(()=>status('Preme no reprodutor para escoitar.'));}
+function download(blob,ext){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='AGM-'+name+'-'+new Date().toISOString().slice(0,10)+'.'+ext;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);}
+function encode(){if(!frames||mode==='encoding')return;if(mp3){download(mp3,'mp3');return;}mode='encoding';refresh();status('Preparando MP3…');const id=serial;
+const workerSource=`self.onmessage=function(e){try{let last;for(const url of [e.data.localEncoder,'https://cdnjs.cloudflare.com/ajax/libs/lamejs/1.2.1/lame.min.js','https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js','https://cdn.jsdelivr.net/npm/beacon-lamejs@1.2.1-hotfix-2/lame.min.js'].filter(Boolean)){try{importScripts(url);if(typeof lamejs!=='undefined'&&lamejs.Mp3Encoder){new lamejs.Mp3Encoder(2,44100,128);break;}}catch(err){last=err;}}if(typeof lamejs==='undefined'||!lamejs.Mp3Encoder)throw last||Error('encoder');const {blocks,rate}=e.data;let sr=rate;const valid=[8000,11025,12000,16000,22050,24000,32000,44100,48000];if(!valid.includes(sr)){sr=44100;const n=blocks.reduce((a,b)=>a+b.left.length,0),l=new Int16Array(n),r=new Int16Array(n);let p=0;for(const b of blocks){l.set(b.left,p);r.set(b.right,p);p+=b.left.length;}const outN=Math.max(1,Math.round(n*sr/rate)),L=new Int16Array(outN),R=new Int16Array(outN);for(let i=0;i<outN;i++){const j=Math.min(n-1,i*rate/sr),k=Math.floor(j),f=j-k;L[i]=l[k]*(1-f)+l[Math.min(n-1,k+1)]*f;R[i]=r[k]*(1-f)+r[Math.min(n-1,k+1)]*f;}blocks.splice(0,blocks.length,{left:L,right:R});}const enc=new lamejs.Mp3Encoder(2,sr,128),parts=[];let count=0;for(const b of blocks){for(let i=0;i<b.left.length;i+=1152){const data=enc.encodeBuffer(b.left.subarray(i,i+1152),b.right.subarray(i,i+1152));if(data.length)parts.push(new Uint8Array(data));}if(++count%30===0)self.postMessage({progress:Math.round(count/blocks.length*100)});}const end=enc.flush();if(end.length)parts.push(new Uint8Array(end));const blob=new Blob(parts,{type:'audio/mpeg'});if(!blob.size)throw Error('empty');self.postMessage({blob});}catch(e){self.postMessage({error:String(e)});}};`;
+ function fail(){if(serial!==id||mode!=='encoding')return;if(worker){worker.terminate();worker=null;}mode='ready';ui.wav.hidden=false;status('Non foi posible cargar o codificador MP3. Podes descargar o WAV ou volver intentar.');refresh();}
+ try{const u=URL.createObjectURL(new Blob([workerSource],{type:'text/javascript'}));worker=new Worker(u);URL.revokeObjectURL(u);worker.onmessage=e=>{if(serial!==id||mode!=='encoding')return;if(e.data.error){fail();return;}if(e.data.blob){mp3=e.data.blob;worker.terminate();worker=null;mode='ready';refresh();status('MP3 preparado. Se non se descarga, preme de novo.');download(mp3,'mp3');}else if(e.data.progress!==undefined)status('Codificando MP3: '+e.data.progress+' %');};worker.onerror=fail;worker.postMessage({blocks,rate,localEncoder:/^https?:$/.test(location.protocol)?new URL('lame.min.js',location.href).href:null});setTimeout(()=>{if(serial===id&&mode==='encoding')fail();},180000);}catch(e){fail();}}
+function mount(){if(document.getElementById('agm-common-recorder'))return;const section=document.createElement('section');section.id='agm-common-recorder';section.setAttribute('aria-label','Gravación de audio');section.innerHTML='<div class="agm-rec-head"><strong>Gravación de audio</strong><span id="agm-rec-clock" aria-label="Tempo gravado">00:00</span></div><div class="agm-rec-buttons"><button type="button" id="agm-rec-start">Gravar</button><button type="button" id="agm-rec-stop" disabled>Deter</button><button type="button" id="agm-rec-listen" disabled>Escoitar</button><button type="button" id="agm-rec-mp3" disabled>Descargar MP3</button><button type="button" id="agm-rec-clear" disabled>Borrar</button><button type="button" id="agm-rec-wav" hidden disabled>Descargar WAV</button></div><audio id="agm-rec-player" controls hidden preload="none"></audio><p id="agm-rec-status" role="status" aria-live="polite">Grava o son do instrumento (ata 5 minutos).</p>';
+ const legacy=[...document.querySelectorAll(window.AGMOldRecordingSelectors||'[data-agm-never-match]')];for(const el of legacy)el.classList.add('agm-legacy-rec');
+ const first=legacy.find(el=>el.tagName==='BUTTON'), group=first&&first.parentElement;
+ // Put the shared bar adjacent to the existing recording controls, not on the musical surface.
+ if(group&&group!==document.body&&group.parentNode){group.insertAdjacentElement('afterend',section);}else{const main=document.querySelector('main')||document.body;main.appendChild(section);}
+ const $=s=>section.querySelector('#agm-rec-'+s);ui={start:$('start'),stop:$('stop'),listen:$('listen'),mp3:$('mp3'),clear:$('clear'),wav:$('wav'),clock:$('clock'),status:$('status'),player:$('player')};
+ ui.start.onclick=start;ui.stop.onclick=stop;ui.listen.onclick=listen;ui.mp3.onclick=encode;ui.wav.onclick=()=>download(wav(),'wav');ui.clear.onclick=()=>{reset();mode='idle';status('Gravación borrada.');refresh();};ui.player.onplay=()=>{ui.listen.textContent='Pausar';};ui.player.onpause=ui.player.onended=()=>{ui.listen.textContent='Escoitar';};
+ if(legacy.length){const toggle=document.createElement('button');toggle.type='button';toggle.className='agm-legacy-toggle';toggle.textContent='Controis de gravación orixinais';toggle.setAttribute('aria-expanded','false');toggle.onclick=()=>{const show=toggle.getAttribute('aria-expanded')==='false';toggle.setAttribute('aria-expanded',String(show));for(const el of legacy)el.classList.toggle('agm-legacy-rec',!show);};section.appendChild(toggle);}refresh();}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();
+})();
+
+</script>
+<script>
+(()=>{
+'use strict';
+const root=document.getElementById('theremin');
+if(!root||root.dataset.ready)return;root.dataset.ready='1';
+const $=id=>root.querySelector('#'+id);
+const pad=$('play-pad'),volumePad=$('volume-pad');
+const WHITE=[60,62,64,65,67,69,71,72,74,76,77,79,81,83,84];
+const NAMES=['Do','Do♯','Re','Re♯','Mi','Fa','Fa♯','Sol','Sol♯','La','La♯','Si'];
+const COLORS=['#ee6a72','#eea553','#f1d45a','#81c778','#7bd2e7','#6b95e7','#d682df'];
+let x=.50,y=.62,pointerDown=false,spaceDown=false,latched=false,volumePointerDown=false;
+let ctx=null,osc=[],gains=[],vibOsc=null,vibGain=null,driftOsc=null,driftGain=null,filter=null,formant=null,highpass=null,envelope=null,master=null,analyser=null,recDest=null;
+// Efecto exclusivo do timbre Espacial: modulación e eco con devolución controlada.
+let dryLevel=null,spaceSend=null,spaceDelay=null,spaceFeedback=null,spaceReturn=null,spaceTrem=null,spaceTremDepth=null;
+let recorder=null,chunks=[],recURL=null,recBlob=null,recType='';
+let raf=0;
+function clamp(v,a=0,b=1){return Math.min(b,Math.max(a,v));}
+ const hz=m=>440*Math.pow(2,(m-69)/12);
+ // A man, as marcas e os eventos de punteiro usan exactamente esta xeometría.
+ // En todo momento x=0 significa 10 px do bordo esquerdo;
+ // x=1 significa 30 px do bordo dereito (zona da antena).
+ const pitchX=ratio=>`calc(10px + (100% - 40px) * ${ratio})`;
+ function highlightNote(m){
+   const onScale=$('mode').value==='scale';
+   [...$('note-labels').children].forEach(t=>{
+     const exact=Math.abs(Number(t.dataset.midi)-m)<(onScale?.01:.035);
+     t.classList.toggle('playing-note',exact);
+   });
+ }
+function midi(){let m=60+24*x;if($('mode').value==='scale')m=WHITE.reduce((best,n)=>Math.abs(n-m)<Math.abs(best-m)?n:best,WHITE[0]);return m;}
+function nameFor(m){let n=Math.round(m),oct=Math.floor(n/12)-1;return NAMES[(n%12+12)%12]+oct;}
+function noteColor(m){let note=Math.round(m)%12;const degree=[0,0,1,1,2,3,3,4,4,5,5,6][note];return COLORS[degree];}
+function display(){
+ let m=midi(),f=hz(m);
+ $('note-display').textContent=nameFor(m)+' · '+Math.round(f)+' Hz';
+ $('note-display').style.borderColor=noteColor(m);
+  $('pitch-hand').style.left=pitchX(x);
+  highlightNote(m);
+ $('volume-hand').style.top=(100*(1-y))+'%';
+ $('volume-display').textContent=Math.round(y*100)+' %';
+ $('volume-pad').setAttribute('aria-valuenow',String(Math.round(y*100)));
+ $('play-pad').setAttribute('aria-valuenow',String(Math.round(m)));
+ $('pitch-hand').classList.toggle('on',isOn());
+ $('volume-hand').classList.toggle('on',isOn());
+ $('pilot').classList.toggle('playing',isOn());
+ $('playing-status').textContent=isOn()?'Soando':'Preparado para tocar';
+}
+function isOn(){return pointerDown||spaceDown||latched;}
+function renderNoteLabels(){
+ const holder=$('note-labels');holder.textContent='';
+ WHITE.forEach((m,i)=>{
+ const t=document.createElement('span');
+ t.className='pitch-tick'+([0,4,7,11,14].includes(i)?' major':'');
+  t.style.left=pitchX((m-60)/24); t.style.setProperty('--note',noteColor(m));
+  t.dataset.midi=String(m);
+ const n=document.createElement('span');n.className='name';n.textContent=nameFor(m);
+ const line=document.createElement('i');t.append(n,line);holder.append(t);
+ });
+}
+/* Son redeseñado con síntese analóxica modelada: sen mostras externas.
+   Ondas periódicas con harmónicos limitados, 2 osciladores moi próximos,
+   filtro dependente da expresión, resonancia e pequenas inestabilidades. */
+const TIMBRES={
+ // Clásico: timbre de theremín vocal, rico en segundo e terceiro harmónicos.
+ classic:{harm:[1,.57,.29,.17,.105,.055,.026,.014],cut:3500,formant:1240,boost:7.4,aux:.095,detune:-1.9,level:.68},
+ // Suave: unha única senoide, case sen harmónicos, sen oscilador auxiliar nin resonancia vocal.
+ // A diferenza é estrutural, non só de ecualización ou volume.
+ soft:{harm:[1],cut:2300,formant:700,boost:0,aux:0,detune:0,level:.83},
+ // Os harmónicos 3, 5 e 7 acentuados crean un carácter deliberadamente electrónico.
+ space:{harm:[1,.10,.54,.08,.36,.045,.23,.025,.12,.018,.07],cut:4200,formant:2020,boost:5.8,aux:.34,detune:13.5,level:.58}
+};
+let timbreWaves={};
+function waveform(partials){
+ const size=32,real=new Float32Array(size),imag=new Float32Array(size);
+ for(let k=0;k<partials.length&&k+1<size;k++)imag[k+1]=partials[k];
+ return ctx.createPeriodicWave(real,imag,{disableNormalization:false});
+}
+function createAudio(){
+ if(ctx)return true;
+ const AC=window.AudioContext||window.webkitAudioContext;
+ if(!AC){$('status').textContent='O navegador non admite Web Audio.';return false;}
+ ctx=new AC();
+ Object.entries(TIMBRES).forEach(([name,t])=>timbreWaves[name]=waveform(t.harm));
+ master=ctx.createGain();master.gain.value=Number($('volume').value)/100;
+ envelope=ctx.createGain();envelope.gain.value=0;
+ highpass=ctx.createBiquadFilter();highpass.type='highpass';highpass.frequency.value=70;highpass.Q.value=.5;
+ filter=ctx.createBiquadFilter();filter.type='lowpass';filter.frequency.value=2000;filter.Q.value=.68;
+ formant=ctx.createBiquadFilter();formant.type='peaking';formant.frequency.value=980;formant.Q.value=.95;formant.gain.value=3;
+ osc=[ctx.createOscillator(),ctx.createOscillator()];
+ gains=osc.map(()=>ctx.createGain());
+ osc.forEach((o,i)=>{o.setPeriodicWave(timbreWaves.classic);o.connect(gains[i]);gains[i].connect(highpass);o.start();});
+ highpass.connect(filter);filter.connect(formant);formant.connect(envelope);
+ // Son directo: limpo nos modos Clásico e Suave; modulado só no Espacial.
+ dryLevel=ctx.createGain();dryLevel.gain.value=1;
+ envelope.connect(dryLevel);dryLevel.connect(master);
+ spaceTrem=ctx.createOscillator();spaceTrem.type='sine';spaceTrem.frequency.value=5.2;
+ spaceTremDepth=ctx.createGain();spaceTremDepth.gain.value=0;
+ spaceTrem.connect(spaceTremDepth);spaceTremDepth.connect(dryLevel.gain);spaceTrem.start();
+ // Eco curto e repeticións suaves: só recibe son cando se elixe Espacial.
+ spaceSend=ctx.createGain();spaceSend.gain.value=0;
+ spaceDelay=ctx.createDelay(1.0);spaceDelay.delayTime.value=.245;
+ const spaceTone=ctx.createBiquadFilter();spaceTone.type='lowpass';spaceTone.frequency.value=2450;
+ spaceFeedback=ctx.createGain();spaceFeedback.gain.value=.29;
+ spaceReturn=ctx.createGain();spaceReturn.gain.value=.56;
+ envelope.connect(spaceSend);spaceSend.connect(spaceDelay);
+ spaceDelay.connect(spaceTone);spaceTone.connect(spaceReturn);spaceReturn.connect(master);
+ spaceTone.connect(spaceFeedback);spaceFeedback.connect(spaceDelay);
+ const comp=ctx.createDynamicsCompressor();comp.threshold.value=-12;comp.knee.value=10;comp.ratio.value=2.3;comp.attack.value=.004;comp.release.value=.18;
+ master.connect(comp);window.AGMRecorder.connect(comp,ctx);
+ analyser=ctx.createAnalyser();analyser.fftSize=1024;comp.connect(analyser);
+ recDest=ctx.createMediaStreamDestination();comp.connect(recDest);
+ vibOsc=ctx.createOscillator();vibOsc.type='sine';vibOsc.frequency.value=5.6;
+ vibGain=ctx.createGain();vibGain.gain.value=0;
+ vibOsc.connect(vibGain);osc.forEach(o=>vibGain.connect(o.detune));vibOsc.start();
+ // Lixeira oscilación lenta, propia da estabilidade analóxica; non substitúe o vibrato manual.
+ driftOsc=ctx.createOscillator();driftOsc.type='sine';driftOsc.frequency.value=.72;
+ driftGain=ctx.createGain();driftGain.gain.value=.52;
+ driftOsc.connect(driftGain);osc.forEach(o=>driftGain.connect(o.detune));driftOsc.start();
+ applyTone();applyParams(true);return true;
+}
+async function unlock(){if(!createAudio())return false;if(ctx.state==='suspended'){try{await ctx.resume()}catch(err){$('status').textContent='Non foi posible iniciar o audio.';return false;}}return true;}
+function applyTone(){
+ if(!ctx)return;
+ const t=ctx.currentTime, cfg=TIMBRES[$('tone').value]||TIMBRES.classic;
+ osc.forEach(o=>o.setPeriodicWave(timbreWaves[$('tone').value]||timbreWaves.classic));
+ gains[0].gain.setTargetAtTime(cfg.level,t,.055);
+ gains[1].gain.setTargetAtTime(cfg.aux,t,.055);
+ osc[1].detune.setTargetAtTime(cfg.detune,t,.04);
+ // Suave: frecuencia máis estable, sen batementos entre osciladores.
+ driftGain.gain.setTargetAtTime($('tone').value==='soft'?.07:.52,t,.09);
+ // Só Espacial leva eco, modulación audible e dous osciladores batendo.
+ const spatial=$('tone').value==='space';
+ dryLevel.gain.setTargetAtTime(spatial?.79:1,t,.045);
+ spaceTremDepth.gain.setTargetAtTime(spatial?.13:0,t,.05);
+ spaceSend.gain.setTargetAtTime(spatial?.70:0,t,.035);
+ formant.frequency.setTargetAtTime(cfg.formant,t,.08);
+ formant.gain.setTargetAtTime(cfg.boost,t,.08);
+ applyParams();
+}
+function applyParams(instant=false){
+ if(!ctx)return;
+ const t=ctx.currentTime, frequency=hz(midi());
+ // Ligazón continua e natural entre notas, cunha resposta rápida da man.
+ const smooth=instant?.005:($('mode').value==='scale'?.022:.021);
+ osc.forEach(o=>o.frequency.setTargetAtTime(frequency,t,smooth));
+ const cfg=TIMBRES[$('tone').value]||TIMBRES.classic;
+ // O volume da man modifica lixeiramente o brillo, ademais da amplitude.
+ filter.frequency.setTargetAtTime(Math.min(5000,cfg.cut*(.57+.72*y)*Math.pow(440/frequency,.12)),t,.045);
+ vibGain.gain.setTargetAtTime(Number($('vibrato').value)*.50,t,.055);
+ master.gain.setTargetAtTime(Number($('volume').value)/100,t,.025);
+ // Pequena respiración no ataque e apagado suave ao afastar a man.
+ const level=Math.pow(y,1.48)*.79;
+ const soft=$('tone').value==='soft';
+ // Ataque e remate máis suaves no modo Suave: resposta distinta da voz Clásica.
+ envelope.gain.setTargetAtTime(isOn()?Math.max(.0001,level):0,t,isOn()?(soft?.085:.024):(soft?.16:.071));
+}
+async function setGate(){display();if(isOn()){if(!await unlock())return;}if(ctx)applyParams();if(isOn()&&ctx)animateWave();}
+function pitchAt(e){const r=pad.getBoundingClientRect();return clamp((e.clientX-r.left-10)/(r.width-40));}
+function volumeAt(e){const r=volumePad.getBoundingClientRect();return clamp(1-(e.clientY-r.top)/r.height);}
+function applyPitchPointer(e){x=pitchAt(e);display();applyParams();}
+function applyVolumePointer(e){y=volumeAt(e);display();applyParams();}
+pad.addEventListener('pointerdown',e=>{
+ if(e.pointerType==='mouse'&&e.button!==0)return;
+ e.preventDefault();pointerDown=true;applyPitchPointer(e);
+ try{pad.setPointerCapture(e.pointerId);}catch(err){}
+ setGate();
+});
+pad.addEventListener('pointermove',e=>{
+ if(pointerDown||latched){e.preventDefault();applyPitchPointer(e);}
+  else if(e.pointerType==='mouse'){$('pitch-hand').style.left=pitchX(pitchAt(e));}
+});
+function releasePitch(){if(!pointerDown)return;pointerDown=false;display();if(ctx)applyParams();}
+pad.addEventListener('pointerup',releasePitch);pad.addEventListener('pointercancel',releasePitch);
+pad.addEventListener('lostpointercapture',releasePitch);
+volumePad.addEventListener('pointerdown',e=>{
+ if(e.pointerType==='mouse'&&e.button!==0)return;
+ e.preventDefault();volumePointerDown=true;applyVolumePointer(e);
+ try{volumePad.setPointerCapture(e.pointerId);}catch(err){}
+});
+volumePad.addEventListener('pointermove',e=>{
+ if(volumePointerDown||latched){e.preventDefault();applyVolumePointer(e);}
+ else if(e.pointerType==='mouse'){$('volume-hand').style.top=(100*(1-volumeAt(e)))+'%';}
+});
+function releaseVolume(){volumePointerDown=false;}
+volumePad.addEventListener('pointerup',releaseVolume);
+volumePad.addEventListener('pointercancel',releaseVolume);
+volumePad.addEventListener('lostpointercapture',releaseVolume);
+$('hold').addEventListener('click',()=>{latched=!latched;$('hold').classList.toggle('active',latched);$('hold').textContent=latched?'■ Deter son':'Manter son';$('hold').setAttribute('aria-pressed',String(latched));setGate();});
+$('tone').addEventListener('change',()=>applyTone());
+$('mode').addEventListener('change',()=>{display();applyParams();});
+['vibrato','volume'].forEach(id=>$(id).addEventListener('input',()=>{$(id+'-val').textContent=$(id).value+' %';applyParams();}));
+const arrowsHeld=new Set();
+let arrowFrameHandle=0,arrowTime=0;
+const ARROWS=['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'];
+function arrowMove(dt){
+ let dx=(arrowsHeld.has('ArrowRight')?1:0)-(arrowsHeld.has('ArrowLeft')?1:0);
+ let dy=(arrowsHeld.has('ArrowUp')?1:0)-(arrowsHeld.has('ArrowDown')?1:0);
+ if(!dx&&!dy)return;
+ x=clamp(x+dx*.23*dt); y=clamp(y+dy*.56*dt);
+ display();applyParams();
+}
+function runArrowFrame(timestamp){
+ arrowFrameHandle=0;
+ if(!arrowsHeld.size)return;
+ const dt=Math.max(0,Math.min(.05,(timestamp-arrowTime)/1000));arrowTime=timestamp;
+ arrowMove(dt);
+ arrowFrameHandle=requestAnimationFrame(runArrowFrame);
+}
+function stopArrows(){arrowsHeld.clear();if(arrowFrameHandle){cancelAnimationFrame(arrowFrameHandle);arrowFrameHandle=0;}}
+document.addEventListener('keydown',e=>{
+ const tag=e.target&&e.target.tagName;
+ if(['INPUT','TEXTAREA','SELECT'].includes(tag)||e.altKey||e.metaKey||e.ctrlKey)return;
+ if(e.code==='Space'){e.preventDefault();if(!spaceDown){spaceDown=true;setGate();}return;}
+ if(!ARROWS.includes(e.key))return;
+ e.preventDefault();
+ if(arrowsHeld.has(e.key))return;
+ arrowsHeld.add(e.key);
+ // Unha pulsación curta tamén dá resposta inmediata.
+ arrowMove(.065);
+ if(!arrowFrameHandle){arrowTime=performance.now();arrowFrameHandle=requestAnimationFrame(runArrowFrame);}
+});
+document.addEventListener('keyup',e=>{
+ if(e.code==='Space'&&spaceDown){spaceDown=false;e.preventDefault();display();if(ctx)applyParams();}
+ if(ARROWS.includes(e.key)){arrowsHeld.delete(e.key);e.preventDefault();if(!arrowsHeld.size)stopArrows();}
+});
+window.addEventListener('blur',()=>{stopArrows();spaceDown=false;pointerDown=false;volumePointerDown=false;display();if(ctx)applyParams();});
+function animateWave(){if(raf)return;const samples=new Uint8Array(512),path=$('wave-path');
+ function frame(){raf=0;if(!ctx)return;analyser.getByteTimeDomainData(samples);
+ let d='';for(let i=0;i<160;i++){const k=Math.floor(i/160*samples.length);let z=(samples[k]-128)/128;d+=(i===0?'M':'L')+(i/159*600).toFixed(1)+' '+(50-z*38).toFixed(1)+' ';}
+ path.setAttribute('d',d);if(isOn())raf=requestAnimationFrame(frame);
+ }
+ raf=requestAnimationFrame(frame);
+}
+$('record').addEventListener('click',async()=>{
+ if(recorder&&recorder.state==='recording'){recorder.stop();return;}
+ if(!await unlock())return;
+ if(typeof MediaRecorder==='undefined'||!recDest){$('status').textContent='A gravación non está dispoñible neste navegador.';return;}
+ try{
+ const types=['audio/webm;codecs=opus','audio/webm','audio/mp4'];recType=types.find(t=>MediaRecorder.isTypeSupported(t))||'';
+ recorder=new MediaRecorder(recDest.stream,recType?{mimeType:recType}:undefined);
+ chunks=[];recorder.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+ recorder.onstop=()=>{
+  if(recURL)URL.revokeObjectURL(recURL);
+  recBlob=new Blob(chunks,{type:recorder.mimeType||recType||'audio/webm'});recURL=URL.createObjectURL(recBlob);
+  $('recorded-audio').src=recURL;$('recorded-audio').hidden=false;
+  $('listen').disabled=false;$('download').disabled=false;
+  $('record').textContent='● Gravar';$('record').classList.remove('active');$('record').setAttribute('aria-pressed','false');
+  $('status').textContent='Gravación preparada para escoitar ou gardar.';
+ };
+ recorder.start();$('record').classList.add('active');$('record').textContent='■ Rematar gravación';$('record').setAttribute('aria-pressed','true');$('status').textContent='Gravando...';
+ }catch(e){$('status').textContent='Non se puido iniciar a gravación.';}
+});
+$('listen').addEventListener('click',()=>{const player=$('recorded-audio');player.hidden=false;player.play().catch(()=>{$('status').textContent='Preme ▶ no reprodutor para escoitar a gravación.';});});
+$('download').addEventListener('click',()=>{if(!recURL)return;const ext=recBlob.type.includes('mp4')?'m4a':'webm';const a=document.createElement('a');a.href=recURL;a.download='theremin-a-guia-musical.'+ext;document.body.append(a);a.click();a.remove();});
+renderNoteLabels();display();
+})();
+</script>
+<script id="agm-touch-protection-script-v1">
+(function(){
+  'use strict';
+  if(window.__agmTouchProtectionV1) return;
+  window.__agmTouchProtectionV1=true;
+  function editable(el){return !!(el && el.closest && el.closest('textarea, input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=button]):not([type=submit]), [contenteditable]:not([contenteditable=false])'));}
+  function block(e){if(!editable(e.target)) e.preventDefault();}
+  for(const type of ['contextmenu','selectstart','dragstart']) document.addEventListener(type,block,{capture:true,passive:false});
+})();
+</script>
+</body>
+</html>

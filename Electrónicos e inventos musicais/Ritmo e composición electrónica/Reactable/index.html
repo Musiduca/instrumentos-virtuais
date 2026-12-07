@@ -1,0 +1,2087 @@
+<!DOCTYPE html>
+<html lang="gl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#faf7ee">
+<title>Mesa sonora · A Guía Musical · V2.10</title>
+<style>
+:root{--ink:#496257;--muted:#708178;--paper:#ffffff;--border:#e7decb;--blue:#bfe5fb;--blueink:#4575a0;--yellow:#ffe7a8;--coral:#f7c3b4;--green:#c6eabf;--violet:#dbcaf7;--pink:#f8c8e1;--mint:#d9f0e4;--sand:#f5ead3;--sun:#ffd36f}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{background:#ffffff}
+body{margin:0;background:linear-gradient(180deg,#ffffff 0,#fcfbf7 52%,#f8f6ef 100%);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink)}
+button,input{font:inherit}
+button{cursor:pointer}
+button:focus-visible,.piece:focus-visible,input:focus-visible{outline:3px solid #298eaa;outline-offset:3px}
+.shell{max-width:1270px;margin:auto;padding:18px clamp(8px,2vw,24px) 30px;position:relative}.shell::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.28;background:radial-gradient(circle at 10% 12%, #ffdbe7 0 28px, transparent 29px),radial-gradient(circle at 88% 16%, #d8f1ff 0 24px, transparent 25px),radial-gradient(circle at 20% 84%, #fff0b9 0 22px, transparent 23px),radial-gradient(circle at 84% 82%, #d9f0dd 0 26px, transparent 27px)}
+header{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin:0 0 15px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:72px;height:72px;flex:none;background:#fff;border:3px solid #ecdcc0;border-radius:22px;box-shadow:3px 4px 0 #efe5d4;display:grid;place-items:center;transform:rotate(-3deg)}
+.logo svg{width:58px;height:58px}
+h1{font-size:clamp(20px,2.2vw,29px);line-height:1.06;margin:0;color:#4d7a5f;letter-spacing:-.035em}
+.kicker{font-size:11px;font-weight:900;letter-spacing:.11em;text-transform:uppercase;color:#b18549;margin:0 0 4px}
+.subhead{font-size:12px;color:#7b8d83;margin:5px 0 0}
+.toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.btn{border:2px solid #cfdcbf;background:#f7f4ea;color:#4a6a59;border-radius:14px;padding:10px 13px;font-size:13px;font-weight:800;box-shadow:1px 3px 0 #ece3d2;white-space:nowrap}
+.btn.primary{background:#d9f0dd;border-color:#9bc5a8}
+.btn.outline{background:#ffffff;border-color:#eadfc7;color:#6d6b59}
+.btn.pink{background:#fde9f2;border-color:#efc6d2;color:#986073}
+.btn:active{transform:translateY(2px);box-shadow:none}
+.btn.active{background:#fdd3e0;border-color:#d99ab4}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) 305px;gap:15px;align-items:start}
+.board-card{background:var(--paper);border:2px solid #e8decb;border-radius:24px;padding:12px 12px 11px;box-shadow:0 6px 0 #efe7d7}
+.board-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;align-items:center;padding:2px 6px 11px;color:#758176;font-size:12px}
+.board-top strong{color:#5d8469;font-size:13px}
+.board{position:relative;isolation:isolate;width:100%;aspect-ratio:1 / 1;min-height:310px;overflow:hidden;touch-action:none;border-radius:50%;border:clamp(8px,1.5vw,14px) solid #67606d;box-shadow:0 0 0 7px #ddd5df,0 14px 20px #8e847a30,inset 0 0 0 6px #fff7;background:radial-gradient(ellipse at 50% 47%,#76d0f5 0%,#58bced 24%,#499ce0 49%,#4f89cf 71%,#4b79bd 88%,#456daf 100%)}
+.board::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:50%;background:radial-gradient(circle at 23% 31%,#ffffff5b 0 5%,transparent 5.5%),radial-gradient(circle at 70% 24%,#d3f5ff55 0 9%,transparent 9.5%),radial-gradient(circle at 35% 76%,#fff0b544 0 9%,transparent 9.5%),radial-gradient(circle at 73% 68%,#ffd8ee45 0 10%,transparent 10.5%),repeating-radial-gradient(circle at 50% 50%,transparent 0 13.5%,#eaffff18 14.1%,transparent 14.9% 22%),repeating-conic-gradient(from 4deg at 50% 50%,#ffffff14 0deg 3deg,transparent 5deg 23deg);box-shadow:inset 0 0 40px #367db45f}
+.board::after{content:"";position:absolute;inset:4%;border-radius:50%;pointer-events:none;border:2px dashed #f8fbff8a;box-shadow:0 0 40px #ffffff20;z-index:0}
+.wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;overflow:visible}
+.wire{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.wire.halo{stroke-width:1.8;opacity:.28;filter:drop-shadow(0 0 2px #fff)}
+.wire.core{stroke-width:.56;stroke:#e6ffff;opacity:.95;stroke-dasharray:1.8 1.8;animation:travel 1.5s linear infinite}
+.wire.control{stroke:#ffcdfb;stroke-width:.62;stroke-dasharray:1.4 1.7;animation:travel 1.7s linear infinite}
+@keyframes travel{to{stroke-dashoffset:-28}}
+.core-output{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:11%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#fffdf8 0 21%,#fff1b8 22% 42%,#ffce73 43% 63%,#ffde9a77 64% 79%,transparent 80%);box-shadow:0 0 0 4px #fff7,0 0 14px 5px #ffefba,0 0 35px 7px #ffe0827c;z-index:2;pointer-events:none}
+.core-output::before,.core-output::after{content:"";position:absolute;inset:-26%;border:2px solid #fff0b59c;border-radius:50%;animation:breathe 2.3s ease-in-out infinite;pointer-events:none}
+.core-output::after{inset:-60%;border-color:#ffe7a252;animation-delay:.5s}
+@keyframes breathe{50%{transform:scale(1.13);opacity:.5}}
+.core-output svg{width:50%;height:50%;filter:drop-shadow(0 0 2px #fff)}
+.core-label{position:absolute;top:56%;left:50%;transform:translateX(-50%);font-size:clamp(9px,1.15vw,12px);color:#fffaf1;font-weight:850;letter-spacing:.06em;white-space:nowrap;pointer-events:none;z-index:2;text-shadow:0 1px 3px #9e7b2a}
+.piece{--accent:#9dd8ff;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:clamp(50px,11.5%,95px);aspect-ratio:1;z-index:4;touch-action:none;user-select:none;cursor:grab;border:none;background:none;padding:0;outline-offset:6px}
+.piece.dragging{cursor:grabbing;z-index:8}
+.piece.selected{z-index:7}
+.piece .glow{position:absolute;inset:-16%;border-radius:50%;border:3px dashed color-mix(in srgb,var(--accent),white 42%);box-shadow:0 0 10px color-mix(in srgb,var(--accent),white 15%),0 0 19px color-mix(in srgb,var(--accent),transparent 66%);opacity:.62;pointer-events:none}
+.piece.inactive .glow{opacity:.20;box-shadow:none}
+.piece.selected .glow{border-width:4px;box-shadow:0 0 15px var(--accent),0 0 0 5px #ffffff20}
+.piece .dial{position:absolute;inset:-12%;border-radius:50%;background:conic-gradient(from -90deg,var(--accent) 0 var(--turn),transparent var(--turn) 360deg);mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px));opacity:.85;pointer-events:none}
+.piece .puck{position:absolute;inset:6%;border-radius:28%;transform:rotate(-6deg);border:3px solid #fffdf8;display:flex;align-items:center;flex-direction:column;justify-content:center;gap:1px;background:linear-gradient(145deg,#ffffff 0%,color-mix(in srgb,var(--accent),white 52%) 58%,var(--accent));box-shadow:2px 3px 0 color-mix(in srgb,var(--accent),#9e9a87 24%), 4px 5px 0 #cabca84d,0 8px 14px #9d8a6835}
+.piece .puck::before{content:"";position:absolute;inset:5px 6px auto 8px;height:6px;border-top:3px solid #fff8;transform:rotate(2deg);border-radius:50%}
+.piece .symbol{width:45%;height:40%;flex:none;stroke:#53666e;stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round;fill:none;pointer-events:none}
+.piece .piece-name{font-size:clamp(7px,1.1vw,12px);font-weight:900;line-height:1.0;color:#486055;pointer-events:none}
+.piece .piece-value{max-width:95%;font-size:clamp(6px,0.9vw,9px);font-weight:900;color:#5e7169;pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.piece .rotate-handle{position:absolute;right:-23%;top:-18%;width:30%;aspect-ratio:1;border-radius:50%;background:#ffe48f;border:2px solid #fffdf7;box-shadow:0 1px 5px #7a6b4f55,0 0 0 2px #e7c661;cursor:pointer;display:grid;place-items:center;font-weight:900;font-size:clamp(9px,1.5vw,15px);color:#745c20;z-index:9;padding:0;touch-action:manipulation}
+.piece .rotate-handle::before{content:"⟳"}
+.piece.selected .rotate-handle{background:#fffae2}
+.piece .solo-btn{position:absolute;left:-17%;bottom:-12%;z-index:8;min-width:31px;height:28px;padding:1px 5px;border-radius:999px;border:2px solid #fff3cd;background:#fffef8;color:#6c6855;font-size:10px;font-weight:950;letter-spacing:.02em;box-shadow:0 2px 5px #b4a58b73;cursor:pointer;touch-action:manipulation}
+.piece .solo-btn[aria-pressed="true"]{background:#ffd879;border-color:#fffdf5;color:#6a471b;box-shadow:0 0 0 3px #fff0b1,0 0 12px #ffeb6e}
+.piece.solo-dim{opacity:.44}
+.piece.solo-dim .solo-btn{opacity:1}
+.solo-help{background:#fff8e3;border:1px solid #ebd8a1;border-radius:9px;padding:5px 8px;color:#826544!important;font-weight:700}
+.solo-row{padding:7px 8px;border:1px solid #e3d8b5;background:#fff9e7;border-radius:11px;margin:8px 0;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.solo-row .solo-description{font-size:11px;line-height:1.4;color:#756645}
+.solo-editor-btn{font-size:12px;min-width:70px;padding:7px 10px;border-radius:9px;border:2px solid #c4b489;background:#fff;color:#645332;font-weight:900}
+.solo-editor-btn[aria-pressed="true"]{background:#ffd278;border-color:#b88c42;color:#4b3818}
+@media(max-width:470px){.piece .solo-btn{min-width:25px;height:24px;font-size:9px;padding:1px 3px;left:-11%;bottom:-13%}}
+
+.piece:focus-visible{outline:3px solid #fff7a3}
+.board-help{padding:12px 4px 4px;display:flex;gap:7px 12px;flex-wrap:wrap;font-size:12px;color:#64786d;line-height:1.3}
+.board-help span{display:inline-flex;gap:4px;align-items:center}
+.marker{display:inline-block;width:18px;height:4px;border-radius:5px;background:#b4eaff;box-shadow:0 0 0 2px #a0b1ba26}
+.marker.mod{background:repeating-linear-gradient(90deg,#d29ff3 0 4px,transparent 4px 7px)}
+.side{display:grid;gap:12px}
+.card{background:var(--paper);border:2px solid #e8dfcc;border-radius:18px;padding:13px 15px;box-shadow:0 4px 0 #efe7d8}
+.card h2{font-size:15px;color:#5a8367;margin:0 0 8px}
+.card p{font-size:12px;line-height:1.45;color:var(--muted);margin:6px 0}
+.minihead{font-size:11px;text-transform:uppercase;letter-spacing:.07em;font-weight:900;color:#8a8370;margin:9px 0 4px}
+.palette{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.add{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2px;border-radius:14px;border:2px solid #e6dcc7;background:#fffef9;color:#586d63;font-size:11px;font-weight:800;padding:6px 3px;min-height:62px;box-shadow:1px 2px 0 #efe7d8}
+.add svg{width:26px;height:26px;stroke:#456072;stroke-width:2.1;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.add:disabled{opacity:.4;cursor:not-allowed}
+.status{font-size:12px;font-weight:750;line-height:1.4;border-radius:12px;padding:9px 10px;background:#f8fbf2;border:1px dashed #c6dbc1;min-height:44px;color:#4b7158;margin-top:9px}
+.controls{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;margin:10px 0}
+.controls label{font-size:12px;font-weight:750}
+.controls output{font-size:12px;font-weight:900;font-variant-numeric:tabular-nums;color:#47795e}
+.controls input{width:100%;accent-color:#6caa83;grid-column:1 / -1;margin:-3px 0 1px}
+.selected-title{font-size:15px;font-weight:900;color:#446c5a;margin:2px 0 5px}
+.value-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0}
+.value-big{font-size:14px;font-weight:900;color:#557269}
+.angle-buttons{display:flex;gap:5px}
+.smallbtn{min-width:37px;padding:5px 9px;border:2px solid #d8dfd0;background:#f8fcf2;border-radius:10px;color:#536a56;font-size:19px;font-weight:900}
+.smallbtn.remove{font-size:11px;background:#fff3f0;border-color:#eed1cb;color:#945c59;min-width:unset}
+.guide{margin:8px 0 0;font-size:12px;line-height:1.5;color:#62766d;padding-left:19px}
+.guide li{margin:4px 0}
+.help{font-size:11px;color:#7e887e;line-height:1.45;margin:7px 0 0}
+.record-actions{display:flex;gap:5px;flex-wrap:wrap}
+a.download{display:inline-flex;text-decoration:none;align-items:center;border:2px solid #cfded3;border-radius:10px;padding:7px 10px;background:#f4faf3;color:#466c58;font-weight:850;font-size:12px}
+.recorded-audio{width:100%;height:38px;margin-top:9px}
+.footnote{margin:16px 4px;color:#829086;font-size:11px;text-align:center}
+@media(max-width:1040px){.workspace{grid-template-columns:minmax(0,1fr) 265px}.side{gap:10px}.card{padding:11px}}
+@media(max-width:760px){.workspace{grid-template-columns:1fr}.side{grid-template-columns:repeat(2,minmax(0,1fr))}.board-card{max-width:650px;width:100%;margin:auto}.piece{width:11.4%}.piece .piece-name{font-size:clamp(7px,1.6vw,12px)}.piece .piece-value{font-size:clamp(6px,1.25vw,10px)}}
+@media(max-width:480px){.shell{padding:9px 6px 20px}header{padding:5px}.logo{width:56px;height:56px}.logo svg{width:44px;height:44px}h1{font-size:22px}.btn{padding:8px 9px;font-size:11px}.board-card{padding:5px;border-radius:17px}.board-top{padding:6px 6px}.board{border-width:7px}.piece{width:12.5%}.piece .puck{border-width:2px}.piece .piece-name{font-size:7px}.piece .piece-value{font-size:6px}.piece .rotate-handle{width:38%;right:-27%;top:-21%}.side{grid-template-columns:1fr}.palette{grid-template-columns:repeat(3,minmax(0,1fr))}.board-help{padding:10px 5px;font-size:11px}}
+@media(prefers-reduced-motion:reduce){.wire.core,.wire.control,.core-output::before,.core-output::after{animation:none}}
+
+/* V2.2: capas de ritmo e pezas melódicas independentes. */
+.rhythm-controls{border-top:1px dashed #ddd4c3;margin-top:10px;padding-top:10px}
+.rhythm-controls label{font-size:11px;font-weight:850;color:#5a7168;display:block;margin:7px 0 4px}
+.rhythm-controls select{width:100%;border:2px solid #cddccc;background:#fff;border-radius:10px;color:#416457;padding:8px 6px;font-weight:750;font-size:12px}
+.rhythm-controls .pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rhythm-controls input[type=range]{width:100%;accent-color:#e59688}
+.rhythm-controls .readout{font-size:11px;font-weight:900;color:#54735f}
+.rhythm-controls .mute{padding:6px 9px;min-width:98px;font-size:11px}
+.rhythm-controls .mute[aria-pressed=true]{background:#f7c6ca;color:#8a424c;border-color:#ce929a}
+.rhythm-steps{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:3px;margin-top:8px}
+.rhythm-steps button{padding:0;width:100%;aspect-ratio:1;border:1.5px solid #c9d5d4;background:#f4f7f5;color:#58736b;font-size:10px;font-weight:800;border-radius:5px;box-shadow:none;position:relative}
+.rhythm-steps button:nth-child(4n+1){border-left:3px solid #d58f77}
+.rhythm-steps button.on{background:#f4b08c;border-color:#b56f5c;color:#613b34}
+.rhythm-steps button.playing{outline:3px solid #5da0d8;outline-offset:0;z-index:1}
+.rhythm-steps button.on.playing{background:#ffe08b}
+.rhythm-explain{font-size:11px!important;line-height:1.5!important;color:#6e756a!important;margin:7px 0!important}
+.rhythm-mini{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.rhythm-mini .pill{border-radius:999px;border:1px solid #dddccc;background:#fffdf2;padding:5px 8px;font-size:11px;font-weight:750;color:#586e65}
+.rhythm-mini .pill.active{background:#dbf2d2;border-color:#98ca9f}
+.rhythm-mini .pill.off{opacity:.55;text-decoration:line-through}
+.rhythm-controls .connected-note{font-size:11px;font-weight:850;color:#568c6d}
+.rhythm-controls .connected-note.no{color:#ad6b4b}
+@media(max-width:600px){.rhythm-steps{gap:2px}.rhythm-steps button{border-radius:3px;font-size:9px}}
+
+/* V2.3: visor compacto do patrón melódico */
+.melody-steps{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px;margin-top:8px}
+.melody-steps .step{display:flex;align-items:center;justify-content:center;min-height:29px;padding:3px 0;border:1.5px solid #d4d9cc;border-radius:5px;color:#6a796c;font-size:10px;font-weight:800;background:#f7faf5}
+.melody-steps .step:nth-child(4n+1){border-left:3px solid #cb9d53}
+.melody-steps .step.on{background:#ffe6af;color:#735735;border-color:#dcb16a}
+.melody-steps .step.playing{outline:3px solid #65a5db;outline-offset:0;z-index:1}
+.melody-controls .pair{grid-template-columns:1fr 1fr}
+.melody-controls .pair .mute{width:100%;min-height:37px}
+@media(max-width:480px){.melody-steps{gap:2px}.melody-steps .step{font-size:9px;min-height:26px}}
+
+/* V2.3: compositor accesible de 16 pasos con 13 alturas cromáticas */
+.workspace > .board-card,.workspace > .side,.composer{min-width:0}
+@media(max-width:760px){.workspace{grid-template-columns:minmax(0,1fr)}.board-card{width:100%}}
+.composer{margin:16px 0 4px;padding:14px 12px 12px;border:2px solid #d5e3cb;background:linear-gradient(160deg,#fffefa,#f6faef);border-radius:18px;box-shadow:0 3px 0 #e0eadc}
+.composer h2{font-size:16px;margin:0 0 5px;color:#456d53}
+.composer p{font-size:12px;color:#667d6c;line-height:1.4;margin:0}
+.composer-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.composer-chip{font-size:11px;padding:5px 9px;background:#ffeac3;border:1px solid #e6c48a;border-radius:999px;color:#76603a;font-weight:900}
+.composer-actions{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.composer-btn{font-size:11px;min-width:auto;white-space:normal;line-height:1.2;text-align:center;padding:8px 10px;box-shadow:1px 2px 0 #dce7d9}
+.composer-btn:disabled{opacity:.55;cursor:not-allowed}
+.piano-scroll{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;border:2px solid #cbdcd1;border-radius:12px;background:white;padding:5px;scrollbar-color:#b1cfc0 #f7faf6}
+.piano-grid{min-width:630px;display:grid;grid-template-columns:48px repeat(16,minmax(30px,1fr));gap:3px;align-items:stretch}
+.piano-grid .piano-label{font-size:10px;font-weight:900;display:grid;place-items:center;color:#516f5f;border:1px solid #d9e3d9;background:#f3f9ef;border-radius:5px;min-height:28px}
+.piano-grid .piano-label.sharp{background:#e0e4eb;color:#536174}
+.piano-grid .piano-count{font-size:10px;font-weight:900;display:grid;place-items:center;color:#698079;border-radius:5px;background:#f6f8f4;min-height:25px}
+.piano-grid .piano-count.downbeat{background:#fce8cd;color:#8a6a46}
+.piano-grid .piano-count.playing{background:#b9dcfa;color:#245e8c}
+.piano-grid .piano-cell{appearance:none;border:1.5px solid #d6e3d9;border-radius:5px;background:#fdfefd;box-shadow:none;min-height:28px;padding:0;position:relative}
+.piano-grid .piano-cell.sharp{background:#f1f3f6}
+.piano-grid .piano-cell.downbeat{border-left:2px solid #dfb87d}
+.piano-grid .piano-cell.on{background:#a7d9ac;border-color:#609c79;box-shadow:inset 0 0 0 2px #e7f5e5}
+.piano-grid .piano-cell.on::after{content:'●';display:block;text-align:center;color:#386a4c;font-size:13px;line-height:21px}
+.piano-grid .piano-cell.playing{outline:3px solid #65a5db;outline-offset:-2px;z-index:2}
+.piano-grid .piano-cell.on.playing{background:#ffe4a1;border-color:#d9ac63}
+.piano-grid .piano-cell:hover{border-color:#609f8c;background:#e8f6e9}
+.piano-grid .piano-cell.on:hover{background:#93d39b}
+.composer-bottom{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:7px}
+.composer-help{font-size:11px;color:#647b70;line-height:1.5;flex:1;min-width:190px}
+.composer-bottom .composer-actions{margin:0}
+.composer .composer-message{margin-top:10px;min-height:16px;color:#55775f;font-size:11px;font-weight:800}
+.melody-steps .step{cursor:default}
+@media(max-width:760px){.composer{padding:12px 9px}.piano-grid{min-width:575px;grid-template-columns:45px repeat(16,minmax(26px,1fr));gap:2px}}
+@media(max-width:450px){.composer{margin:14px 0 2px;padding:10px 7px}.composer-actions{gap:4px}.composer-btn{font-size:10px;padding:7px 8px}}
+
+/* V2.6 — cera infantil: folla branca, garabatos detrás e pezas torpes. */
+html, body{background:#ffffff!important}
+body{font-family:"Comic Sans MS","Trebuchet MS",system-ui,sans-serif;color:#586358}
+.shell{position:relative;isolation:isolate;overflow:hidden;max-width:1330px;padding-top:22px}
+.shell::before{display:none!important}
+.crayon-backdrop{position:absolute;inset:-32px 0 auto 0;width:100%;height:1600px;z-index:0;pointer-events:none;opacity:1}
+.shell > header,.shell > .workspace,.shell > .footnote{position:relative;z-index:1}
+header{padding:12px 16px 18px 12px;background:#ffffffef;border-radius:23px 14px 20px 12px;border:3px solid #eee0c6;box-shadow:4px 5px 0 #f7ecda;transform:rotate(-.15deg)}
+.brand{gap:15px}
+.logo{width:92px;height:92px;background:#fffefb;transform:rotate(-8deg);border:4px solid #b7c8a7;border-radius:32% 26% 30% 22% / 24% 32% 23% 31%;box-shadow:3px 4px 0 #f0ddb5;filter:drop-shadow(0 2px 0 #ffffff)}
+.logo svg{width:86%;height:86%}
+h1{color:#5e806b;font-size:clamp(24px,2.5vw,34px);letter-spacing:-.025em;text-shadow:1px 2px #d4ead0;transform:rotate(-1deg);transform-origin:left center}
+.kicker{color:#ae825a;letter-spacing:.03em;text-transform:none;font-size:13px}
+.subhead{font-size:13px;color:#7d8878}
+.btn,.add,.smallbtn,.composer-btn{border-radius:17px 13px 16px 12px/15px 19px 13px 17px;border-width:3px;box-shadow:3px 4px 0 #e6ddcb;font-weight:900}
+.btn:nth-child(2n){transform:rotate(1deg)}
+.btn:nth-child(3n){transform:rotate(-1deg)}
+.btn:active{transform:translateY(2px)}
+.btn.primary{background:#d3edd0;border-color:#87b78c;color:#496e52}
+.btn.outline{background:#fffdf8;border-color:#e7d2ad;color:#756850}
+.btn.pink{background:#f8d7e5;border-color:#e5b5cb;color:#965e72}
+.workspace{gap:18px}
+.board-card{position:relative;background:#fffefaD5;border:4px solid #decbb5;border-radius:36px 27px 35px 23px/27px 37px 24px 35px;box-shadow:7px 9px 0 #f4e6cc;padding:16px 15px 14px}
+.board-top{font-size:13px;color:#7d826d}
+.board-top strong{font-size:17px;color:#6d9165;text-decoration:underline;text-decoration-color:#e2ca90;text-decoration-thickness:3px;text-underline-offset:5px}
+.board{border:clamp(11px,1.9vw,19px) solid #6c6571;border-radius:51% 49% 50% 50%/49% 52% 48% 51%;background:radial-gradient(circle at 48% 45%,#a0dcf2 0%,#89cee9 48%,#77c2e5 78%,#73bde5 100%);box-shadow:0 0 0 4px #ded4d7,0 0 0 9px #fff8f4,6px 12px 0 #c9c1ca,8px 18px 0 #ebdfd6,inset 0 0 0 7px #b7e4f3}
+.board::before{inset:0;background:repeating-conic-gradient(from 11deg,#fff9 0deg 1.9deg,transparent 2.4deg 19deg);opacity:.025;box-shadow:inset 0 0 45px #69b1ce4b}
+.board::after{inset:2%;border:8px solid #d6edff60;border-radius:49% 52% 48% 51%;transform:rotate(5deg);box-shadow:0 0 0 2px #559bb355;opacity:.6}
+.crayon-board-art{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.70}
+.wires{z-index:1}
+.wire.halo{stroke-width:2.6;opacity:.48;filter:none}
+.wire.core{stroke-width:.85;stroke:#ffffff;stroke-dasharray:1 1.5;opacity:.92}
+.wire.control{stroke:#fbe5ff;stroke-width:.9;stroke-dasharray:1.5 1.3}
+.core-output{background:radial-gradient(circle,#fffbd9 0 24%,#ffda92 25% 43%,#ffedb8 44% 65%,transparent 68%);box-shadow:0 0 0 5px #fff6,0 0 12px 7px #fce6af8f;width:11%}
+.core-output::before{border:4px dashed #fff6c4c9}
+.core-output::after{border:3px dashed #f4dca58c}
+.core-label{color:#ffffff;text-shadow:1px 2px 3px #4584a4;font-size:clamp(9px,1.1vw,13px)}
+.piece{filter:none}
+.piece .glow{inset:-16%;border:4px dashed color-mix(in srgb,var(--accent),white 35%);border-radius:44% 58% 49% 55%/52% 43% 55% 46%;opacity:.72;box-shadow:none;transform:rotate(15deg)}
+.piece.selected .glow{border:5px dashed #fff6d0;box-shadow:0 0 0 3px color-mix(in srgb,var(--accent),#fff 30%)}
+.piece .dial{inset:-15%;opacity:.65;mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px))}
+.piece .puck{
+  inset:4%;border:4px solid #817c79;
+  border-radius:27% 35% 24% 30%/29% 24% 32% 26%;
+  background:repeating-linear-gradient(151deg,transparent 0px,transparent 7px,#ffffff40 8px,#ffffff40 11px,transparent 12px,transparent 19px),color-mix(in srgb,var(--accent),white 28%);
+  transform:rotate(-9deg);
+  box-shadow:3px 3px 0 #ffffffb8,5px 6px 0 #5a667663,8px 9px 0 #4257633b;
+}
+.piece .puck::before{border-top:4px solid #ffffff99;inset:5px 4px auto 6px;height:5px;border-radius:31% 50% 40% 20%;transform:rotate(6deg)}
+.piece .puck::after{content:"";position:absolute;inset:6%;pointer-events:none;border:3px dashed #ffffff4d;border-radius:25% 30% 26% 20%;transform:rotate(11deg)}
+.piece .symbol{stroke:#59666a;stroke-width:3.2;transform:rotate(7deg);width:43%;height:38%;z-index:1}
+.piece .piece-name{font-family:"Comic Sans MS","Trebuchet MS",sans-serif;color:#485960;font-weight:950;font-size:clamp(7px,1.16vw,12px);letter-spacing:-.04em;z-index:1}
+.piece .piece-value{color:#566b65;font-weight:900;z-index:1}
+.piece .rotate-handle{background:#ffe599;border:3px solid #fff4cf;box-shadow:1px 2px 0 #9d855f,0 0 0 2px #d2ac72;transform:rotate(12deg)}
+.piece .solo-btn{border:3px solid #8d826f;background:#fffde8;box-shadow:2px 3px 0 #b6a98c;border-radius:46% 54% 44% 59%/52% 43% 53% 43%;font-size:11px}
+.piece .solo-btn[aria-pressed="true"]{background:#ffdc84;border-color:#fffaf1;box-shadow:0 0 0 4px #ffeaa4}
+.piece.solo-dim{opacity:.45}
+.card{border:3px solid #e1d3be;background:#ffffffED;border-radius:29px 21px 26px 18px/20px 26px 19px 27px;box-shadow:5px 6px 0 #eee5d6;padding:15px}
+.card:nth-child(2n){border-radius:20px 29px 20px 28px/25px 21px 29px 20px}
+.card h2,.composer h2{color:#688e6d;font-size:17px;text-decoration:underline;text-decoration-color:#e8d7a8;text-decoration-thickness:3px;text-underline-offset:5px}
+.add{border:3px solid #ded4bf;background:linear-gradient(15deg,#fffdf8,#fff8f3);box-shadow:2px 3px 0 #efdfc8;min-height:67px}
+.add:nth-child(3n+1){transform:rotate(-1.5deg)}
+.add:nth-child(3n+2){transform:rotate(1deg)}
+.add svg{stroke-width:3.1;stroke-linecap:round;stroke-linejoin:round}
+.status{border:3px dashed #bfd5af;background:#f4faef;border-radius:15px 11px 16px 12px}
+.rhythm-controls select{border-width:3px;border-color:#d2d2c1;border-radius:14px 9px 13px 11px;background:#fffefa}
+.composer{border:3px solid #d5dfbe;border-radius:26px 19px 29px 21px;background:#fffef8;box-shadow:5px 5px 0 #e9edcf}
+.piano-scroll{border-width:3px;border-color:#b5d6c4;border-radius:17px}
+.piano-grid .piano-cell{border-width:2px;border-radius:6px 4px 7px 3px}
+.board-help{color:#748370;font-size:12px}
+.board-help .solo-help{border:2px dashed #e3cb8a;border-radius:15px 10px;background:#fff8de;color:#847044!important}
+.footnote{background:#ffffffd6;border-radius:11px;padding:6px}
+@media(max-width:760px){
+ .crayon-backdrop{width:100%;height:1500px;opacity:.68}
+ .brand{align-items:center}
+ .board-card{padding:11px 8px}
+ .board{box-shadow:0 0 0 3px #ded4d7,0 0 0 6px #fff8f4,4px 9px 0 #c9c1ca}
+ .piece .puck{border-width:3px}
+}
+@media(max-width:480px){
+ header{padding:10px 6px 14px;border-width:2px}
+ .logo{width:72px;height:72px}
+ .logo svg{width:88%;height:88%}
+ .brand{gap:10px}
+ h1{font-size:25px}
+ .kicker{font-size:10px}
+ .subhead{font-size:11px}
+ .board-card{padding:9px 5px}
+ .board{min-height:300px;border-width:10px}
+ .board-top strong{font-size:14px}
+ .piece .puck{border-width:2.5px}
+ .piece .piece-name{font-size:7px}
+ .piece .solo-btn{min-width:25px;height:25px;font-size:9px;padding:1px 2px;border-width:2px}
+ .piece .rotate-handle{border-width:2px}
+}
+
+
+/* V2.10 · Premendo o punto amarelo avánzase unha posición. */
+.piece .rotate-handle:focus-visible{outline:3px solid #265f8a;outline-offset:3px}
+/* V2.9 · só garabatos no papel rectangular arredor da mesa circular */
+.crayon-backdrop{display:none!important}
+.board-surround{position:relative;isolation:isolate;width:100%;aspect-ratio:1/1;background:#fff;overflow:visible;flex:none}
+.surround-scribbles{position:absolute;inset:0;width:100%;height:100%;z-index:0;overflow:hidden;pointer-events:none}
+.board-surround > .board{position:absolute;inset:0;width:100%;height:100%;min-height:0;aspect-ratio:auto;z-index:1}
+.board-card{background:#ffffff;overflow:visible}
+/* Aparencia de lapis de cera para a axuda, accesible e pechada por defecto. */
+.howto{padding:0!important;overflow:hidden}
+.howto summary{list-style:none;cursor:pointer;padding:17px 16px;font-size:17px;font-weight:900;color:#688e6d;text-decoration:underline;text-decoration-color:#e8d7a8;text-decoration-thickness:3px;text-underline-offset:5px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.howto summary::-webkit-details-marker{display:none}
+.howto summary:focus-visible{outline:3px solid #298eaa;outline-offset:-3px}
+.howto .howto-arrow{display:grid;place-items:center;flex:none;width:31px;height:31px;border-radius:38% 55% 45% 51%;background:#fff3d3;border:2px solid #d8c399;color:#7d7358;font-size:24px;line-height:1;transform:rotate(0deg);transition:transform .18s}
+.howto[open] .howto-arrow{transform:rotate(180deg)}
+.howto-content{padding:0 15px 15px;border-top:2px dashed #e8dfcd}
+.howto-content .guide{padding-left:21px}
+@media(max-width:480px){.howto summary{padding:13px 12px;font-size:16px}.howto-content{padding:0 10px 12px}}
+
+/* V2.9 · Compositor aberto só cando se solicita; notas co código de A Guía Musical */
+.composer-launch{display:flex;justify-content:center;padding:10px 8px 1px}
+.composer-launch-button{background:#f8e8aa;border-color:#e0ba66;color:#6a522e;min-width:180px}
+.composer-launch-button.active{background:#f9d6a2;border-color:#cba26c;color:#704b2e}
+.piano-grid .piano-label.natural{background:var(--note-color);color:var(--note-ink);border:2px solid #fff;outline:1px solid color-mix(in srgb,var(--note-color),#4c4c4c 15%);font-weight:950;text-shadow:0 1px 1px #4f5a5d33}
+.piano-grid .piano-cell.natural{background:color-mix(in srgb,var(--note-color) 17%,white);border-color:color-mix(in srgb,var(--note-color) 50%,white)}
+.piano-grid .piano-cell.natural.on{background:color-mix(in srgb,var(--note-color) 73%,white);border:2px solid var(--note-color);box-shadow:inset 0 0 0 2px #ffffffbd}
+.piano-grid .piano-cell.natural.on::after{color:var(--note-ink);text-shadow:0 1px 1px #34343455}
+.piano-grid .piano-cell.sharp.on{background:#a7b6c9;border-color:#6a819e;box-shadow:inset 0 0 0 2px white}
+.piano-grid .piano-cell.sharp.on::after{color:#314763}
+.piano-grid .piano-cell.playing{outline:3px solid #ffb13f;outline-offset:-2px}
+.piano-grid .piano-cell.natural.on.playing{background:color-mix(in srgb,var(--note-color) 87%,white)}
+.melody-steps .step{font-size:clamp(9px,.75vw,11px);overflow:hidden;word-break:break-word;line-height:1.1}
+
+
+/* V2.9: referencia visual do xilófono de A Guía Musical: papel branco,
+   ceras con raiado visible, garabatos só detrás da mesa, marco verde suave. */
+.board-card{border-color:#c7e0c5;box-shadow:5px 7px 0 #eaf2e6;background:#ffffff}
+.board-top strong{color:#477b60}
+.board-surround{background:#fff;}
+.board{box-shadow:0 0 0 5px #d4d6d3,0 0 0 9px #fff7fa,5px 10px 0 #c4b8c0,inset 0 0 0 6px #b8e4ef}
+.piece .puck{background:
+ repeating-linear-gradient(147deg,transparent 0px,transparent 4px,#ffffff69 5px,#ffffff69 7px,transparent 8px,transparent 12px),
+ repeating-linear-gradient(25deg,transparent 0px,transparent 14px,#425f5f1c 15px,#425f5f1c 16px,transparent 18px,transparent 25px),
+ color-mix(in srgb,var(--accent),white 16%);
+ box-shadow:inset -3px -3px 0 #ffffff40,3px 4px 0 #ffffffdc,6px 7px 0 #72817b65,7px 11px 0 #71665e40}
+.piece .puck::after{background:repeating-linear-gradient(35deg,transparent 0px 5px,#ffffff3d 6px 8px,transparent 9px 16px);opacity:.85}
+.logo{border-color:#bad7af;background:#ffffff}
+.melody-picker,.composer-tabs{display:flex;align-items:stretch;flex-wrap:wrap;gap:7px;padding:6px 8px}
+.composer-tabs{padding:8px 0 5px;margin:8px 0;border-top:1px dashed #d9d0b7}
+.piece-composer-tab{display:flex;align-items:center;gap:6px;border:2px solid #d8d5bd;border-radius:14px 11px 13px 10px;background:#ffffff;color:#617568;padding:7px 9px;font-size:12px;font-weight:850;box-shadow:2px 2px 0 #ede7d6;cursor:pointer;min-height:35px}
+.piece-composer-tab.active{background:#fff0c4;border-color:#d7b26b;color:#795629;box-shadow:2px 2px 0 #efdaa9}
+.piece-composer-tab .tab-crayon{display:inline-block;flex:none;height:12px;width:12px;background:repeating-linear-gradient(145deg,#ffffff55 0 2px,transparent 3px 5px),#edb87e;border-radius:38% 52% 40% 45%;border:1px solid #a77c5b}
+.piece-composer-tab:nth-child(2) .tab-crayon{background:repeating-linear-gradient(145deg,#ffffff55 0 2px,transparent 3px 5px),#a7d5e7;border-color:#579cb4}
+.piece-composer-tab:nth-child(3) .tab-crayon{background:repeating-linear-gradient(145deg,#ffffff55 0 2px,transparent 3px 5px),#d8c1ec;border-color:#9a78b5}
+.tab-kind{font-size:10px;color:#7b847a;font-weight:700}
+.melody-summary{display:grid;gap:7px}
+.melody-mini{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 8px;border:2px dashed #e3dbc4;border-radius:13px;background:#fffef9}
+.melody-mini.focused{background:#fff6df;border-color:#e5c688}
+.melody-mini-name{display:grid;gap:2px;min-width:0}
+.melody-mini-name strong{font-size:12px;color:#53785f}
+.melody-mini-name small{font-size:10px;color:#768477;white-space:normal}
+.melody-mini .melody-open{min-width:66px;padding:5px 8px;font-size:11px;flex:none}
+.melody-edit{font-size:12px;background:#fff2cb;border-color:#dfc38b}
+.composer{scroll-margin-top:16px}
+.composer .piano-label.natural,.piano-grid .piano-cell.natural.on{background-image:repeating-linear-gradient(148deg,transparent 0px 3px,#ffffff2b 4px 6px,transparent 7px 11px)}
+@media(max-width:480px){.piece-composer-tab{padding:6px 7px;font-size:11px}.tab-kind{display:none}.melody-picker,.composer-tabs{gap:5px;padding-inline:1px}}
+
+</style>
+<style id="agm-touch-protection-v1">
+/* A Guía Musical: protección fronte á pulsación prolongada. */
+body, body * {-webkit-touch-callout:none; -webkit-user-select:none; user-select:none;}
+body input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=button]):not([type=submit]), body textarea, body [contenteditable]:not([contenteditable=false]), body [contenteditable]:not([contenteditable=false]) * {-webkit-user-select:text; user-select:text; -webkit-touch-callout:default;}
+body img, body svg {-webkit-user-drag:none;}
+</style>
+</head>
+<body>
+<div class="shell" id="reactable-app">
+<header>
+  <div class="brand">
+    <div class="logo" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<path d="M8 30 C 16 20, 34 16, 53 18 C 78 18, 91 26, 92 39 C 95 54, 73 63, 48 65 C 23 66, 7 56, 8 40 Q 7 35 8 30 Z" fill="#93D3EE" stroke="#586071" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M8 43 Q 12 59 28 64 Q 50 76 80 61 Q 93 54 92 38 L 91 50 Q 90 66 73 71 Q 48 80 22 68 Q 9 60 8 50" fill="#B6A39A" stroke="#64585F" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M18 40 Q 36 23 68 34 Q 84 40 73 49 Q 49 59 30 50" stroke="#5DB5E9" stroke-width="7" stroke-linecap="round" opacity=".7"/>
+<path d="M16 47 Q 44 63 78 44 M24 31 Q 46 24 70 32" stroke="#B8E6F6" stroke-width="3" stroke-linecap="round" opacity=".85"/>
+<path d="M20 18 L 31 15 L 36 27 L 23 29 Z" fill="#F4C0D9" stroke="#8C627C" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M22 19 L 31 17 M25 22 L31 23" stroke="#FFF7FB" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M65 17 L 78 21 L 76 33 L 62 30 Z" fill="#C7E6B4" stroke="#6D8A59" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M67 20 L 75 22 M66 24 L 75 26" stroke="#F9FFF6" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M40 36 L 51 33 L 55 43 L 42 47 Z" fill="#FFE5A1" stroke="#9C8154" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M44 39 L 51 41" stroke="#B18B50" stroke-width="2.7" stroke-linecap="round"/>
+<path d="M76 51 q 10 -5 13 2 M12 67 q -6 3 -7 9 M49 81 q -1 6 4 9 M32 81 l -6 5 M67 79 q 6 4 8 10" stroke="#EEB8B0" stroke-width="5" stroke-linecap="round"/>
+</svg></div>
+    <div><p class="kicker">A Guía Musical · Instrumentos virtuais</p><h1>Mesa sonora</h1><p class="subhead">V2.10 · Mesa musical de pezas · Debuxada con ceras de cores</p></div>
+  </div>
+  <div class="toolbar">
+    <button id="power" class="btn primary">▶ Activar son</button>
+    <button id="restore" class="btn outline">↺ Exemplo sonoro</button>
+    <button id="rhythmDemo" class="btn pink">🥁 Exemplo de ritmos</button>
+    <button id="melodyDemo" class="btn pink">♫ 3 melodías + ritmo</button>
+    <button id="clear" class="btn outline">Mesa baleira</button>
+  </div>
+ </header>
+ <div class="workspace">
+  <section class="board-card" aria-label="Mesa de creación musical">
+   <div class="board-top"><strong>Move e xira as pezas</strong><span id="liveHint">Música en movemento</span></div>
+<div class="board-surround" aria-label="Mesa redonda sobre papel con garabatos de ceras">
+   <svg class="surround-scribbles" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs><filter id="crayonScrawl" x="-15%" y="-15%" width="130%" height="130%"><feTurbulence type="fractalNoise" baseFrequency=".027" numOctaves="2" seed="9" result="s"/><feDisplacementMap in="SourceGraphic" in2="s" scale="3.6"/></filter></defs>
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#crayonScrawl)">
+      <!-- Catro esquinas do recadro. As partes que se superpoñen ao círculo quedan tapadas pola mesa. -->
+      <path d="M28 62 Q55 8 82 57 T131 51 T183 65" stroke="#f6b6aa" stroke-width="21" opacity=".9"/>
+      <path d="M21 86 Q49 24 79 81 T135 75 T182 86" stroke="#f9da91" stroke-width="14" opacity=".84"/>
+      <path d="M34 118 q27 -27 45 4 q17 24 36 -5 q18 -22 44 -6" stroke="#b8dbb4" stroke-width="17" opacity=".88"/>
+      <path d="M53 159 q-34 -28 9 -48 q43 -18 38 18" stroke="#a9d4f3" stroke-width="14" opacity=".85"/>
+      <path d="M77 37 l7 17 20 2 -15 13 4 20 -17 -11 -18 11 4 -20 -13 -13 20 -2z" stroke="#d7bfe9" stroke-width="8" opacity=".8"/>
+      <path d="M832 43 q31 53 56 7 t51 0 t34 0" stroke="#c5e7b8" stroke-width="20" opacity=".88"/>
+      <path d="M830 80 q33 40 61 5 t45 0 t30 13" stroke="#f2bfda" stroke-width="15" opacity=".87"/>
+      <path d="M879 118 q-20 17 -3 29 q24 12 36 -18 q14 -19 34 4" stroke="#f9d69b" stroke-width="17" opacity=".9"/>
+      <path d="M933 32 q-29 30 -11 41 q25 15 22 -10 q-2 -20 -15 -1" stroke="#9fcff2" stroke-width="13" opacity=".88"/>
+      <path d="M966 155 q-19 -27 -31 2 q-12 28 -39 7" stroke="#d6beef" stroke-width="14" opacity=".85"/>
+      <path d="M20 830 q33 -46 58 -7 t49 6 t44 15" stroke="#fad0ad" stroke-width="21" opacity=".89"/>
+      <path d="M30 862 q31 -43 54 0 t45 -2 t43 12" stroke="#b3def1" stroke-width="14" opacity=".9"/>
+      <path d="M54 911 q25 -27 37 2 q11 31 36 -5 q18 -15 39 13" stroke="#edc3e0" stroke-width="18" opacity=".85"/>
+      <path d="M51 952 q20 21 40 4 q20 -19 35 9" stroke="#b6dfae" stroke-width="16" opacity=".89"/>
+      <path d="M854 826 q24 -34 46 4 t40 2 t44 3" stroke="#fad6a0" stroke-width="21" opacity=".92"/>
+      <path d="M833 858 q26 -26 50 4 t43 4 t43 5" stroke="#c4dfb6" stroke-width="15" opacity=".87"/>
+      <path d="M843 902 q27 -24 48 9 t38 -4 t48 -6" stroke="#b3d7f5" stroke-width="19" opacity=".89"/>
+      <path d="M830 942 q31 -26 56 8 t38 -3 t51 2" stroke="#f7c4d8" stroke-width="13" opacity=".87"/>
+      <path d="M930 814 l9 22 23 2 -17 15 5 20 -20 -12 -19 11 5 -22 -16 -12 23 -3z" stroke="#d8c0ef" stroke-width="9" opacity=".8"/>
+      <path d="M 114.1 60.1 L 139.2 52.5 L 142.9 47.7 L 140.5 74.4" stroke="#f5b8aa" stroke-width="9.9" opacity="0.50"/>
+      <path d="M 162.6 2.8 L 165.4 26.7 L 171.2 46.5 L 154.9 73.3" stroke="#f5cc9c" stroke-width="7.0" opacity="0.43"/>
+      <path d="M 160.6 107.8 L 144.2 119.5 L 134.3 123.1 L 119.4 121.6" stroke="#ffe4a1" stroke-width="7.3" opacity="0.36"/>
+      <path d="M 68.3 49.8 L 84.7 51.4 L 108.2 71.8 L 136.5 86.4" stroke="#b7dcb2" stroke-width="10.0" opacity="0.39"/>
+      <path d="M 140.8 160.4 L 147.2 146.6 L 158.2 145.9 L 147.2 154.8" stroke="#f5cc9c" stroke-width="6.2" opacity="0.56"/>
+      <path d="M 142.8 196.8 L 160.8 223.1 L 145.0 215.0 L 178.2 194.1" stroke="#a9d5f2" stroke-width="10.4" opacity="0.36"/>
+      <path d="M 38.6 185.5 L 71.1 207.0 L 88.4 223.0 L 79.1 201.4" stroke="#d8c1ef" stroke-width="7.6" opacity="0.34"/>
+      <path d="M 17.3 152.3 L -2.0 166.1 L -7.3 147.4 L 10.4 138.2" stroke="#f5b8aa" stroke-width="4.9" opacity="0.35"/>
+      <path d="M 41.4 -8.6 L 62.6 12.7 L 46.5 22.4 L 73.6 12.6" stroke="#b7dcb2" stroke-width="5.6" opacity="0.54"/>
+      <path d="M 10.2 9.4 L 26.3 -0.0 L 12.1 -1.3 L 45.3 21.4" stroke="#a9d5f2" stroke-width="6.1" opacity="0.56"/>
+      <path d="M 64.7 132.2 L 63.6 129.1 L 66.6 151.9 L 79.7 149.3" stroke="#f5cc9c" stroke-width="5.2" opacity="0.49"/>
+      <path d="M 86.7 97.0 L 63.2 84.9 L 64.6 65.1 L 88.7 72.6" stroke="#ffe4a1" stroke-width="10.4" opacity="0.37"/>
+      <path d="M 133.2 127.5 L 114.9 107.1 L 126.7 87.7 L 132.8 114.3" stroke="#a9d5f2" stroke-width="8.8" opacity="0.33"/>
+      <path d="M 186.5 35.1 L 171.5 22.7 L 197.3 8.9 L 181.2 26.7" stroke="#b7dcb2" stroke-width="10.5" opacity="0.32"/>
+      <path d="M 80.3 163.9 L 65.9 152.9 L 77.7 143.5 L 70.2 141.1" stroke="#b7dcb2" stroke-width="5.5" opacity="0.35"/>
+      <path d="M 40.8 112.9 L 47.8 123.7 L 23.5 142.2 L 1.1 164.7" stroke="#f5cc9c" stroke-width="4.9" opacity="0.39"/>
+      <path d="M 179.6 149.1 L 174.1 160.0 L 192.2 152.4 L 170.0 170.9" stroke="#d8c1ef" stroke-width="6.4" opacity="0.52"/>
+      <path d="M 90.1 11.1 L 104.9 3.6 L 130.2 12.5 L 135.6 -2.9" stroke="#e7bad8" stroke-width="9.6" opacity="0.37"/>
+      <path d="M 13.0 35.4 L 45.5 51.8 L 61.7 40.3 L 46.3 40.6" stroke="#e7bad8" stroke-width="7.6" opacity="0.54"/>
+      <path d="M 48.3 190.9 L 48.3 186.7 L 51.8 191.3 L 58.4 182.0" stroke="#d8c1ef" stroke-width="10.1" opacity="0.54"/>
+      <path d="M 146.5 37.5 L 157.7 39.1 L 148.2 55.7 L 162.3 78.4" stroke="#a9d5f2" stroke-width="9.4" opacity="0.32"/>
+      <path d="M 185.6 111.3 L 195.4 106.3 L 205.0 99.7 L 191.9 111.6" stroke="#f5b8aa" stroke-width="4.8" opacity="0.49"/>
+      <path d="M 66.8 21.8 L 88.1 43.9 L 79.3 29.5 L 79.8 13.2" stroke="#f5cc9c" stroke-width="4.2" opacity="0.46"/>
+      <path d="M 41.0 -15.5 L 75.8 -3.5 L 92.0 13.0 L 113.3 21.5" stroke="#d8c1ef" stroke-width="9.0" opacity="0.37"/>
+      <path d="M 194.1 39.1 L 182.6 17.9 L 189.7 12.8 L 178.6 28.3" stroke="#d8c1ef" stroke-width="4.1" opacity="0.39"/>
+      <path d="M 909.4 175.2 L 922.5 159.8 L 939.9 148.1 L 932.3 144.2" stroke="#ffe4a1" stroke-width="5.7" opacity="0.53"/>
+      <path d="M 847.3 118.3 L 870.1 96.4 L 901.9 92.5 L 905.2 83.3" stroke="#d8c1ef" stroke-width="8.9" opacity="0.38"/>
+      <path d="M 892.9 116.2 L 926.5 142.5 L 904.6 167.7 L 927.2 157.0" stroke="#f5cc9c" stroke-width="8.0" opacity="0.48"/>
+      <path d="M 812.2 193.8 L 816.2 208.1 L 819.3 221.9 L 796.2 236.3" stroke="#b7dcb2" stroke-width="5.0" opacity="0.36"/>
+      <path d="M 875.3 38.9 L 899.0 18.9 L 929.5 27.2 L 947.9 18.2" stroke="#e7bad8" stroke-width="5.0" opacity="0.34"/>
+      <path d="M 929.0 10.7 L 956.0 1.1 L 971.6 -3.7 L 998.1 -9.5" stroke="#f5cc9c" stroke-width="6.3" opacity="0.41"/>
+      <path d="M 931.3 91.3 L 953.0 79.3 L 948.4 104.4 L 937.8 116.7" stroke="#a9d5f2" stroke-width="7.9" opacity="0.50"/>
+      <path d="M 986.7 196.6 L 1007.2 188.2 L 1019.0 204.5 L 995.3 216.1" stroke="#e7bad8" stroke-width="5.1" opacity="0.55"/>
+      <path d="M 944.0 118.6 L 946.2 139.0 L 918.9 163.6 L 913.4 153.4" stroke="#f5b8aa" stroke-width="6.9" opacity="0.42"/>
+      <path d="M 970.9 126.9 L 975.0 141.2 L 956.1 128.2 L 953.9 126.7" stroke="#b7dcb2" stroke-width="4.3" opacity="0.40"/>
+      <path d="M 876.0 89.3 L 890.3 86.5 L 884.8 81.1 L 879.8 93.6" stroke="#ffe4a1" stroke-width="7.9" opacity="0.40"/>
+      <path d="M 991.8 46.6 L 1007.4 61.6 L 1011.0 53.2 L 1002.9 67.5" stroke="#f5cc9c" stroke-width="10.4" opacity="0.44"/>
+      <path d="M 928.7 86.0 L 916.2 106.1 L 926.5 100.5 L 906.5 112.9" stroke="#f5b8aa" stroke-width="6.5" opacity="0.46"/>
+      <path d="M 945.0 51.5 L 979.5 37.9 L 991.6 26.4 L 1017.1 37.8" stroke="#f5cc9c" stroke-width="8.7" opacity="0.33"/>
+      <path d="M 985.5 13.0 L 979.2 1.7 L 965.5 25.8 L 979.2 35.8" stroke="#b7dcb2" stroke-width="10.0" opacity="0.54"/>
+      <path d="M 915.8 55.2 L 890.6 66.4 L 881.8 65.3 L 855.1 84.7" stroke="#f5cc9c" stroke-width="9.7" opacity="0.40"/>
+      <path d="M 995.0 85.8 L 1004.3 105.3 L 994.2 86.5 L 990.5 97.7" stroke="#d8c1ef" stroke-width="8.7" opacity="0.59"/>
+      <path d="M 950.8 107.5 L 971.3 132.6 L 999.8 120.2 L 1029.8 125.1" stroke="#ffe4a1" stroke-width="8.7" opacity="0.42"/>
+      <path d="M 942.2 104.1 L 964.3 82.3 L 954.4 100.1 L 980.4 117.2" stroke="#e7bad8" stroke-width="8.7" opacity="0.58"/>
+      <path d="M 915.2 55.3 L 917.4 51.7 L 922.5 66.9 L 941.6 57.6" stroke="#f5b8aa" stroke-width="10.9" opacity="0.43"/>
+      <path d="M 889.9 56.2 L 863.0 68.7 L 879.3 67.3 L 867.6 77.0" stroke="#f5b8aa" stroke-width="10.8" opacity="0.47"/>
+      <path d="M 918.8 67.0 L 893.6 69.9 L 900.1 78.3 L 892.9 81.7" stroke="#b7dcb2" stroke-width="10.2" opacity="0.58"/>
+      <path d="M 891.9 109.9 L 918.9 117.7 L 937.4 111.9 L 931.2 110.7" stroke="#b7dcb2" stroke-width="10.1" opacity="0.52"/>
+      <path d="M 809.3 17.3 L 803.6 2.5 L 803.6 -8.5 L 793.7 -7.4" stroke="#f5cc9c" stroke-width="10.1" opacity="0.39"/>
+      <path d="M 823.3 120.2 L 830.5 102.3 L 815.6 98.4 L 824.1 94.9" stroke="#f5cc9c" stroke-width="10.9" opacity="0.41"/>
+      <path d="M 34.5 817.9 L 24.1 811.6 L 9.5 812.8 L -18.7 835.3" stroke="#f5cc9c" stroke-width="5.0" opacity="0.39"/>
+      <path d="M 82.7 926.9 L 100.8 935.9 L 88.8 946.8 L 61.6 934.4" stroke="#d8c1ef" stroke-width="4.0" opacity="0.37"/>
+      <path d="M 10.3 894.8 L 19.9 918.9 L 3.5 930.3 L -22.7 917.0" stroke="#f5cc9c" stroke-width="9.2" opacity="0.40"/>
+      <path d="M 23.3 1005.8 L 44.2 1032.3 L 39.4 1034.1 L 40.3 1020.4" stroke="#f5cc9c" stroke-width="8.4" opacity="0.38"/>
+      <path d="M 51.1 985.7 L 24.9 976.5 L 11.5 1003.2 L 20.9 994.8" stroke="#a9d5f2" stroke-width="6.8" opacity="0.50"/>
+      <path d="M 70.3 952.6 L 104.5 943.3 L 85.4 928.5 L 65.0 939.7" stroke="#a9d5f2" stroke-width="7.4" opacity="0.49"/>
+      <path d="M 76.2 890.0 L 99.2 875.8 L 106.3 887.2 L 120.1 879.9" stroke="#d8c1ef" stroke-width="5.5" opacity="0.38"/>
+      <path d="M 84.9 846.0 L 60.5 836.3 L 61.7 852.5 L 73.0 848.6" stroke="#b7dcb2" stroke-width="4.3" opacity="0.35"/>
+      <path d="M 153.1 923.1 L 125.8 917.0 L 139.5 911.8 L 154.7 924.7" stroke="#f5b8aa" stroke-width="10.1" opacity="0.41"/>
+      <path d="M 123.3 974.3 L 124.0 964.3 L 150.4 972.2 L 148.5 978.5" stroke="#a9d5f2" stroke-width="5.3" opacity="0.34"/>
+      <path d="M 159.7 934.2 L 146.2 934.2 L 181.0 919.4 L 178.6 935.6" stroke="#ffe4a1" stroke-width="8.3" opacity="0.46"/>
+      <path d="M 132.3 850.6 L 118.5 843.9 L 94.8 870.5 L 101.7 894.4" stroke="#a9d5f2" stroke-width="4.4" opacity="0.55"/>
+      <path d="M 46.6 1005.4 L 38.7 1011.9 L 52.3 1025.4 L 82.8 1040.8" stroke="#ffe4a1" stroke-width="4.2" opacity="0.49"/>
+      <path d="M 64.6 884.2 L 84.7 862.2 L 69.9 889.8 L 69.5 874.8" stroke="#f5cc9c" stroke-width="4.1" opacity="0.59"/>
+      <path d="M 93.4 969.3 L 108.2 963.8 L 83.6 980.8 L 117.9 989.7" stroke="#f5cc9c" stroke-width="9.2" opacity="0.59"/>
+      <path d="M 37.5 803.9 L 42.7 826.4 L 32.9 850.8 L 40.1 854.6" stroke="#a9d5f2" stroke-width="6.2" opacity="0.34"/>
+      <path d="M 72.3 915.0 L 61.3 916.7 L 54.3 939.1 L 49.3 931.0" stroke="#a9d5f2" stroke-width="9.2" opacity="0.55"/>
+      <path d="M 159.0 962.3 L 188.9 956.3 L 206.0 977.5 L 222.3 987.4" stroke="#f5cc9c" stroke-width="9.2" opacity="0.39"/>
+      <path d="M 30.8 854.0 L 45.0 836.3 L 79.3 854.7 L 77.5 860.0" stroke="#f5cc9c" stroke-width="6.1" opacity="0.36"/>
+      <path d="M 156.3 831.0 L 155.3 833.6 L 150.4 832.9 L 174.8 819.3" stroke="#a9d5f2" stroke-width="4.2" opacity="0.57"/>
+      <path d="M 75.6 916.8 L 110.1 898.8 L 141.7 922.3 L 155.7 935.0" stroke="#a9d5f2" stroke-width="10.0" opacity="0.55"/>
+      <path d="M 145.0 866.2 L 145.5 846.6 L 144.3 827.4 L 146.1 825.6" stroke="#d8c1ef" stroke-width="9.0" opacity="0.54"/>
+      <path d="M 91.1 910.1 L 123.6 936.1 L 150.1 917.4 L 161.2 908.2" stroke="#f5b8aa" stroke-width="8.0" opacity="0.39"/>
+      <path d="M 48.6 1002.2 L 39.0 1022.5 L 55.6 1040.3 L 64.9 1030.2" stroke="#b7dcb2" stroke-width="7.7" opacity="0.51"/>
+      <path d="M 104.5 808.8 L 127.1 822.1 L 98.6 826.0 L 104.2 826.7" stroke="#d8c1ef" stroke-width="6.5" opacity="0.40"/>
+      <path d="M 916.1 931.5 L 935.8 933.4 L 955.6 941.5 L 931.5 957.1" stroke="#b7dcb2" stroke-width="9.8" opacity="0.39"/>
+      <path d="M 851.2 855.7 L 859.4 834.7 L 853.8 844.6 L 856.8 847.0" stroke="#f5cc9c" stroke-width="9.0" opacity="0.52"/>
+      <path d="M 833.1 955.2 L 812.1 942.5 L 793.4 964.6 L 778.6 953.6" stroke="#f5cc9c" stroke-width="10.9" opacity="0.35"/>
+      <path d="M 914.2 958.6 L 912.8 973.5 L 947.0 972.8 L 951.6 954.4" stroke="#ffe4a1" stroke-width="10.2" opacity="0.54"/>
+      <path d="M 850.1 832.3 L 851.6 815.4 L 851.7 830.0 L 848.9 818.9" stroke="#a9d5f2" stroke-width="9.5" opacity="0.56"/>
+      <path d="M 978.2 813.7 L 982.4 819.1 L 964.4 814.4 L 936.1 829.6" stroke="#f5b8aa" stroke-width="9.1" opacity="0.53"/>
+      <path d="M 958.7 958.0 L 941.4 943.1 L 950.4 949.8 L 955.8 966.6" stroke="#b7dcb2" stroke-width="5.8" opacity="0.50"/>
+      <path d="M 880.2 886.7 L 877.0 892.0 L 907.1 885.5 L 915.7 898.4" stroke="#f5cc9c" stroke-width="6.2" opacity="0.57"/>
+      <path d="M 871.7 874.0 L 903.1 894.5 L 905.9 897.4 L 886.1 892.5" stroke="#ffe4a1" stroke-width="6.0" opacity="0.36"/>
+      <path d="M 984.8 830.2 L 974.7 853.0 L 962.6 877.6 L 937.4 859.4" stroke="#f5cc9c" stroke-width="9.0" opacity="0.46"/>
+      <path d="M 922.9 910.8 L 929.6 917.6 L 955.7 928.7 L 955.1 922.3" stroke="#b7dcb2" stroke-width="6.2" opacity="0.48"/>
+      <path d="M 902.3 992.9 L 897.7 999.9 L 919.1 991.1 L 950.2 989.5" stroke="#a9d5f2" stroke-width="10.5" opacity="0.59"/>
+      <path d="M 871.2 903.5 L 843.8 903.5 L 874.7 924.9 L 881.6 931.2" stroke="#ffe4a1" stroke-width="10.7" opacity="0.40"/>
+      <path d="M 942.7 811.5 L 945.8 819.8 L 936.3 843.9 L 936.5 864.2" stroke="#f5b8aa" stroke-width="7.2" opacity="0.49"/>
+      <path d="M 982.6 943.5 L 1011.8 937.5 L 985.5 938.3 L 962.4 955.3" stroke="#ffe4a1" stroke-width="10.3" opacity="0.45"/>
+      <path d="M 845.9 809.4 L 822.2 821.7 L 816.6 801.1 L 819.1 808.3" stroke="#e7bad8" stroke-width="8.7" opacity="0.55"/>
+      <path d="M 974.1 853.0 L 946.1 837.1 L 959.8 853.3 L 944.5 837.9" stroke="#f5b8aa" stroke-width="7.7" opacity="0.37"/>
+      <path d="M 843.7 901.3 L 820.9 921.0 L 796.3 909.2 L 793.0 915.4" stroke="#e7bad8" stroke-width="10.2" opacity="0.52"/>
+      <path d="M 909.4 860.1 L 930.3 861.0 L 964.7 872.9 L 983.3 878.5" stroke="#b7dcb2" stroke-width="4.6" opacity="0.38"/>
+      <path d="M 888.6 899.2 L 872.5 918.9 L 869.0 913.5 L 903.4 927.9" stroke="#f5cc9c" stroke-width="10.0" opacity="0.52"/>
+      <path d="M 897.2 943.9 L 902.5 940.1 L 902.8 923.9 L 909.5 928.8" stroke="#f5cc9c" stroke-width="5.4" opacity="0.56"/>
+      <path d="M 994.0 909.4 L 986.5 923.7 L 969.0 918.7 L 959.5 916.4" stroke="#f5cc9c" stroke-width="9.3" opacity="0.50"/>
+      <path d="M 917.4 976.5 L 950.2 955.2 L 947.5 957.7 L 981.9 943.2" stroke="#f5cc9c" stroke-width="5.9" opacity="0.56"/>
+      <path d="M 978.6 831.6 L 990.9 842.4 L 969.9 848.4 L 976.9 843.0" stroke="#f5b8aa" stroke-width="10.0" opacity="0.57"/>
+      <path d="M 912.2 878.6 L 910.8 886.9 L 929.5 899.8 L 955.7 916.1" stroke="#a9d5f2" stroke-width="4.4" opacity="0.58"/>
+    </g>
+   </svg>
+   <div id="board" class="board" aria-label="Superficie circular con módulos musicais">
+<svg class="crayon-board-art" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid meet" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <defs><filter id="paperGrain" x="-6%" y="-6%" width="112%" height="112%"><feTurbulence type="fractalNoise" baseFrequency=".02" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4"/></filter></defs>
+ <g fill="none" stroke-linecap="round" filter="url(#paperGrain)" opacity=".48">
+  <path d="M115 302 Q245 234 372 290 T680 272 T882 290" stroke="#c6f0ff" stroke-width="31"/>
+  <path d="M92 421 Q255 353 420 413 T740 404 T913 416" stroke="#aedff5" stroke-width="37"/>
+  <path d="M94 527 Q230 484 365 518 T615 522 T900 511" stroke="#6bb6d8" stroke-width="34"/>
+  <path d="M124 647 Q258 586 397 644 T704 622 T865 650" stroke="#b4e8f8" stroke-width="31"/>
+  <path d="M195 745 Q324 698 472 749 T767 741" stroke="#73bce1" stroke-width="35"/>
+  <path d="M226 210 Q485 127 726 209" stroke="#b9edff" stroke-width="18"/>
+  <path d="M232 816 Q507 879 766 811" stroke="#b7e5f7" stroke-width="18"/>
+ <path d="M56.4 135.0 Q67.4 140.2 78.3 135.6" stroke="#e5f6fa" stroke-width="3.0" opacity="0.40"/>
+  <path d="M111.9 135.0 Q124.4 136.3 136.8 130.9" stroke="#9ed8ef" stroke-width="3.0" opacity="0.39"/>
+  <path d="M175.1 135.0 Q203.2 126.1 231.2 127.6" stroke="#9ed8ef" stroke-width="3.5" opacity="0.38"/>
+  <path d="M217.2 135.0 Q246.0 137.6 274.9 129.4" stroke="#d1f0fa" stroke-width="3.5" opacity="0.49"/>
+  <path d="M264.8 135.0 Q289.0 139.6 313.3 147.0" stroke="#9ed8ef" stroke-width="4.8" opacity="0.30"/>
+  <path d="M330.7 135.0 Q356.1 138.7 381.4 146.7" stroke="#9ed8ef" stroke-width="5.3" opacity="0.46"/>
+  <path d="M385.6 135.0 Q396.6 136.1 407.7 137.5" stroke="#b9e8f4" stroke-width="2.9" opacity="0.38"/>
+  <path d="M447.0 135.0 Q460.6 132.1 474.2 124.5" stroke="#9ed8ef" stroke-width="4.2" opacity="0.32"/>
+  <path d="M479.7 135.0 Q488.9 141.7 498.1 137.6" stroke="#e5f6fa" stroke-width="2.9" opacity="0.46"/>
+  <path d="M538.5 135.0 Q560.1 144.5 581.7 144.2" stroke="#9ed8ef" stroke-width="3.6" opacity="0.30"/>
+  <path d="M610.8 135.0 Q622.7 133.8 634.6 135.1" stroke="#55a9d3" stroke-width="5.2" opacity="0.30"/>
+  <path d="M643.3 135.0 Q669.7 136.9 696.2 127.1" stroke="#9ed8ef" stroke-width="5.1" opacity="0.49"/>
+  <path d="M686.7 135.0 Q699.4 130.3 712.1 124.8" stroke="#9ed8ef" stroke-width="3.5" opacity="0.36"/>
+  <path d="M754.2 135.0 Q766.8 133.3 779.3 127.6" stroke="#e5f6fa" stroke-width="2.7" opacity="0.56"/>
+  <path d="M810.4 135.0 Q839.6 138.1 868.9 146.1" stroke="#d1f0fa" stroke-width="4.6" opacity="0.42"/>
+  <path d="M874.5 135.0 Q901.9 133.9 929.3 144.8" stroke="#d1f0fa" stroke-width="3.4" opacity="0.38"/>
+  <path d="M922.8 135.0 Q942.6 142.6 962.5 142.0" stroke="#e5f6fa" stroke-width="4.5" opacity="0.52"/>
+  <path d="M52.9 156.0 Q77.1 157.8 101.3 166.6" stroke="#9ed8ef" stroke-width="2.6" opacity="0.51"/>
+  <path d="M110.5 156.0 Q138.9 149.3 167.3 146.0" stroke="#e5f6fa" stroke-width="3.2" opacity="0.54"/>
+  <path d="M166.5 156.0 Q178.1 159.2 189.7 161.2" stroke="#e5f6fa" stroke-width="3.5" opacity="0.39"/>
+  <path d="M224.0 156.0 Q237.9 146.7 251.9 149.0" stroke="#e5f6fa" stroke-width="4.2" opacity="0.52"/>
+  <path d="M273.8 156.0 Q287.7 147.0 301.7 147.6" stroke="#d1f0fa" stroke-width="4.6" opacity="0.34"/>
+  <path d="M336.8 156.0 Q359.8 157.1 382.8 162.8" stroke="#9ed8ef" stroke-width="2.7" opacity="0.48"/>
+  <path d="M373.7 156.0 Q385.0 154.9 396.3 162.0" stroke="#b9e8f4" stroke-width="5.2" opacity="0.47"/>
+  <path d="M430.1 156.0 Q447.9 146.8 465.6 144.5" stroke="#55a9d3" stroke-width="3.8" opacity="0.51"/>
+  <path d="M480.2 156.0 Q490.9 159.0 501.5 156.3" stroke="#9ed8ef" stroke-width="4.6" opacity="0.28"/>
+  <path d="M543.1 156.0 Q567.6 160.0 592.0 157.3" stroke="#55a9d3" stroke-width="2.9" opacity="0.48"/>
+  <path d="M588.1 156.0 Q599.2 151.3 610.2 150.0" stroke="#b9e8f4" stroke-width="4.6" opacity="0.36"/>
+  <path d="M658.2 156.0 Q679.1 151.9 699.9 159.8" stroke="#55a9d3" stroke-width="4.9" opacity="0.31"/>
+  <path d="M703.4 156.0 Q724.3 157.3 745.3 155.9" stroke="#9ed8ef" stroke-width="2.8" opacity="0.32"/>
+  <path d="M767.6 156.0 Q778.0 159.8 788.3 166.5" stroke="#d1f0fa" stroke-width="3.7" opacity="0.43"/>
+  <path d="M798.6 156.0 Q811.1 161.5 823.7 164.1" stroke="#55a9d3" stroke-width="5.0" opacity="0.44"/>
+  <path d="M852.4 156.0 Q872.1 150.5 891.8 145.6" stroke="#9ed8ef" stroke-width="3.3" opacity="0.31"/>
+  <path d="M909.1 156.0 Q938.8 153.9 968.6 155.0" stroke="#b9e8f4" stroke-width="3.1" opacity="0.39"/>
+  <path d="M79.6 177.0 Q98.9 176.7 118.3 174.8" stroke="#e5f6fa" stroke-width="3.5" opacity="0.56"/>
+  <path d="M128.9 177.0 Q154.3 174.4 179.6 176.0" stroke="#b9e8f4" stroke-width="4.5" opacity="0.55"/>
+  <path d="M183.5 177.0 Q206.6 185.5 229.7 185.3" stroke="#b9e8f4" stroke-width="3.8" opacity="0.48"/>
+  <path d="M235.8 177.0 Q255.9 175.7 276.0 174.9" stroke="#b9e8f4" stroke-width="4.6" opacity="0.34"/>
+  <path d="M291.8 177.0 Q320.6 177.8 349.4 182.6" stroke="#9ed8ef" stroke-width="3.6" opacity="0.35"/>
+  <path d="M342.0 177.0 Q359.0 178.3 376.0 187.4" stroke="#d1f0fa" stroke-width="3.1" opacity="0.43"/>
+  <path d="M384.3 177.0 Q410.5 179.7 436.6 170.7" stroke="#b9e8f4" stroke-width="4.4" opacity="0.42"/>
+  <path d="M446.4 177.0 Q463.6 183.0 480.8 180.2" stroke="#9ed8ef" stroke-width="2.8" opacity="0.43"/>
+  <path d="M474.9 177.0 Q503.6 173.3 532.3 173.5" stroke="#e5f6fa" stroke-width="3.2" opacity="0.37"/>
+  <path d="M542.9 177.0 Q571.1 178.4 599.3 171.2" stroke="#e5f6fa" stroke-width="3.7" opacity="0.31"/>
+  <path d="M582.3 177.0 Q610.8 178.4 639.4 170.2" stroke="#55a9d3" stroke-width="3.0" opacity="0.45"/>
+  <path d="M660.6 177.0 Q679.6 176.0 698.5 181.4" stroke="#9ed8ef" stroke-width="4.1" opacity="0.37"/>
+  <path d="M703.1 177.0 Q712.8 178.0 722.4 181.9" stroke="#d1f0fa" stroke-width="2.7" opacity="0.36"/>
+  <path d="M766.7 177.0 Q777.3 175.1 787.9 183.3" stroke="#e5f6fa" stroke-width="3.8" opacity="0.47"/>
+  <path d="M812.1 177.0 Q839.3 179.2 866.5 188.8" stroke="#d1f0fa" stroke-width="5.0" opacity="0.41"/>
+  <path d="M859.8 177.0 Q876.6 186.3 893.3 186.5" stroke="#9ed8ef" stroke-width="4.9" opacity="0.51"/>
+  <path d="M902.2 177.0 Q921.1 179.5 939.9 173.1" stroke="#d1f0fa" stroke-width="4.0" opacity="0.44"/>
+  <path d="M72.6 198.0 Q85.3 191.2 97.9 194.9" stroke="#9ed8ef" stroke-width="4.9" opacity="0.29"/>
+  <path d="M133.8 198.0 Q144.5 203.4 155.3 207.1" stroke="#55a9d3" stroke-width="2.9" opacity="0.33"/>
+  <path d="M181.9 198.0 Q202.6 190.5 223.3 191.1" stroke="#e5f6fa" stroke-width="4.2" opacity="0.50"/>
+  <path d="M214.2 198.0 Q237.6 196.1 261.1 195.5" stroke="#d1f0fa" stroke-width="5.1" opacity="0.46"/>
+  <path d="M282.6 198.0 Q301.0 197.3 319.4 199.8" stroke="#9ed8ef" stroke-width="3.6" opacity="0.53"/>
+  <path d="M342.5 198.0 Q355.9 195.0 369.3 195.2" stroke="#55a9d3" stroke-width="4.6" opacity="0.45"/>
+  <path d="M376.5 198.0 Q395.5 197.0 414.5 187.6" stroke="#b9e8f4" stroke-width="5.0" opacity="0.45"/>
+  <path d="M449.8 198.0 Q473.8 191.2 497.8 192.7" stroke="#55a9d3" stroke-width="2.8" opacity="0.42"/>
+  <path d="M485.5 198.0 Q498.1 194.8 510.7 202.4" stroke="#55a9d3" stroke-width="3.8" opacity="0.47"/>
+  <path d="M557.6 198.0 Q584.5 191.1 611.3 195.6" stroke="#d1f0fa" stroke-width="3.0" opacity="0.43"/>
+  <path d="M610.3 198.0 Q624.7 199.2 639.2 190.4" stroke="#9ed8ef" stroke-width="2.7" opacity="0.41"/>
+  <path d="M648.6 198.0 Q662.7 205.4 676.9 208.9" stroke="#9ed8ef" stroke-width="5.1" opacity="0.29"/>
+  <path d="M709.6 198.0 Q739.9 205.3 770.2 209.6" stroke="#55a9d3" stroke-width="2.9" opacity="0.39"/>
+  <path d="M746.8 198.0 Q771.3 194.1 795.9 191.1" stroke="#9ed8ef" stroke-width="2.7" opacity="0.49"/>
+  <path d="M800.2 198.0 Q821.1 203.4 842.1 206.4" stroke="#d1f0fa" stroke-width="4.6" opacity="0.54"/>
+  <path d="M850.4 198.0 Q866.2 189.8 882.1 193.2" stroke="#d1f0fa" stroke-width="4.4" opacity="0.31"/>
+  <path d="M908.4 198.0 Q922.8 200.4 937.1 193.7" stroke="#55a9d3" stroke-width="5.0" opacity="0.52"/>
+  <path d="M77.4 219.0 Q99.3 218.5 121.3 218.6" stroke="#d1f0fa" stroke-width="5.0" opacity="0.31"/>
+  <path d="M107.8 219.0 Q136.1 224.2 164.5 221.6" stroke="#d1f0fa" stroke-width="2.7" opacity="0.54"/>
+  <path d="M163.6 219.0 Q181.7 224.0 199.9 230.6" stroke="#b9e8f4" stroke-width="4.7" opacity="0.33"/>
+  <path d="M214.7 219.0 Q239.7 223.6 264.6 226.5" stroke="#b9e8f4" stroke-width="2.8" opacity="0.31"/>
+  <path d="M281.4 219.0 Q310.1 212.7 338.8 218.1" stroke="#9ed8ef" stroke-width="4.8" opacity="0.36"/>
+  <path d="M335.8 219.0 Q365.4 218.0 395.0 211.5" stroke="#d1f0fa" stroke-width="4.6" opacity="0.39"/>
+  <path d="M389.6 219.0 Q414.3 215.1 438.9 221.0" stroke="#9ed8ef" stroke-width="3.1" opacity="0.48"/>
+  <path d="M427.5 219.0 Q455.1 215.7 482.7 218.0" stroke="#e5f6fa" stroke-width="4.3" opacity="0.52"/>
+  <path d="M477.1 219.0 Q491.2 227.5 505.4 225.9" stroke="#e5f6fa" stroke-width="3.1" opacity="0.55"/>
+  <path d="M545.5 219.0 Q562.9 216.3 580.4 213.1" stroke="#b9e8f4" stroke-width="4.6" opacity="0.50"/>
+  <path d="M590.8 219.0 Q615.4 215.0 640.0 212.6" stroke="#d1f0fa" stroke-width="3.0" opacity="0.50"/>
+  <path d="M649.6 219.0 Q669.4 210.1 689.2 211.8" stroke="#9ed8ef" stroke-width="4.5" opacity="0.56"/>
+  <path d="M712.0 219.0 Q730.9 211.7 749.8 207.8" stroke="#d1f0fa" stroke-width="3.6" opacity="0.36"/>
+  <path d="M759.0 219.0 Q775.7 216.9 792.3 212.9" stroke="#d1f0fa" stroke-width="4.5" opacity="0.35"/>
+  <path d="M818.6 219.0 Q849.2 216.4 879.9 216.9" stroke="#b9e8f4" stroke-width="3.1" opacity="0.37"/>
+  <path d="M855.4 219.0 Q883.2 223.5 911.1 222.6" stroke="#55a9d3" stroke-width="4.5" opacity="0.48"/>
+  <path d="M900.1 219.0 Q924.7 209.6 949.2 209.4" stroke="#e5f6fa" stroke-width="4.3" opacity="0.36"/>
+  <path d="M60.1 240.0 Q77.6 238.5 95.1 241.6" stroke="#d1f0fa" stroke-width="5.0" opacity="0.41"/>
+  <path d="M107.5 240.0 Q135.0 246.8 162.5 245.1" stroke="#d1f0fa" stroke-width="3.4" opacity="0.43"/>
+  <path d="M181.8 240.0 Q210.9 240.2 240.0 230.9" stroke="#9ed8ef" stroke-width="2.8" opacity="0.46"/>
+  <path d="M214.8 240.0 Q225.5 237.5 236.2 237.7" stroke="#b9e8f4" stroke-width="3.1" opacity="0.38"/>
+  <path d="M283.2 240.0 Q308.9 235.5 334.6 232.7" stroke="#e5f6fa" stroke-width="4.7" opacity="0.54"/>
+  <path d="M342.9 240.0 Q365.3 238.8 387.7 249.3" stroke="#e5f6fa" stroke-width="5.3" opacity="0.34"/>
+  <path d="M382.9 240.0 Q407.7 250.3 432.5 249.0" stroke="#e5f6fa" stroke-width="5.3" opacity="0.46"/>
+  <path d="M422.9 240.0 Q433.1 234.5 443.4 238.3" stroke="#9ed8ef" stroke-width="4.8" opacity="0.52"/>
+  <path d="M486.7 240.0 Q510.2 247.5 533.7 246.2" stroke="#9ed8ef" stroke-width="3.2" opacity="0.52"/>
+  <path d="M553.6 240.0 Q580.1 234.8 606.6 231.2" stroke="#d1f0fa" stroke-width="3.2" opacity="0.52"/>
+  <path d="M599.9 240.0 Q609.6 238.0 619.3 244.1" stroke="#9ed8ef" stroke-width="5.3" opacity="0.50"/>
+  <path d="M650.9 240.0 Q663.0 243.6 675.2 239.8" stroke="#e5f6fa" stroke-width="2.9" opacity="0.46"/>
+  <path d="M686.4 240.0 Q712.3 237.7 738.1 241.2" stroke="#d1f0fa" stroke-width="3.0" opacity="0.50"/>
+  <path d="M766.2 240.0 Q795.5 237.0 824.7 244.1" stroke="#b9e8f4" stroke-width="4.2" opacity="0.42"/>
+  <path d="M791.7 240.0 Q813.3 245.4 834.8 242.4" stroke="#9ed8ef" stroke-width="4.1" opacity="0.49"/>
+  <path d="M863.4 240.0 Q893.5 249.3 923.5 247.3" stroke="#9ed8ef" stroke-width="3.0" opacity="0.46"/>
+  <path d="M901.3 240.0 Q919.8 245.4 938.2 238.9" stroke="#d1f0fa" stroke-width="2.8" opacity="0.43"/>
+  <path d="M56.3 261.0 Q68.6 261.9 81.0 266.4" stroke="#9ed8ef" stroke-width="3.2" opacity="0.45"/>
+  <path d="M123.2 261.0 Q144.0 265.0 164.7 262.8" stroke="#9ed8ef" stroke-width="4.6" opacity="0.34"/>
+  <path d="M173.7 261.0 Q202.6 262.3 231.4 262.4" stroke="#55a9d3" stroke-width="4.2" opacity="0.31"/>
+  <path d="M229.2 261.0 Q242.6 260.4 255.9 268.8" stroke="#9ed8ef" stroke-width="3.7" opacity="0.55"/>
+  <path d="M287.1 261.0 Q296.9 261.8 306.7 265.2" stroke="#55a9d3" stroke-width="5.2" opacity="0.53"/>
+  <path d="M341.6 261.0 Q366.7 263.7 391.7 267.0" stroke="#d1f0fa" stroke-width="3.3" opacity="0.52"/>
+  <path d="M396.4 261.0 Q424.7 259.3 453.0 258.0" stroke="#55a9d3" stroke-width="5.2" opacity="0.56"/>
+  <path d="M447.1 261.0 Q475.2 258.6 503.3 259.1" stroke="#d1f0fa" stroke-width="3.7" opacity="0.44"/>
+  <path d="M482.9 261.0 Q513.7 270.2 544.6 271.2" stroke="#9ed8ef" stroke-width="4.9" opacity="0.34"/>
+  <path d="M533.3 261.0 Q547.0 253.3 560.7 257.3" stroke="#b9e8f4" stroke-width="4.3" opacity="0.48"/>
+  <path d="M601.8 261.0 Q618.6 266.8 635.4 269.5" stroke="#b9e8f4" stroke-width="4.2" opacity="0.46"/>
+  <path d="M650.5 261.0 Q671.1 263.6 691.7 257.8" stroke="#d1f0fa" stroke-width="3.5" opacity="0.52"/>
+  <path d="M715.0 261.0 Q744.1 261.6 773.2 254.2" stroke="#e5f6fa" stroke-width="4.2" opacity="0.34"/>
+  <path d="M760.3 261.0 Q776.0 261.3 791.7 257.5" stroke="#9ed8ef" stroke-width="3.8" opacity="0.33"/>
+  <path d="M810.4 261.0 Q831.4 253.1 852.3 256.7" stroke="#55a9d3" stroke-width="4.0" opacity="0.49"/>
+  <path d="M865.2 261.0 Q882.6 259.3 900.0 265.0" stroke="#d1f0fa" stroke-width="2.9" opacity="0.30"/>
+  <path d="M919.6 261.0 Q947.8 266.1 976.1 263.5" stroke="#d1f0fa" stroke-width="3.1" opacity="0.54"/>
+  <path d="M56.4 282.0 Q67.0 284.0 77.6 280.1" stroke="#b9e8f4" stroke-width="4.6" opacity="0.49"/>
+  <path d="M128.2 282.0 Q157.9 286.4 187.6 280.1" stroke="#9ed8ef" stroke-width="5.2" opacity="0.30"/>
+  <path d="M182.5 282.0 Q203.9 277.3 225.3 283.7" stroke="#b9e8f4" stroke-width="2.6" opacity="0.33"/>
+  <path d="M221.0 282.0 Q245.6 282.1 270.1 292.2" stroke="#e5f6fa" stroke-width="4.7" opacity="0.44"/>
+  <path d="M273.5 282.0 Q295.4 274.3 317.2 276.2" stroke="#9ed8ef" stroke-width="5.0" opacity="0.36"/>
+  <path d="M320.0 282.0 Q341.3 288.6 362.6 293.4" stroke="#9ed8ef" stroke-width="4.9" opacity="0.38"/>
+  <path d="M381.5 282.0 Q407.8 280.2 434.2 279.9" stroke="#55a9d3" stroke-width="4.0" opacity="0.46"/>
+  <path d="M444.2 282.0 Q472.4 284.4 500.6 287.9" stroke="#b9e8f4" stroke-width="4.2" opacity="0.46"/>
+  <path d="M495.8 282.0 Q516.5 280.2 537.3 276.1" stroke="#9ed8ef" stroke-width="3.1" opacity="0.36"/>
+  <path d="M533.1 282.0 Q556.2 286.9 579.3 289.1" stroke="#9ed8ef" stroke-width="3.1" opacity="0.30"/>
+  <path d="M585.7 282.0 Q608.7 282.4 631.7 276.1" stroke="#55a9d3" stroke-width="4.3" opacity="0.49"/>
+  <path d="M652.5 282.0 Q682.3 281.3 712.2 288.5" stroke="#b9e8f4" stroke-width="5.1" opacity="0.41"/>
+  <path d="M704.1 282.0 Q723.6 288.5 743.2 288.9" stroke="#d1f0fa" stroke-width="4.2" opacity="0.48"/>
+  <path d="M745.7 282.0 Q772.8 283.5 799.9 292.7" stroke="#b9e8f4" stroke-width="4.0" opacity="0.35"/>
+  <path d="M819.5 282.0 Q834.4 275.3 849.3 278.4" stroke="#9ed8ef" stroke-width="5.2" opacity="0.37"/>
+  <path d="M865.8 282.0 Q890.6 292.1 915.4 290.3" stroke="#55a9d3" stroke-width="3.6" opacity="0.38"/>
+  <path d="M908.8 282.0 Q931.1 281.7 953.4 291.6" stroke="#d1f0fa" stroke-width="4.1" opacity="0.33"/>
+  <path d="M71.0 303.0 Q94.8 305.8 118.6 302.3" stroke="#e5f6fa" stroke-width="3.6" opacity="0.44"/>
+  <path d="M123.4 303.0 Q141.5 305.3 159.6 300.9" stroke="#55a9d3" stroke-width="3.3" opacity="0.47"/>
+  <path d="M158.8 303.0 Q179.7 305.1 200.7 313.5" stroke="#d1f0fa" stroke-width="3.6" opacity="0.37"/>
+  <path d="M215.9 303.0 Q226.2 305.1 236.4 304.3" stroke="#9ed8ef" stroke-width="4.4" opacity="0.45"/>
+  <path d="M275.6 303.0 Q292.6 291.5 309.6 291.3" stroke="#55a9d3" stroke-width="5.4" opacity="0.38"/>
+  <path d="M319.6 303.0 Q328.8 293.2 337.9 294.7" stroke="#d1f0fa" stroke-width="5.4" opacity="0.33"/>
+  <path d="M397.6 303.0 Q423.9 312.3 450.2 314.5" stroke="#d1f0fa" stroke-width="5.3" opacity="0.49"/>
+  <path d="M436.9 303.0 Q456.5 301.1 476.0 299.7" stroke="#e5f6fa" stroke-width="2.8" opacity="0.38"/>
+  <path d="M499.1 303.0 Q518.3 297.1 537.4 299.3" stroke="#d1f0fa" stroke-width="4.6" opacity="0.32"/>
+  <path d="M543.6 303.0 Q571.1 300.5 598.7 308.1" stroke="#b9e8f4" stroke-width="3.4" opacity="0.53"/>
+  <path d="M600.9 303.0 Q612.8 305.9 624.6 301.0" stroke="#d1f0fa" stroke-width="5.1" opacity="0.43"/>
+  <path d="M633.2 303.0 Q648.7 300.1 664.2 303.6" stroke="#9ed8ef" stroke-width="3.0" opacity="0.33"/>
+  <path d="M690.5 303.0 Q718.0 296.6 745.5 293.6" stroke="#55a9d3" stroke-width="3.8" opacity="0.31"/>
+  <path d="M760.5 303.0 Q784.8 303.3 809.1 299.1" stroke="#9ed8ef" stroke-width="3.7" opacity="0.51"/>
+  <path d="M811.3 303.0 Q823.7 295.3 836.0 299.4" stroke="#55a9d3" stroke-width="3.2" opacity="0.49"/>
+  <path d="M845.5 303.0 Q859.8 302.2 874.1 313.3" stroke="#d1f0fa" stroke-width="4.3" opacity="0.35"/>
+  <path d="M900.9 303.0 Q919.1 296.0 937.3 293.6" stroke="#b9e8f4" stroke-width="3.9" opacity="0.41"/>
+  <path d="M50.6 324.0 Q73.7 331.1 96.8 335.7" stroke="#e5f6fa" stroke-width="4.1" opacity="0.41"/>
+  <path d="M117.5 324.0 Q131.8 326.1 146.2 316.4" stroke="#e5f6fa" stroke-width="3.6" opacity="0.36"/>
+  <path d="M183.0 324.0 Q193.8 330.0 204.6 325.6" stroke="#9ed8ef" stroke-width="3.9" opacity="0.43"/>
+  <path d="M239.2 324.0 Q265.7 325.6 292.2 333.4" stroke="#e5f6fa" stroke-width="2.6" opacity="0.49"/>
+  <path d="M288.2 324.0 Q315.6 322.4 343.1 315.1" stroke="#55a9d3" stroke-width="4.3" opacity="0.54"/>
+  <path d="M341.4 324.0 Q367.4 322.0 393.5 318.7" stroke="#b9e8f4" stroke-width="3.4" opacity="0.39"/>
+  <path d="M369.7 324.0 Q382.2 332.1 394.6 330.0" stroke="#b9e8f4" stroke-width="3.3" opacity="0.34"/>
+  <path d="M442.2 324.0 Q457.1 331.0 472.1 330.0" stroke="#b9e8f4" stroke-width="4.8" opacity="0.30"/>
+  <path d="M475.3 324.0 Q485.1 328.1 494.9 326.0" stroke="#b9e8f4" stroke-width="5.5" opacity="0.42"/>
+  <path d="M556.0 324.0 Q566.1 324.7 576.1 334.9" stroke="#e5f6fa" stroke-width="4.1" opacity="0.53"/>
+  <path d="M582.8 324.0 Q600.0 320.6 617.1 314.7" stroke="#d1f0fa" stroke-width="4.8" opacity="0.32"/>
+  <path d="M634.1 324.0 Q650.9 325.4 667.7 333.9" stroke="#d1f0fa" stroke-width="3.6" opacity="0.31"/>
+  <path d="M704.7 324.0 Q732.8 319.5 761.0 321.3" stroke="#b9e8f4" stroke-width="4.8" opacity="0.55"/>
+  <path d="M744.0 324.0 Q756.0 321.8 768.0 320.3" stroke="#d1f0fa" stroke-width="2.7" opacity="0.55"/>
+  <path d="M807.0 324.0 Q833.5 330.6 860.1 330.3" stroke="#d1f0fa" stroke-width="4.9" opacity="0.51"/>
+  <path d="M855.7 324.0 Q877.6 319.7 899.5 327.3" stroke="#55a9d3" stroke-width="5.0" opacity="0.34"/>
+  <path d="M921.4 324.0 Q943.2 320.5 965.1 325.3" stroke="#d1f0fa" stroke-width="3.4" opacity="0.28"/>
+  <path d="M55.5 345.0 Q85.2 347.1 114.9 338.6" stroke="#d1f0fa" stroke-width="5.0" opacity="0.30"/>
+  <path d="M121.2 345.0 Q146.8 342.4 172.4 350.2" stroke="#d1f0fa" stroke-width="5.4" opacity="0.48"/>
+  <path d="M171.4 345.0 Q197.3 343.4 223.1 337.7" stroke="#55a9d3" stroke-width="5.1" opacity="0.38"/>
+  <path d="M233.8 345.0 Q263.8 345.4 293.7 351.6" stroke="#d1f0fa" stroke-width="3.4" opacity="0.38"/>
+  <path d="M281.1 345.0 Q305.8 347.7 330.6 354.7" stroke="#e5f6fa" stroke-width="2.7" opacity="0.48"/>
+  <path d="M317.3 345.0 Q340.4 350.2 363.4 351.2" stroke="#b9e8f4" stroke-width="4.6" opacity="0.41"/>
+  <path d="M373.6 345.0 Q395.2 349.2 416.8 354.4" stroke="#55a9d3" stroke-width="5.3" opacity="0.41"/>
+  <path d="M428.0 345.0 Q457.1 352.1 486.3 352.6" stroke="#55a9d3" stroke-width="3.8" opacity="0.31"/>
+  <path d="M479.6 345.0 Q502.8 340.2 526.0 344.6" stroke="#9ed8ef" stroke-width="4.6" opacity="0.40"/>
+  <path d="M541.6 345.0 Q554.5 350.8 567.5 347.8" stroke="#55a9d3" stroke-width="3.1" opacity="0.33"/>
+  <path d="M588.1 345.0 Q599.7 333.9 611.4 334.7" stroke="#d1f0fa" stroke-width="3.3" opacity="0.50"/>
+  <path d="M635.2 345.0 Q645.6 339.0 656.0 337.4" stroke="#55a9d3" stroke-width="2.6" opacity="0.34"/>
+  <path d="M713.6 345.0 Q723.8 353.0 734.1 352.4" stroke="#9ed8ef" stroke-width="4.0" opacity="0.41"/>
+  <path d="M754.5 345.0 Q777.5 341.9 800.5 337.4" stroke="#d1f0fa" stroke-width="4.3" opacity="0.30"/>
+  <path d="M820.9 345.0 Q846.3 350.8 871.7 345.9" stroke="#55a9d3" stroke-width="3.1" opacity="0.34"/>
+  <path d="M872.5 345.0 Q898.6 344.7 924.8 340.4" stroke="#d1f0fa" stroke-width="3.4" opacity="0.47"/>
+  <path d="M911.4 345.0 Q929.5 338.7 947.6 333.9" stroke="#d1f0fa" stroke-width="3.2" opacity="0.33"/>
+  <path d="M73.6 366.0 Q84.3 364.5 94.9 360.3" stroke="#9ed8ef" stroke-width="4.1" opacity="0.52"/>
+  <path d="M108.9 366.0 Q133.4 367.6 157.9 361.4" stroke="#9ed8ef" stroke-width="4.3" opacity="0.54"/>
+  <path d="M181.3 366.0 Q209.5 359.9 237.8 355.2" stroke="#d1f0fa" stroke-width="5.3" opacity="0.56"/>
+  <path d="M226.5 366.0 Q244.3 371.2 262.1 370.7" stroke="#55a9d3" stroke-width="3.3" opacity="0.35"/>
+  <path d="M278.7 366.0 Q308.3 357.7 337.9 357.1" stroke="#55a9d3" stroke-width="3.8" opacity="0.53"/>
+  <path d="M315.0 366.0 Q332.9 367.3 350.9 366.4" stroke="#d1f0fa" stroke-width="3.8" opacity="0.33"/>
+  <path d="M387.9 366.0 Q403.9 372.0 419.9 376.2" stroke="#9ed8ef" stroke-width="4.8" opacity="0.47"/>
+  <path d="M420.2 366.0 Q449.9 365.7 479.6 376.9" stroke="#b9e8f4" stroke-width="5.4" opacity="0.39"/>
+  <path d="M482.9 366.0 Q495.1 373.2 507.3 369.8" stroke="#55a9d3" stroke-width="4.8" opacity="0.42"/>
+  <path d="M545.9 366.0 Q557.4 367.6 568.8 364.1" stroke="#55a9d3" stroke-width="3.1" opacity="0.47"/>
+  <path d="M604.5 366.0 Q622.6 358.0 640.7 360.4" stroke="#55a9d3" stroke-width="3.8" opacity="0.35"/>
+  <path d="M656.3 366.0 Q687.2 375.7 718.2 374.6" stroke="#d1f0fa" stroke-width="3.0" opacity="0.49"/>
+  <path d="M715.7 366.0 Q734.6 365.5 753.5 373.5" stroke="#55a9d3" stroke-width="4.2" opacity="0.32"/>
+  <path d="M748.1 366.0 Q765.7 371.7 783.2 370.7" stroke="#b9e8f4" stroke-width="5.0" opacity="0.30"/>
+  <path d="M803.5 366.0 Q814.2 370.8 825.0 373.2" stroke="#b9e8f4" stroke-width="3.0" opacity="0.51"/>
+  <path d="M858.0 366.0 Q879.9 364.2 901.8 373.9" stroke="#b9e8f4" stroke-width="5.1" opacity="0.33"/>
+  <path d="M920.5 366.0 Q945.8 372.8 971.0 376.1" stroke="#d1f0fa" stroke-width="4.0" opacity="0.31"/>
+  <path d="M49.4 387.0 Q64.8 390.0 80.3 381.5" stroke="#b9e8f4" stroke-width="5.5" opacity="0.30"/>
+  <path d="M107.4 387.0 Q122.3 383.4 137.3 385.0" stroke="#b9e8f4" stroke-width="4.4" opacity="0.44"/>
+  <path d="M166.6 387.0 Q182.4 396.3 198.3 395.4" stroke="#55a9d3" stroke-width="3.5" opacity="0.31"/>
+  <path d="M234.5 387.0 Q264.1 386.1 293.6 396.4" stroke="#d1f0fa" stroke-width="4.6" opacity="0.51"/>
+  <path d="M288.6 387.0 Q298.7 387.8 308.8 385.8" stroke="#55a9d3" stroke-width="3.1" opacity="0.48"/>
+  <path d="M338.8 387.0 Q358.7 384.6 378.6 386.7" stroke="#d1f0fa" stroke-width="5.3" opacity="0.37"/>
+  <path d="M388.1 387.0 Q414.5 382.3 440.8 379.5" stroke="#d1f0fa" stroke-width="4.3" opacity="0.41"/>
+  <path d="M429.1 387.0 Q445.0 386.4 460.9 376.9" stroke="#55a9d3" stroke-width="3.3" opacity="0.53"/>
+  <path d="M502.3 387.0 Q518.6 386.7 534.9 381.8" stroke="#e5f6fa" stroke-width="4.1" opacity="0.37"/>
+  <path d="M539.6 387.0 Q568.8 382.7 598.1 384.1" stroke="#d1f0fa" stroke-width="3.0" opacity="0.54"/>
+  <path d="M587.2 387.0 Q605.3 388.3 623.4 386.6" stroke="#b9e8f4" stroke-width="3.2" opacity="0.34"/>
+  <path d="M642.4 387.0 Q658.6 395.4 674.8 394.4" stroke="#9ed8ef" stroke-width="4.0" opacity="0.54"/>
+  <path d="M712.5 387.0 Q725.1 385.5 737.6 387.7" stroke="#d1f0fa" stroke-width="3.1" opacity="0.50"/>
+  <path d="M757.7 387.0 Q776.3 395.2 795.0 392.0" stroke="#b9e8f4" stroke-width="3.8" opacity="0.36"/>
+  <path d="M807.0 387.0 Q818.1 386.9 829.3 388.5" stroke="#55a9d3" stroke-width="5.4" opacity="0.42"/>
+  <path d="M868.1 387.0 Q881.2 383.5 894.3 391.1" stroke="#b9e8f4" stroke-width="3.4" opacity="0.55"/>
+  <path d="M906.2 387.0 Q921.9 377.7 937.6 380.3" stroke="#9ed8ef" stroke-width="5.4" opacity="0.41"/>
+  <path d="M60.8 408.0 Q88.1 411.2 115.4 417.6" stroke="#e5f6fa" stroke-width="4.8" opacity="0.45"/>
+  <path d="M107.3 408.0 Q136.8 402.7 166.3 403.1" stroke="#e5f6fa" stroke-width="4.1" opacity="0.32"/>
+  <path d="M176.8 408.0 Q193.0 409.6 209.3 411.9" stroke="#9ed8ef" stroke-width="4.8" opacity="0.30"/>
+  <path d="M215.8 408.0 Q227.3 412.1 238.8 414.9" stroke="#d1f0fa" stroke-width="3.1" opacity="0.33"/>
+  <path d="M285.2 408.0 Q299.6 408.6 314.0 412.4" stroke="#e5f6fa" stroke-width="5.3" opacity="0.46"/>
+  <path d="M336.5 408.0 Q356.6 401.2 376.6 405.1" stroke="#9ed8ef" stroke-width="5.3" opacity="0.31"/>
+  <path d="M383.8 408.0 Q410.1 404.6 436.5 397.5" stroke="#d1f0fa" stroke-width="3.9" opacity="0.55"/>
+  <path d="M420.8 408.0 Q431.9 409.5 443.1 405.9" stroke="#9ed8ef" stroke-width="3.7" opacity="0.36"/>
+  <path d="M474.3 408.0 Q486.6 414.1 498.9 412.4" stroke="#9ed8ef" stroke-width="4.3" opacity="0.46"/>
+  <path d="M526.8 408.0 Q556.7 414.9 586.6 416.0" stroke="#9ed8ef" stroke-width="4.3" opacity="0.35"/>
+  <path d="M579.4 408.0 Q595.8 408.9 612.1 417.1" stroke="#e5f6fa" stroke-width="2.8" opacity="0.48"/>
+  <path d="M644.8 408.0 Q668.7 408.9 692.5 406.1" stroke="#d1f0fa" stroke-width="2.9" opacity="0.43"/>
+  <path d="M685.2 408.0 Q715.4 411.5 745.7 409.8" stroke="#b9e8f4" stroke-width="5.4" opacity="0.46"/>
+  <path d="M751.4 408.0 Q772.6 406.3 793.8 408.5" stroke="#d1f0fa" stroke-width="5.3" opacity="0.34"/>
+  <path d="M800.0 408.0 Q809.3 410.3 818.6 405.5" stroke="#9ed8ef" stroke-width="3.5" opacity="0.37"/>
+  <path d="M874.9 408.0 Q888.3 396.8 901.8 396.0" stroke="#b9e8f4" stroke-width="2.8" opacity="0.28"/>
+  <path d="M925.9 408.0 Q947.5 403.1 969.0 409.2" stroke="#d1f0fa" stroke-width="3.8" opacity="0.54"/>
+  <path d="M49.5 429.0 Q64.4 428.0 79.3 432.7" stroke="#55a9d3" stroke-width="3.0" opacity="0.40"/>
+  <path d="M130.9 429.0 Q161.6 427.5 192.3 429.9" stroke="#e5f6fa" stroke-width="2.8" opacity="0.29"/>
+  <path d="M186.8 429.0 Q200.5 435.6 214.1 433.4" stroke="#9ed8ef" stroke-width="5.0" opacity="0.32"/>
+  <path d="M230.4 429.0 Q257.6 425.5 284.8 428.4" stroke="#d1f0fa" stroke-width="4.6" opacity="0.52"/>
+  <path d="M287.5 429.0 Q313.5 432.3 339.5 424.4" stroke="#d1f0fa" stroke-width="4.2" opacity="0.45"/>
+  <path d="M342.2 429.0 Q372.7 428.1 403.3 429.4" stroke="#55a9d3" stroke-width="3.4" opacity="0.30"/>
+  <path d="M371.7 429.0 Q402.0 429.6 432.3 422.3" stroke="#55a9d3" stroke-width="3.0" opacity="0.44"/>
+  <path d="M445.4 429.0 Q472.6 425.9 499.9 417.8" stroke="#e5f6fa" stroke-width="4.6" opacity="0.42"/>
+  <path d="M473.5 429.0 Q498.2 436.9 522.8 440.9" stroke="#b9e8f4" stroke-width="3.4" opacity="0.52"/>
+  <path d="M526.1 429.0 Q555.8 433.0 585.6 432.1" stroke="#55a9d3" stroke-width="4.9" opacity="0.37"/>
+  <path d="M600.0 429.0 Q622.7 429.8 645.3 423.1" stroke="#b9e8f4" stroke-width="4.1" opacity="0.53"/>
+  <path d="M645.0 429.0 Q654.3 430.7 663.6 436.8" stroke="#9ed8ef" stroke-width="4.8" opacity="0.46"/>
+  <path d="M706.4 429.0 Q716.1 433.5 725.8 437.7" stroke="#b9e8f4" stroke-width="5.1" opacity="0.47"/>
+  <path d="M743.0 429.0 Q758.2 425.0 773.3 423.2" stroke="#9ed8ef" stroke-width="4.8" opacity="0.52"/>
+  <path d="M813.5 429.0 Q840.1 440.7 866.7 440.8" stroke="#9ed8ef" stroke-width="3.5" opacity="0.44"/>
+  <path d="M846.9 429.0 Q860.9 432.6 874.9 436.7" stroke="#55a9d3" stroke-width="3.9" opacity="0.44"/>
+  <path d="M897.0 429.0 Q922.5 423.0 947.9 418.0" stroke="#d1f0fa" stroke-width="4.6" opacity="0.41"/>
+  <path d="M76.4 450.0 Q85.6 441.6 94.7 443.2" stroke="#9ed8ef" stroke-width="4.8" opacity="0.33"/>
+  <path d="M121.9 450.0 Q139.4 443.3 156.8 445.8" stroke="#d1f0fa" stroke-width="3.5" opacity="0.36"/>
+  <path d="M174.0 450.0 Q188.5 443.9 202.9 447.2" stroke="#55a9d3" stroke-width="3.5" opacity="0.52"/>
+  <path d="M209.9 450.0 Q222.9 449.3 235.9 443.6" stroke="#9ed8ef" stroke-width="2.8" opacity="0.42"/>
+  <path d="M287.0 450.0 Q304.6 460.2 322.3 459.4" stroke="#e5f6fa" stroke-width="4.8" opacity="0.49"/>
+  <path d="M333.4 450.0 Q346.6 446.9 359.9 454.9" stroke="#d1f0fa" stroke-width="2.9" opacity="0.49"/>
+  <path d="M397.3 450.0 Q419.8 451.7 442.4 457.8" stroke="#9ed8ef" stroke-width="3.2" opacity="0.40"/>
+  <path d="M435.7 450.0 Q454.6 453.3 473.5 456.3" stroke="#55a9d3" stroke-width="5.0" opacity="0.51"/>
+  <path d="M492.9 450.0 Q509.5 454.8 526.1 454.0" stroke="#e5f6fa" stroke-width="3.7" opacity="0.35"/>
+  <path d="M543.9 450.0 Q564.7 450.0 585.5 438.8" stroke="#b9e8f4" stroke-width="4.9" opacity="0.39"/>
+  <path d="M581.0 450.0 Q602.3 452.0 623.6 444.3" stroke="#e5f6fa" stroke-width="2.8" opacity="0.37"/>
+  <path d="M643.7 450.0 Q660.9 449.7 678.0 449.7" stroke="#e5f6fa" stroke-width="5.2" opacity="0.38"/>
+  <path d="M702.1 450.0 Q722.2 448.1 742.4 446.1" stroke="#e5f6fa" stroke-width="4.9" opacity="0.35"/>
+  <path d="M746.4 450.0 Q758.2 451.2 770.0 450.7" stroke="#b9e8f4" stroke-width="3.4" opacity="0.45"/>
+  <path d="M791.4 450.0 Q816.1 452.3 840.9 454.1" stroke="#9ed8ef" stroke-width="2.8" opacity="0.40"/>
+  <path d="M862.4 450.0 Q879.4 445.9 896.3 440.8" stroke="#9ed8ef" stroke-width="3.2" opacity="0.46"/>
+  <path d="M905.6 450.0 Q936.4 458.8 967.1 461.5" stroke="#55a9d3" stroke-width="2.7" opacity="0.38"/>
+  <path d="M59.0 471.0 Q69.0 470.0 78.9 473.9" stroke="#d1f0fa" stroke-width="2.7" opacity="0.32"/>
+  <path d="M132.8 471.0 Q153.3 473.8 173.8 470.9" stroke="#55a9d3" stroke-width="3.6" opacity="0.32"/>
+  <path d="M158.4 471.0 Q175.3 472.3 192.2 468.2" stroke="#b9e8f4" stroke-width="4.2" opacity="0.48"/>
+  <path d="M224.9 471.0 Q255.8 464.4 286.7 468.5" stroke="#55a9d3" stroke-width="3.2" opacity="0.31"/>
+  <path d="M290.8 471.0 Q307.9 469.5 325.1 477.1" stroke="#b9e8f4" stroke-width="3.1" opacity="0.42"/>
+  <path d="M323.9 471.0 Q334.8 471.5 345.7 474.4" stroke="#d1f0fa" stroke-width="3.0" opacity="0.38"/>
+  <path d="M396.7 471.0 Q417.4 470.4 438.2 481.3" stroke="#55a9d3" stroke-width="4.5" opacity="0.51"/>
+  <path d="M439.4 471.0 Q457.7 470.9 475.9 468.4" stroke="#d1f0fa" stroke-width="3.9" opacity="0.53"/>
+  <path d="M488.9 471.0 Q498.5 469.1 508.0 471.9" stroke="#b9e8f4" stroke-width="4.7" opacity="0.44"/>
+  <path d="M553.7 471.0 Q566.8 461.3 580.0 461.6" stroke="#e5f6fa" stroke-width="4.2" opacity="0.29"/>
+  <path d="M600.4 471.0 Q612.8 469.8 625.2 478.7" stroke="#9ed8ef" stroke-width="4.8" opacity="0.31"/>
+  <path d="M652.0 471.0 Q681.0 481.7 710.1 481.9" stroke="#e5f6fa" stroke-width="4.1" opacity="0.46"/>
+  <path d="M711.2 471.0 Q739.4 471.8 767.7 471.1" stroke="#e5f6fa" stroke-width="5.2" opacity="0.48"/>
+  <path d="M762.0 471.0 Q786.2 460.9 810.4 459.6" stroke="#b9e8f4" stroke-width="4.0" opacity="0.43"/>
+  <path d="M812.9 471.0 Q837.2 472.4 861.5 480.0" stroke="#9ed8ef" stroke-width="3.0" opacity="0.31"/>
+  <path d="M865.6 471.0 Q895.2 471.7 924.7 463.0" stroke="#55a9d3" stroke-width="4.9" opacity="0.40"/>
+  <path d="M919.2 471.0 Q941.0 465.8 962.7 464.3" stroke="#55a9d3" stroke-width="4.0" opacity="0.47"/>
+  <path d="M55.9 492.0 Q71.8 496.7 87.6 495.3" stroke="#55a9d3" stroke-width="4.4" opacity="0.53"/>
+  <path d="M124.9 492.0 Q155.0 488.5 185.1 491.3" stroke="#9ed8ef" stroke-width="4.5" opacity="0.29"/>
+  <path d="M170.6 492.0 Q201.3 490.4 232.1 480.9" stroke="#55a9d3" stroke-width="3.4" opacity="0.50"/>
+  <path d="M222.0 492.0 Q235.6 490.8 249.3 490.7" stroke="#9ed8ef" stroke-width="5.1" opacity="0.43"/>
+  <path d="M272.6 492.0 Q288.5 491.2 304.4 492.2" stroke="#b9e8f4" stroke-width="4.1" opacity="0.31"/>
+  <path d="M315.8 492.0 Q345.2 496.1 374.7 488.8" stroke="#e5f6fa" stroke-width="5.1" opacity="0.50"/>
+  <path d="M382.5 492.0 Q402.7 491.2 422.8 483.6" stroke="#d1f0fa" stroke-width="3.4" opacity="0.48"/>
+  <path d="M443.4 492.0 Q461.8 487.8 480.3 492.6" stroke="#b9e8f4" stroke-width="4.0" opacity="0.39"/>
+  <path d="M473.9 492.0 Q499.2 488.4 524.4 482.2" stroke="#55a9d3" stroke-width="4.8" opacity="0.44"/>
+  <path d="M530.3 492.0 Q540.1 487.4 549.9 487.1" stroke="#55a9d3" stroke-width="3.1" opacity="0.31"/>
+  <path d="M603.3 492.0 Q617.7 496.2 632.2 499.0" stroke="#55a9d3" stroke-width="4.7" opacity="0.34"/>
+  <path d="M650.6 492.0 Q665.2 486.6 679.8 483.7" stroke="#d1f0fa" stroke-width="2.8" opacity="0.43"/>
+  <path d="M686.8 492.0 Q698.6 488.4 710.3 494.6" stroke="#9ed8ef" stroke-width="4.4" opacity="0.32"/>
+  <path d="M738.9 492.0 Q762.1 490.0 785.3 490.7" stroke="#d1f0fa" stroke-width="3.7" opacity="0.35"/>
+  <path d="M810.6 492.0 Q833.0 488.0 855.3 491.6" stroke="#e5f6fa" stroke-width="5.1" opacity="0.45"/>
+  <path d="M854.0 492.0 Q871.0 492.4 887.9 482.5" stroke="#55a9d3" stroke-width="4.1" opacity="0.41"/>
+  <path d="M917.9 492.0 Q936.6 492.7 955.2 482.6" stroke="#9ed8ef" stroke-width="4.0" opacity="0.38"/>
+  <path d="M67.6 513.0 Q79.6 515.2 91.6 523.2" stroke="#9ed8ef" stroke-width="3.5" opacity="0.39"/>
+  <path d="M118.1 513.0 Q141.1 515.3 164.1 514.3" stroke="#9ed8ef" stroke-width="5.0" opacity="0.41"/>
+  <path d="M183.9 513.0 Q200.4 502.6 217.0 503.2" stroke="#d1f0fa" stroke-width="4.2" opacity="0.32"/>
+  <path d="M224.7 513.0 Q249.3 511.2 273.9 512.9" stroke="#d1f0fa" stroke-width="3.3" opacity="0.29"/>
+  <path d="M270.4 513.0 Q296.9 515.1 323.4 518.3" stroke="#b9e8f4" stroke-width="2.8" opacity="0.35"/>
+  <path d="M327.1 513.0 Q346.7 515.7 366.3 516.2" stroke="#d1f0fa" stroke-width="4.0" opacity="0.41"/>
+  <path d="M368.4 513.0 Q394.0 516.4 419.6 511.3" stroke="#d1f0fa" stroke-width="3.9" opacity="0.55"/>
+  <path d="M438.4 513.0 Q456.7 518.0 475.0 518.0" stroke="#55a9d3" stroke-width="4.4" opacity="0.32"/>
+  <path d="M498.5 513.0 Q511.6 518.0 524.6 512.9" stroke="#55a9d3" stroke-width="4.1" opacity="0.42"/>
+  <path d="M538.5 513.0 Q567.1 509.0 595.7 504.1" stroke="#9ed8ef" stroke-width="5.1" opacity="0.28"/>
+  <path d="M585.6 513.0 Q595.9 507.2 606.1 511.4" stroke="#55a9d3" stroke-width="4.8" opacity="0.31"/>
+  <path d="M638.3 513.0 Q665.2 514.5 692.0 516.1" stroke="#e5f6fa" stroke-width="3.9" opacity="0.56"/>
+  <path d="M688.9 513.0 Q714.8 505.6 740.7 507.0" stroke="#55a9d3" stroke-width="2.6" opacity="0.38"/>
+  <path d="M761.7 513.0 Q790.0 512.1 818.4 501.3" stroke="#e5f6fa" stroke-width="3.7" opacity="0.42"/>
+  <path d="M807.9 513.0 Q829.0 509.3 850.1 513.8" stroke="#d1f0fa" stroke-width="3.9" opacity="0.36"/>
+  <path d="M852.9 513.0 Q869.8 512.7 886.7 524.2" stroke="#e5f6fa" stroke-width="3.8" opacity="0.34"/>
+  <path d="M897.1 513.0 Q915.6 523.6 934.0 524.6" stroke="#55a9d3" stroke-width="3.8" opacity="0.51"/>
+  <path d="M74.7 534.0 Q101.9 536.6 129.1 532.9" stroke="#55a9d3" stroke-width="3.9" opacity="0.54"/>
+  <path d="M122.9 534.0 Q136.6 534.7 150.3 530.8" stroke="#e5f6fa" stroke-width="3.6" opacity="0.44"/>
+  <path d="M172.1 534.0 Q196.6 536.6 221.2 540.6" stroke="#9ed8ef" stroke-width="4.0" opacity="0.30"/>
+  <path d="M221.9 534.0 Q245.1 534.3 268.3 530.2" stroke="#b9e8f4" stroke-width="3.1" opacity="0.31"/>
+  <path d="M261.8 534.0 Q273.7 530.5 285.7 529.5" stroke="#e5f6fa" stroke-width="3.3" opacity="0.35"/>
+  <path d="M334.9 534.0 Q359.0 537.4 383.1 532.8" stroke="#e5f6fa" stroke-width="4.4" opacity="0.30"/>
+  <path d="M395.9 534.0 Q425.2 534.8 454.5 540.1" stroke="#d1f0fa" stroke-width="4.3" opacity="0.30"/>
+  <path d="M445.1 534.0 Q463.3 533.4 481.6 530.6" stroke="#d1f0fa" stroke-width="4.3" opacity="0.33"/>
+  <path d="M502.0 534.0 Q522.0 538.4 542.1 533.1" stroke="#b9e8f4" stroke-width="5.4" opacity="0.41"/>
+  <path d="M542.6 534.0 Q564.7 533.8 586.8 542.9" stroke="#d1f0fa" stroke-width="3.8" opacity="0.51"/>
+  <path d="M598.8 534.0 Q621.2 527.8 643.7 530.9" stroke="#9ed8ef" stroke-width="3.1" opacity="0.35"/>
+  <path d="M639.8 534.0 Q656.6 526.9 673.3 528.7" stroke="#e5f6fa" stroke-width="3.7" opacity="0.33"/>
+  <path d="M707.8 534.0 Q725.7 537.1 743.7 537.7" stroke="#55a9d3" stroke-width="3.2" opacity="0.54"/>
+  <path d="M744.0 534.0 Q764.3 534.2 784.6 535.0" stroke="#9ed8ef" stroke-width="2.8" opacity="0.35"/>
+  <path d="M796.8 534.0 Q821.4 533.4 846.1 523.3" stroke="#b9e8f4" stroke-width="5.4" opacity="0.45"/>
+  <path d="M860.6 534.0 Q881.8 526.4 902.9 523.5" stroke="#b9e8f4" stroke-width="3.7" opacity="0.37"/>
+  <path d="M924.6 534.0 Q940.2 541.2 955.7 542.0" stroke="#e5f6fa" stroke-width="3.4" opacity="0.29"/>
+  <path d="M80.8 555.0 Q95.1 555.8 109.4 548.3" stroke="#55a9d3" stroke-width="5.2" opacity="0.45"/>
+  <path d="M118.8 555.0 Q134.5 560.6 150.2 556.4" stroke="#b9e8f4" stroke-width="4.3" opacity="0.30"/>
+  <path d="M177.9 555.0 Q190.8 558.4 203.7 566.4" stroke="#b9e8f4" stroke-width="5.0" opacity="0.40"/>
+  <path d="M231.5 555.0 Q247.7 554.1 264.0 563.9" stroke="#b9e8f4" stroke-width="3.2" opacity="0.38"/>
+  <path d="M277.2 555.0 Q291.3 557.8 305.4 550.0" stroke="#9ed8ef" stroke-width="5.2" opacity="0.49"/>
+  <path d="M325.9 555.0 Q346.9 551.0 367.9 546.8" stroke="#e5f6fa" stroke-width="5.3" opacity="0.50"/>
+  <path d="M369.4 555.0 Q395.6 554.1 421.8 548.3" stroke="#b9e8f4" stroke-width="3.3" opacity="0.36"/>
+  <path d="M423.8 555.0 Q449.1 547.9 474.3 548.2" stroke="#9ed8ef" stroke-width="3.9" opacity="0.56"/>
+  <path d="M501.1 555.0 Q530.8 552.9 560.5 548.6" stroke="#55a9d3" stroke-width="3.8" opacity="0.29"/>
+  <path d="M552.6 555.0 Q563.0 556.5 573.3 559.2" stroke="#e5f6fa" stroke-width="5.0" opacity="0.40"/>
+  <path d="M589.5 555.0 Q618.0 559.2 646.5 562.1" stroke="#b9e8f4" stroke-width="4.2" opacity="0.38"/>
+  <path d="M634.3 555.0 Q656.0 558.0 677.6 560.2" stroke="#b9e8f4" stroke-width="2.8" opacity="0.34"/>
+  <path d="M697.7 555.0 Q711.1 550.1 724.6 552.3" stroke="#d1f0fa" stroke-width="5.1" opacity="0.42"/>
+  <path d="M757.9 555.0 Q782.3 564.9 806.6 564.9" stroke="#d1f0fa" stroke-width="3.0" opacity="0.46"/>
+  <path d="M822.8 555.0 Q852.6 551.2 882.4 548.7" stroke="#9ed8ef" stroke-width="4.5" opacity="0.49"/>
+  <path d="M848.7 555.0 Q872.1 556.0 895.6 545.8" stroke="#d1f0fa" stroke-width="3.8" opacity="0.28"/>
+  <path d="M928.8 555.0 Q942.0 556.6 955.2 565.6" stroke="#b9e8f4" stroke-width="5.3" opacity="0.36"/>
+  <path d="M55.5 576.0 Q80.9 573.7 106.4 576.5" stroke="#55a9d3" stroke-width="4.7" opacity="0.35"/>
+  <path d="M128.9 576.0 Q156.0 573.5 183.0 568.2" stroke="#b9e8f4" stroke-width="5.1" opacity="0.35"/>
+  <path d="M161.0 576.0 Q186.2 570.8 211.5 571.3" stroke="#b9e8f4" stroke-width="3.8" opacity="0.40"/>
+  <path d="M209.1 576.0 Q228.7 584.8 248.3 582.9" stroke="#d1f0fa" stroke-width="5.1" opacity="0.37"/>
+  <path d="M279.0 576.0 Q301.9 586.4 324.8 586.5" stroke="#9ed8ef" stroke-width="4.5" opacity="0.52"/>
+  <path d="M328.3 576.0 Q350.7 569.1 373.2 573.4" stroke="#55a9d3" stroke-width="4.2" opacity="0.46"/>
+  <path d="M392.8 576.0 Q415.4 576.2 437.9 574.7" stroke="#d1f0fa" stroke-width="2.8" opacity="0.38"/>
+  <path d="M431.1 576.0 Q453.7 571.1 476.4 572.0" stroke="#55a9d3" stroke-width="4.7" opacity="0.29"/>
+  <path d="M489.3 576.0 Q507.1 584.4 524.9 583.6" stroke="#9ed8ef" stroke-width="3.9" opacity="0.38"/>
+  <path d="M543.5 576.0 Q562.9 573.1 582.3 568.5" stroke="#b9e8f4" stroke-width="4.0" opacity="0.55"/>
+  <path d="M591.2 576.0 Q620.8 576.4 650.4 586.5" stroke="#55a9d3" stroke-width="4.1" opacity="0.38"/>
+  <path d="M662.3 576.0 Q684.2 582.1 706.0 577.4" stroke="#55a9d3" stroke-width="4.0" opacity="0.42"/>
+  <path d="M714.2 576.0 Q735.7 568.5 757.1 570.9" stroke="#e5f6fa" stroke-width="3.5" opacity="0.45"/>
+  <path d="M761.1 576.0 Q777.1 570.7 793.1 576.1" stroke="#b9e8f4" stroke-width="4.5" opacity="0.46"/>
+  <path d="M817.6 576.0 Q830.6 575.2 843.5 585.1" stroke="#55a9d3" stroke-width="4.9" opacity="0.53"/>
+  <path d="M850.6 576.0 Q869.1 570.4 887.5 564.7" stroke="#55a9d3" stroke-width="3.8" opacity="0.34"/>
+  <path d="M917.7 576.0 Q946.4 578.1 975.0 572.6" stroke="#55a9d3" stroke-width="2.9" opacity="0.45"/>
+  <path d="M66.6 597.0 Q79.4 590.2 92.1 587.8" stroke="#d1f0fa" stroke-width="3.0" opacity="0.32"/>
+  <path d="M106.0 597.0 Q120.8 598.2 135.6 598.2" stroke="#b9e8f4" stroke-width="4.0" opacity="0.29"/>
+  <path d="M166.8 597.0 Q180.9 594.7 194.9 591.9" stroke="#b9e8f4" stroke-width="4.3" opacity="0.38"/>
+  <path d="M239.2 597.0 Q268.8 595.5 298.3 594.7" stroke="#9ed8ef" stroke-width="4.9" opacity="0.40"/>
+  <path d="M289.7 597.0 Q316.5 587.6 343.3 586.7" stroke="#e5f6fa" stroke-width="5.0" opacity="0.45"/>
+  <path d="M318.2 597.0 Q335.2 596.2 352.2 606.8" stroke="#e5f6fa" stroke-width="4.4" opacity="0.30"/>
+  <path d="M394.4 597.0 Q422.4 599.5 450.3 603.3" stroke="#55a9d3" stroke-width="4.4" opacity="0.37"/>
+  <path d="M434.0 597.0 Q451.3 592.7 468.6 595.1" stroke="#9ed8ef" stroke-width="4.1" opacity="0.43"/>
+  <path d="M496.5 597.0 Q517.3 604.5 538.1 605.2" stroke="#d1f0fa" stroke-width="3.8" opacity="0.44"/>
+  <path d="M555.3 597.0 Q574.5 600.1 593.6 596.8" stroke="#e5f6fa" stroke-width="3.9" opacity="0.34"/>
+  <path d="M584.2 597.0 Q598.7 600.1 613.3 592.7" stroke="#9ed8ef" stroke-width="4.1" opacity="0.43"/>
+  <path d="M640.3 597.0 Q666.8 591.7 693.3 588.5" stroke="#55a9d3" stroke-width="4.2" opacity="0.39"/>
+  <path d="M688.9 597.0 Q713.6 602.2 738.4 603.6" stroke="#b9e8f4" stroke-width="4.1" opacity="0.43"/>
+  <path d="M744.1 597.0 Q755.6 603.6 767.0 604.2" stroke="#9ed8ef" stroke-width="2.7" opacity="0.49"/>
+  <path d="M791.3 597.0 Q801.4 595.2 811.5 588.0" stroke="#e5f6fa" stroke-width="3.0" opacity="0.46"/>
+  <path d="M851.9 597.0 Q862.4 591.1 872.8 593.6" stroke="#d1f0fa" stroke-width="4.5" opacity="0.50"/>
+  <path d="M924.2 597.0 Q943.5 601.5 962.8 596.0" stroke="#b9e8f4" stroke-width="3.3" opacity="0.48"/>
+  <path d="M69.4 618.0 Q100.1 627.4 130.7 629.1" stroke="#d1f0fa" stroke-width="5.2" opacity="0.31"/>
+  <path d="M114.0 618.0 Q129.7 617.6 145.4 609.2" stroke="#e5f6fa" stroke-width="3.5" opacity="0.48"/>
+  <path d="M171.1 618.0 Q199.9 624.7 228.7 621.2" stroke="#55a9d3" stroke-width="5.4" opacity="0.54"/>
+  <path d="M208.9 618.0 Q239.9 616.3 270.9 626.0" stroke="#b9e8f4" stroke-width="5.2" opacity="0.33"/>
+  <path d="M266.3 618.0 Q285.7 625.4 305.1 626.5" stroke="#e5f6fa" stroke-width="4.0" opacity="0.55"/>
+  <path d="M335.8 618.0 Q358.9 622.2 382.1 625.1" stroke="#55a9d3" stroke-width="2.6" opacity="0.34"/>
+  <path d="M390.0 618.0 Q401.9 628.5 413.9 628.5" stroke="#e5f6fa" stroke-width="4.3" opacity="0.40"/>
+  <path d="M440.5 618.0 Q470.0 623.2 499.6 623.1" stroke="#e5f6fa" stroke-width="3.5" opacity="0.35"/>
+  <path d="M495.9 618.0 Q513.4 628.2 530.9 626.6" stroke="#d1f0fa" stroke-width="4.1" opacity="0.37"/>
+  <path d="M540.5 618.0 Q551.6 618.9 562.7 626.1" stroke="#e5f6fa" stroke-width="3.8" opacity="0.30"/>
+  <path d="M597.9 618.0 Q617.6 626.6 637.4 629.6" stroke="#d1f0fa" stroke-width="4.8" opacity="0.34"/>
+  <path d="M651.5 618.0 Q665.5 617.0 679.5 607.1" stroke="#d1f0fa" stroke-width="3.4" opacity="0.36"/>
+  <path d="M709.0 618.0 Q727.7 616.7 746.4 613.1" stroke="#d1f0fa" stroke-width="3.2" opacity="0.41"/>
+  <path d="M757.9 618.0 Q767.1 618.3 776.4 625.9" stroke="#b9e8f4" stroke-width="2.7" opacity="0.56"/>
+  <path d="M795.3 618.0 Q824.2 614.6 853.1 621.6" stroke="#9ed8ef" stroke-width="4.5" opacity="0.49"/>
+  <path d="M865.9 618.0 Q876.4 626.8 886.9 627.9" stroke="#55a9d3" stroke-width="4.1" opacity="0.56"/>
+  <path d="M898.0 618.0 Q923.9 620.3 949.9 624.7" stroke="#55a9d3" stroke-width="5.1" opacity="0.41"/>
+  <path d="M58.5 639.0 Q88.7 644.0 118.9 637.8" stroke="#b9e8f4" stroke-width="4.9" opacity="0.51"/>
+  <path d="M107.9 639.0 Q125.8 644.5 143.8 643.6" stroke="#e5f6fa" stroke-width="3.9" opacity="0.29"/>
+  <path d="M186.0 639.0 Q197.1 637.4 208.2 632.1" stroke="#b9e8f4" stroke-width="5.3" opacity="0.46"/>
+  <path d="M222.9 639.0 Q253.9 644.5 284.9 643.1" stroke="#9ed8ef" stroke-width="3.0" opacity="0.46"/>
+  <path d="M271.9 639.0 Q302.3 647.8 332.6 646.8" stroke="#e5f6fa" stroke-width="5.1" opacity="0.37"/>
+  <path d="M328.4 639.0 Q349.2 645.9 369.9 648.1" stroke="#55a9d3" stroke-width="4.1" opacity="0.39"/>
+  <path d="M393.9 639.0 Q422.7 646.4 451.6 646.0" stroke="#9ed8ef" stroke-width="2.8" opacity="0.55"/>
+  <path d="M442.4 639.0 Q462.7 645.5 483.0 640.8" stroke="#55a9d3" stroke-width="4.3" opacity="0.52"/>
+  <path d="M476.9 639.0 Q501.7 635.0 526.6 640.5" stroke="#b9e8f4" stroke-width="3.3" opacity="0.49"/>
+  <path d="M546.5 639.0 Q574.6 641.3 602.6 647.6" stroke="#d1f0fa" stroke-width="4.0" opacity="0.50"/>
+  <path d="M597.6 639.0 Q613.9 637.4 630.2 637.1" stroke="#55a9d3" stroke-width="5.2" opacity="0.29"/>
+  <path d="M640.0 639.0 Q660.6 637.1 681.2 629.8" stroke="#d1f0fa" stroke-width="2.9" opacity="0.53"/>
+  <path d="M687.6 639.0 Q709.8 642.1 732.0 644.0" stroke="#d1f0fa" stroke-width="4.4" opacity="0.49"/>
+  <path d="M742.7 639.0 Q767.7 630.6 792.7 628.8" stroke="#d1f0fa" stroke-width="5.0" opacity="0.50"/>
+  <path d="M810.9 639.0 Q828.7 633.7 846.4 636.2" stroke="#55a9d3" stroke-width="3.9" opacity="0.32"/>
+  <path d="M845.3 639.0 Q855.7 643.9 866.1 640.5" stroke="#d1f0fa" stroke-width="3.9" opacity="0.34"/>
+  <path d="M899.7 639.0 Q914.7 635.8 929.8 638.6" stroke="#d1f0fa" stroke-width="2.9" opacity="0.49"/>
+  <path d="M56.8 660.0 Q75.3 659.4 93.8 666.4" stroke="#b9e8f4" stroke-width="5.2" opacity="0.47"/>
+  <path d="M119.3 660.0 Q135.8 657.1 152.4 653.3" stroke="#9ed8ef" stroke-width="3.0" opacity="0.32"/>
+  <path d="M168.9 660.0 Q186.2 652.1 203.6 649.2" stroke="#55a9d3" stroke-width="3.5" opacity="0.48"/>
+  <path d="M220.9 660.0 Q239.1 667.4 257.2 672.0" stroke="#d1f0fa" stroke-width="5.0" opacity="0.48"/>
+  <path d="M283.3 660.0 Q310.0 653.0 336.6 648.1" stroke="#b9e8f4" stroke-width="2.7" opacity="0.36"/>
+  <path d="M331.8 660.0 Q345.2 666.5 358.7 661.5" stroke="#d1f0fa" stroke-width="5.2" opacity="0.49"/>
+  <path d="M376.7 660.0 Q395.8 655.5 415.0 648.2" stroke="#d1f0fa" stroke-width="4.1" opacity="0.43"/>
+  <path d="M442.2 660.0 Q473.0 655.3 503.7 652.0" stroke="#55a9d3" stroke-width="5.3" opacity="0.44"/>
+  <path d="M490.7 660.0 Q510.3 663.6 529.8 658.6" stroke="#d1f0fa" stroke-width="3.5" opacity="0.41"/>
+  <path d="M534.2 660.0 Q563.0 660.8 591.8 653.8" stroke="#e5f6fa" stroke-width="3.0" opacity="0.39"/>
+  <path d="M584.8 660.0 Q610.1 655.4 635.4 650.1" stroke="#9ed8ef" stroke-width="3.6" opacity="0.50"/>
+  <path d="M650.0 660.0 Q664.3 656.2 678.6 652.4" stroke="#e5f6fa" stroke-width="3.9" opacity="0.37"/>
+  <path d="M686.3 660.0 Q711.9 660.6 737.5 653.0" stroke="#55a9d3" stroke-width="3.1" opacity="0.39"/>
+  <path d="M744.7 660.0 Q762.9 661.4 781.1 663.5" stroke="#b9e8f4" stroke-width="4.2" opacity="0.39"/>
+  <path d="M794.9 660.0 Q821.8 670.1 848.7 669.3" stroke="#e5f6fa" stroke-width="2.8" opacity="0.51"/>
+  <path d="M847.1 660.0 Q860.9 660.0 874.7 649.3" stroke="#b9e8f4" stroke-width="4.2" opacity="0.56"/>
+  <path d="M922.1 660.0 Q950.9 665.6 979.6 666.4" stroke="#d1f0fa" stroke-width="5.0" opacity="0.32"/>
+  <path d="M55.0 681.0 Q79.4 687.8 103.8 690.3" stroke="#e5f6fa" stroke-width="4.7" opacity="0.42"/>
+  <path d="M118.8 681.0 Q138.1 677.7 157.5 681.9" stroke="#b9e8f4" stroke-width="2.6" opacity="0.29"/>
+  <path d="M169.2 681.0 Q196.7 674.2 224.2 675.3" stroke="#d1f0fa" stroke-width="4.5" opacity="0.43"/>
+  <path d="M228.9 681.0 Q238.3 685.9 247.8 691.8" stroke="#e5f6fa" stroke-width="4.9" opacity="0.48"/>
+  <path d="M279.1 681.0 Q305.8 682.3 332.5 684.7" stroke="#e5f6fa" stroke-width="3.1" opacity="0.31"/>
+  <path d="M325.3 681.0 Q350.5 677.1 375.7 672.8" stroke="#55a9d3" stroke-width="3.4" opacity="0.45"/>
+  <path d="M395.8 681.0 Q414.6 682.0 433.4 685.4" stroke="#d1f0fa" stroke-width="4.9" opacity="0.48"/>
+  <path d="M441.2 681.0 Q455.1 670.6 469.0 672.0" stroke="#9ed8ef" stroke-width="3.8" opacity="0.48"/>
+  <path d="M489.5 681.0 Q519.2 680.5 548.9 681.0" stroke="#e5f6fa" stroke-width="4.6" opacity="0.38"/>
+  <path d="M546.3 681.0 Q573.2 688.3 600.0 692.4" stroke="#55a9d3" stroke-width="4.3" opacity="0.41"/>
+  <path d="M594.1 681.0 Q606.2 688.8 618.2 686.6" stroke="#d1f0fa" stroke-width="4.6" opacity="0.55"/>
+  <path d="M638.3 681.0 Q652.6 692.5 666.9 692.2" stroke="#9ed8ef" stroke-width="4.3" opacity="0.50"/>
+  <path d="M705.2 681.0 Q728.1 681.6 751.1 691.1" stroke="#e5f6fa" stroke-width="3.7" opacity="0.42"/>
+  <path d="M746.2 681.0 Q776.2 680.2 806.1 683.3" stroke="#55a9d3" stroke-width="4.8" opacity="0.43"/>
+  <path d="M820.5 681.0 Q846.5 682.8 872.5 686.1" stroke="#9ed8ef" stroke-width="5.4" opacity="0.32"/>
+  <path d="M867.3 681.0 Q892.0 679.6 916.7 684.6" stroke="#55a9d3" stroke-width="5.4" opacity="0.54"/>
+  <path d="M926.2 681.0 Q942.6 687.3 958.9 688.5" stroke="#55a9d3" stroke-width="3.8" opacity="0.28"/>
+  <path d="M78.6 702.0 Q101.7 702.6 124.8 711.8" stroke="#e5f6fa" stroke-width="3.4" opacity="0.36"/>
+  <path d="M107.4 702.0 Q124.5 702.4 141.5 712.4" stroke="#55a9d3" stroke-width="3.8" opacity="0.47"/>
+  <path d="M181.3 702.0 Q192.7 702.5 204.1 705.3" stroke="#b9e8f4" stroke-width="4.2" opacity="0.49"/>
+  <path d="M239.7 702.0 Q266.7 707.9 293.6 712.3" stroke="#55a9d3" stroke-width="2.8" opacity="0.38"/>
+  <path d="M268.3 702.0 Q292.4 710.4 316.4 712.2" stroke="#55a9d3" stroke-width="3.9" opacity="0.40"/>
+  <path d="M339.1 702.0 Q369.6 713.0 400.1 713.6" stroke="#e5f6fa" stroke-width="4.9" opacity="0.53"/>
+  <path d="M367.7 702.0 Q382.2 703.8 396.7 709.4" stroke="#9ed8ef" stroke-width="3.0" opacity="0.29"/>
+  <path d="M442.5 702.0 Q464.9 706.9 487.3 709.3" stroke="#b9e8f4" stroke-width="5.0" opacity="0.43"/>
+  <path d="M476.5 702.0 Q491.8 702.7 507.1 711.5" stroke="#55a9d3" stroke-width="3.3" opacity="0.39"/>
+  <path d="M555.2 702.0 Q580.9 695.9 606.5 696.6" stroke="#d1f0fa" stroke-width="5.2" opacity="0.48"/>
+  <path d="M586.4 702.0 Q607.5 693.1 628.6 690.9" stroke="#9ed8ef" stroke-width="3.9" opacity="0.31"/>
+  <path d="M643.5 702.0 Q662.4 695.8 681.3 694.2" stroke="#e5f6fa" stroke-width="3.1" opacity="0.40"/>
+  <path d="M693.2 702.0 Q718.4 697.8 743.6 691.9" stroke="#b9e8f4" stroke-width="3.9" opacity="0.35"/>
+  <path d="M739.5 702.0 Q756.2 706.4 772.9 710.4" stroke="#55a9d3" stroke-width="5.1" opacity="0.48"/>
+  <path d="M796.2 702.0 Q818.6 705.5 841.0 712.0" stroke="#d1f0fa" stroke-width="2.9" opacity="0.52"/>
+  <path d="M865.9 702.0 Q879.3 711.1 892.7 709.7" stroke="#d1f0fa" stroke-width="4.6" opacity="0.48"/>
+  <path d="M922.4 702.0 Q934.4 706.2 946.4 712.3" stroke="#b9e8f4" stroke-width="4.0" opacity="0.48"/>
+  <path d="M77.1 723.0 Q95.3 721.7 113.5 729.3" stroke="#b9e8f4" stroke-width="4.3" opacity="0.32"/>
+  <path d="M114.4 723.0 Q136.0 715.7 157.6 714.1" stroke="#d1f0fa" stroke-width="5.1" opacity="0.39"/>
+  <path d="M167.4 723.0 Q195.3 730.3 223.2 728.3" stroke="#55a9d3" stroke-width="4.0" opacity="0.52"/>
+  <path d="M208.4 723.0 Q234.8 717.9 261.2 713.3" stroke="#d1f0fa" stroke-width="3.6" opacity="0.33"/>
+  <path d="M275.3 723.0 Q300.8 732.3 326.3 729.8" stroke="#e5f6fa" stroke-width="2.6" opacity="0.31"/>
+  <path d="M341.2 723.0 Q362.8 717.9 384.5 720.4" stroke="#9ed8ef" stroke-width="3.9" opacity="0.35"/>
+  <path d="M377.5 723.0 Q407.7 715.6 437.9 712.6" stroke="#d1f0fa" stroke-width="5.2" opacity="0.51"/>
+  <path d="M446.3 723.0 Q465.1 725.7 484.0 723.4" stroke="#b9e8f4" stroke-width="4.6" opacity="0.56"/>
+  <path d="M495.7 723.0 Q516.1 731.0 536.5 730.2" stroke="#e5f6fa" stroke-width="5.4" opacity="0.31"/>
+  <path d="M550.5 723.0 Q577.5 718.9 604.5 722.6" stroke="#55a9d3" stroke-width="3.5" opacity="0.56"/>
+  <path d="M604.8 723.0 Q628.9 722.9 653.0 731.3" stroke="#55a9d3" stroke-width="3.9" opacity="0.53"/>
+  <path d="M663.3 723.0 Q679.6 719.3 695.9 726.5" stroke="#e5f6fa" stroke-width="5.1" opacity="0.32"/>
+  <path d="M695.9 723.0 Q715.7 729.2 735.6 727.5" stroke="#55a9d3" stroke-width="4.0" opacity="0.54"/>
+  <path d="M768.7 723.0 Q784.1 723.7 799.4 727.1" stroke="#d1f0fa" stroke-width="4.5" opacity="0.41"/>
+  <path d="M807.9 723.0 Q824.6 724.4 841.3 717.7" stroke="#9ed8ef" stroke-width="4.9" opacity="0.48"/>
+  <path d="M851.9 723.0 Q881.6 714.9 911.2 714.9" stroke="#e5f6fa" stroke-width="3.3" opacity="0.36"/>
+  <path d="M926.9 723.0 Q956.7 714.6 986.5 713.2" stroke="#b9e8f4" stroke-width="5.0" opacity="0.33"/>
+  <path d="M62.4 744.0 Q74.9 754.4 87.4 754.4" stroke="#d1f0fa" stroke-width="3.0" opacity="0.32"/>
+  <path d="M109.3 744.0 Q132.6 740.2 155.9 739.1" stroke="#b9e8f4" stroke-width="3.8" opacity="0.50"/>
+  <path d="M162.6 744.0 Q182.1 750.0 201.6 754.9" stroke="#b9e8f4" stroke-width="4.2" opacity="0.50"/>
+  <path d="M226.3 744.0 Q241.3 740.0 256.3 744.9" stroke="#d1f0fa" stroke-width="3.9" opacity="0.43"/>
+  <path d="M274.3 744.0 Q302.8 744.5 331.4 755.3" stroke="#d1f0fa" stroke-width="5.4" opacity="0.36"/>
+  <path d="M330.8 744.0 Q346.1 750.5 361.4 753.8" stroke="#d1f0fa" stroke-width="4.0" opacity="0.51"/>
+  <path d="M386.8 744.0 Q415.5 749.2 444.3 753.3" stroke="#b9e8f4" stroke-width="3.2" opacity="0.34"/>
+  <path d="M439.4 744.0 Q452.9 737.1 466.4 736.3" stroke="#e5f6fa" stroke-width="4.1" opacity="0.43"/>
+  <path d="M485.8 744.0 Q496.1 755.7 506.5 755.9" stroke="#e5f6fa" stroke-width="5.0" opacity="0.36"/>
+  <path d="M542.1 744.0 Q560.6 747.3 579.1 747.9" stroke="#d1f0fa" stroke-width="3.7" opacity="0.41"/>
+  <path d="M599.3 744.0 Q627.4 735.3 655.5 734.7" stroke="#55a9d3" stroke-width="4.0" opacity="0.53"/>
+  <path d="M662.2 744.0 Q687.6 740.6 713.1 745.9" stroke="#9ed8ef" stroke-width="3.3" opacity="0.38"/>
+  <path d="M695.3 744.0 Q708.9 734.9 722.4 733.6" stroke="#55a9d3" stroke-width="3.7" opacity="0.37"/>
+  <path d="M742.6 744.0 Q754.3 733.9 766.0 733.7" stroke="#e5f6fa" stroke-width="2.8" opacity="0.47"/>
+  <path d="M812.7 744.0 Q826.1 744.6 839.5 745.7" stroke="#9ed8ef" stroke-width="3.5" opacity="0.29"/>
+  <path d="M858.1 744.0 Q877.1 747.5 896.1 746.9" stroke="#9ed8ef" stroke-width="2.8" opacity="0.48"/>
+  <path d="M904.9 744.0 Q916.6 744.0 928.4 735.6" stroke="#9ed8ef" stroke-width="2.6" opacity="0.44"/>
+  <path d="M71.3 765.0 Q84.5 765.0 97.7 753.9" stroke="#b9e8f4" stroke-width="3.0" opacity="0.42"/>
+  <path d="M114.2 765.0 Q127.6 760.6 141.1 764.9" stroke="#b9e8f4" stroke-width="4.6" opacity="0.41"/>
+  <path d="M160.9 765.0 Q183.3 761.2 205.7 755.6" stroke="#e5f6fa" stroke-width="3.5" opacity="0.38"/>
+  <path d="M237.3 765.0 Q253.0 757.9 268.7 760.9" stroke="#b9e8f4" stroke-width="3.9" opacity="0.51"/>
+  <path d="M286.5 765.0 Q298.6 769.3 310.7 772.3" stroke="#b9e8f4" stroke-width="5.3" opacity="0.52"/>
+  <path d="M317.0 765.0 Q328.7 770.6 340.3 773.9" stroke="#9ed8ef" stroke-width="3.7" opacity="0.39"/>
+  <path d="M369.0 765.0 Q380.3 769.1 391.6 769.7" stroke="#e5f6fa" stroke-width="5.2" opacity="0.47"/>
+  <path d="M447.3 765.0 Q463.4 767.4 479.6 776.3" stroke="#9ed8ef" stroke-width="2.9" opacity="0.28"/>
+  <path d="M498.6 765.0 Q521.9 767.4 545.2 759.5" stroke="#55a9d3" stroke-width="4.3" opacity="0.49"/>
+  <path d="M534.9 765.0 Q564.7 761.7 594.4 764.3" stroke="#d1f0fa" stroke-width="4.0" opacity="0.45"/>
+  <path d="M582.8 765.0 Q601.3 767.0 619.8 763.8" stroke="#b9e8f4" stroke-width="4.8" opacity="0.53"/>
+  <path d="M659.5 765.0 Q679.5 772.8 699.6 769.4" stroke="#b9e8f4" stroke-width="4.9" opacity="0.37"/>
+  <path d="M698.6 765.0 Q720.7 775.2 742.8 776.8" stroke="#b9e8f4" stroke-width="2.9" opacity="0.32"/>
+  <path d="M752.8 765.0 Q765.2 761.1 777.5 766.0" stroke="#e5f6fa" stroke-width="3.2" opacity="0.37"/>
+  <path d="M814.5 765.0 Q832.0 758.4 849.5 759.1" stroke="#9ed8ef" stroke-width="5.0" opacity="0.50"/>
+  <path d="M873.2 765.0 Q882.8 757.1 892.4 753.6" stroke="#e5f6fa" stroke-width="3.5" opacity="0.41"/>
+  <path d="M914.7 765.0 Q924.4 763.4 934.1 761.4" stroke="#d1f0fa" stroke-width="5.3" opacity="0.40"/>
+  <path d="M63.1 786.0 Q89.1 787.5 115.2 778.4" stroke="#d1f0fa" stroke-width="5.2" opacity="0.48"/>
+  <path d="M125.8 786.0 Q149.0 785.6 172.1 796.9" stroke="#55a9d3" stroke-width="5.5" opacity="0.31"/>
+  <path d="M163.5 786.0 Q176.7 787.7 189.8 786.3" stroke="#b9e8f4" stroke-width="2.9" opacity="0.33"/>
+  <path d="M239.0 786.0 Q253.5 790.0 268.0 789.7" stroke="#b9e8f4" stroke-width="3.9" opacity="0.50"/>
+  <path d="M284.2 786.0 Q304.2 786.8 324.2 783.6" stroke="#9ed8ef" stroke-width="5.2" opacity="0.49"/>
+  <path d="M328.2 786.0 Q352.8 785.8 377.3 790.2" stroke="#b9e8f4" stroke-width="3.3" opacity="0.32"/>
+  <path d="M372.6 786.0 Q394.6 783.2 416.6 785.6" stroke="#55a9d3" stroke-width="3.6" opacity="0.51"/>
+  <path d="M451.6 786.0 Q475.5 779.3 499.4 779.0" stroke="#d1f0fa" stroke-width="5.3" opacity="0.44"/>
+  <path d="M496.6 786.0 Q517.6 795.1 538.5 797.0" stroke="#d1f0fa" stroke-width="3.2" opacity="0.38"/>
+  <path d="M555.9 786.0 Q570.1 796.5 584.4 796.6" stroke="#b9e8f4" stroke-width="3.4" opacity="0.35"/>
+  <path d="M598.1 786.0 Q608.9 783.9 619.7 793.4" stroke="#d1f0fa" stroke-width="4.0" opacity="0.49"/>
+  <path d="M658.8 786.0 Q680.3 781.1 701.8 777.7" stroke="#55a9d3" stroke-width="3.6" opacity="0.40"/>
+  <path d="M697.4 786.0 Q721.0 780.2 744.6 777.7" stroke="#e5f6fa" stroke-width="5.3" opacity="0.49"/>
+  <path d="M747.4 786.0 Q764.1 791.7 780.8 797.7" stroke="#b9e8f4" stroke-width="3.0" opacity="0.31"/>
+  <path d="M805.5 786.0 Q832.6 794.8 859.7 793.5" stroke="#9ed8ef" stroke-width="4.0" opacity="0.45"/>
+  <path d="M847.2 786.0 Q857.1 786.2 867.0 776.8" stroke="#e5f6fa" stroke-width="5.2" opacity="0.35"/>
+  <path d="M928.1 786.0 Q947.0 788.5 965.9 790.7" stroke="#d1f0fa" stroke-width="2.7" opacity="0.33"/>
+  <path d="M65.5 807.0 Q88.0 808.8 110.4 818.1" stroke="#d1f0fa" stroke-width="4.2" opacity="0.48"/>
+  <path d="M120.5 807.0 Q136.3 801.1 152.2 799.3" stroke="#b9e8f4" stroke-width="5.2" opacity="0.49"/>
+  <path d="M161.8 807.0 Q187.9 806.8 214.0 810.0" stroke="#e5f6fa" stroke-width="3.6" opacity="0.40"/>
+  <path d="M215.0 807.0 Q236.8 803.5 258.6 799.0" stroke="#9ed8ef" stroke-width="3.3" opacity="0.53"/>
+  <path d="M267.3 807.0 Q293.8 804.5 320.2 798.9" stroke="#d1f0fa" stroke-width="3.0" opacity="0.40"/>
+  <path d="M342.7 807.0 Q370.0 804.7 397.3 803.4" stroke="#55a9d3" stroke-width="4.8" opacity="0.50"/>
+  <path d="M378.3 807.0 Q398.0 813.5 417.7 818.0" stroke="#55a9d3" stroke-width="4.6" opacity="0.37"/>
+  <path d="M445.7 807.0 Q464.8 812.5 483.9 817.4" stroke="#e5f6fa" stroke-width="5.3" opacity="0.49"/>
+  <path d="M489.9 807.0 Q519.6 799.3 549.3 801.6" stroke="#e5f6fa" stroke-width="2.7" opacity="0.31"/>
+  <path d="M527.0 807.0 Q547.7 810.2 568.4 805.9" stroke="#b9e8f4" stroke-width="3.7" opacity="0.33"/>
+  <path d="M581.5 807.0 Q593.8 807.7 606.1 816.2" stroke="#55a9d3" stroke-width="4.9" opacity="0.55"/>
+  <path d="M640.8 807.0 Q665.4 802.8 690.0 810.5" stroke="#e5f6fa" stroke-width="4.6" opacity="0.41"/>
+  <path d="M709.5 807.0 Q735.7 806.9 761.9 799.7" stroke="#e5f6fa" stroke-width="3.6" opacity="0.30"/>
+  <path d="M768.0 807.0 Q794.5 804.4 821.0 803.8" stroke="#d1f0fa" stroke-width="5.4" opacity="0.44"/>
+  <path d="M818.7 807.0 Q834.5 803.9 850.4 800.2" stroke="#9ed8ef" stroke-width="5.0" opacity="0.37"/>
+  <path d="M857.5 807.0 Q874.5 800.8 891.5 795.3" stroke="#9ed8ef" stroke-width="2.8" opacity="0.37"/>
+  <path d="M914.3 807.0 Q926.4 800.3 938.4 802.3" stroke="#e5f6fa" stroke-width="3.7" opacity="0.31"/>
+  <path d="M70.5 828.0 Q81.5 821.9 92.6 817.5" stroke="#e5f6fa" stroke-width="3.3" opacity="0.56"/>
+  <path d="M130.3 828.0 Q145.8 829.3 161.3 822.0" stroke="#b9e8f4" stroke-width="4.9" opacity="0.31"/>
+  <path d="M162.2 828.0 Q184.8 825.2 207.4 825.9" stroke="#9ed8ef" stroke-width="3.4" opacity="0.37"/>
+  <path d="M231.0 828.0 Q243.2 820.4 255.3 824.3" stroke="#b9e8f4" stroke-width="3.0" opacity="0.41"/>
+  <path d="M272.3 828.0 Q287.7 835.8 303.1 835.8" stroke="#e5f6fa" stroke-width="5.0" opacity="0.52"/>
+  <path d="M331.8 828.0 Q351.8 826.5 371.7 825.1" stroke="#55a9d3" stroke-width="4.2" opacity="0.52"/>
+  <path d="M373.0 828.0 Q391.5 826.9 409.9 820.9" stroke="#d1f0fa" stroke-width="2.7" opacity="0.50"/>
+  <path d="M447.4 828.0 Q457.8 820.2 468.2 817.9" stroke="#e5f6fa" stroke-width="4.0" opacity="0.54"/>
+  <path d="M480.3 828.0 Q509.6 827.1 538.8 818.0" stroke="#9ed8ef" stroke-width="4.0" opacity="0.36"/>
+  <path d="M534.8 828.0 Q547.1 828.1 559.5 824.4" stroke="#9ed8ef" stroke-width="4.0" opacity="0.54"/>
+  <path d="M593.3 828.0 Q622.5 827.7 651.7 834.6" stroke="#55a9d3" stroke-width="3.0" opacity="0.54"/>
+  <path d="M645.8 828.0 Q672.0 827.4 698.2 816.5" stroke="#e5f6fa" stroke-width="3.6" opacity="0.31"/>
+  <path d="M689.1 828.0 Q703.3 821.4 717.6 818.6" stroke="#d1f0fa" stroke-width="4.2" opacity="0.42"/>
+  <path d="M749.9 828.0 Q763.2 836.7 776.4 838.7" stroke="#b9e8f4" stroke-width="4.8" opacity="0.53"/>
+  <path d="M819.7 828.0 Q847.5 829.2 875.2 833.3" stroke="#d1f0fa" stroke-width="5.0" opacity="0.35"/>
+  <path d="M855.6 828.0 Q869.7 825.3 883.8 826.5" stroke="#9ed8ef" stroke-width="4.5" opacity="0.36"/>
+  <path d="M897.2 828.0 Q927.4 817.1 957.7 816.0" stroke="#b9e8f4" stroke-width="4.2" opacity="0.41"/>
+  <path d="M80.9 849.0 Q91.9 840.1 102.9 839.0" stroke="#9ed8ef" stroke-width="4.0" opacity="0.47"/>
+  <path d="M111.9 849.0 Q138.7 845.0 165.5 851.3" stroke="#b9e8f4" stroke-width="3.2" opacity="0.30"/>
+  <path d="M180.3 849.0 Q202.3 849.7 224.3 857.7" stroke="#d1f0fa" stroke-width="2.8" opacity="0.39"/>
+  <path d="M219.4 849.0 Q247.4 852.3 275.4 859.3" stroke="#d1f0fa" stroke-width="3.7" opacity="0.44"/>
+  <path d="M277.0 849.0 Q298.1 844.3 319.2 849.0" stroke="#e5f6fa" stroke-width="2.7" opacity="0.32"/>
+  <path d="M339.4 849.0 Q355.6 850.3 371.8 859.5" stroke="#e5f6fa" stroke-width="3.1" opacity="0.52"/>
+  <path d="M377.1 849.0 Q407.6 852.8 438.1 853.7" stroke="#d1f0fa" stroke-width="5.4" opacity="0.55"/>
+  <path d="M446.1 849.0 Q459.7 844.2 473.3 851.3" stroke="#b9e8f4" stroke-width="2.6" opacity="0.29"/>
+  <path d="M480.0 849.0 Q492.4 841.0 504.9 844.4" stroke="#9ed8ef" stroke-width="3.8" opacity="0.56"/>
+  <path d="M552.3 849.0 Q571.1 847.3 589.9 849.6" stroke="#b9e8f4" stroke-width="5.0" opacity="0.51"/>
+  <path d="M582.9 849.0 Q604.0 855.7 625.1 853.3" stroke="#55a9d3" stroke-width="4.5" opacity="0.29"/>
+  <path d="M647.1 849.0 Q676.8 845.2 706.5 841.5" stroke="#b9e8f4" stroke-width="3.7" opacity="0.51"/>
+  <path d="M712.4 849.0 Q728.0 850.5 743.5 845.6" stroke="#55a9d3" stroke-width="2.7" opacity="0.33"/>
+  <path d="M746.3 849.0 Q759.5 853.5 772.8 854.8" stroke="#b9e8f4" stroke-width="5.0" opacity="0.52"/>
+  <path d="M806.0 849.0 Q823.9 845.3 841.8 844.2" stroke="#d1f0fa" stroke-width="4.6" opacity="0.40"/>
+  <path d="M853.0 849.0 Q879.3 849.5 905.7 860.0" stroke="#55a9d3" stroke-width="3.1" opacity="0.28"/>
+  <path d="M909.3 849.0 Q924.3 851.8 939.4 853.4" stroke="#e5f6fa" stroke-width="3.3" opacity="0.35"/>
+  <path d="M70.9 870.0 Q93.7 879.8 116.5 881.4" stroke="#e5f6fa" stroke-width="2.9" opacity="0.54"/>
+  <path d="M119.4 870.0 Q130.7 865.8 141.9 872.2" stroke="#9ed8ef" stroke-width="4.5" opacity="0.32"/>
+  <path d="M161.4 870.0 Q172.2 872.5 182.9 881.6" stroke="#e5f6fa" stroke-width="4.7" opacity="0.32"/>
+  <path d="M210.2 870.0 Q228.1 873.4 245.9 874.6" stroke="#d1f0fa" stroke-width="4.9" opacity="0.33"/>
+  <path d="M288.6 870.0 Q299.9 869.5 311.3 868.1" stroke="#9ed8ef" stroke-width="3.0" opacity="0.51"/>
+  <path d="M320.8 870.0 Q333.2 868.9 345.6 876.6" stroke="#9ed8ef" stroke-width="3.4" opacity="0.50"/>
+  <path d="M395.6 870.0 Q408.5 870.6 421.3 860.4" stroke="#e5f6fa" stroke-width="4.5" opacity="0.47"/>
+  <path d="M442.0 870.0 Q452.4 875.5 462.9 879.3" stroke="#e5f6fa" stroke-width="5.4" opacity="0.28"/>
+  <path d="M481.2 870.0 Q490.6 864.4 500.0 864.1" stroke="#b9e8f4" stroke-width="5.4" opacity="0.49"/>
+  <path d="M555.2 870.0 Q584.3 867.4 613.4 874.7" stroke="#b9e8f4" stroke-width="3.0" opacity="0.38"/>
+  <path d="M585.6 870.0 Q600.9 875.2 616.2 877.5" stroke="#9ed8ef" stroke-width="4.6" opacity="0.54"/>
+  <path d="M661.3 870.0 Q691.5 867.5 721.8 861.9" stroke="#b9e8f4" stroke-width="3.7" opacity="0.55"/>
+  <path d="M697.7 870.0 Q716.0 875.4 734.2 870.0" stroke="#d1f0fa" stroke-width="3.4" opacity="0.49"/>
+  <path d="M746.0 870.0 Q759.1 874.3 772.3 869.0" stroke="#55a9d3" stroke-width="4.9" opacity="0.54"/>
+  <path d="M803.8 870.0 Q819.6 867.3 835.4 865.5" stroke="#9ed8ef" stroke-width="3.5" opacity="0.39"/>
+  <path d="M861.6 870.0 Q875.7 866.5 889.9 863.9" stroke="#d1f0fa" stroke-width="5.5" opacity="0.54"/>
+  <path d="M897.5 870.0 Q917.6 860.4 937.6 862.7" stroke="#d1f0fa" stroke-width="4.9" opacity="0.36"/>
+ </g>
+</svg>
+
+    <svg id="wires" class="wires" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+    <div class="core-output" aria-label="Saída de son, no centro"><svg viewBox="0 0 32 32" fill="none" stroke="#214c71" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h6l7-6v20l-7-6H5zM23 11q5 5 0 10" /></svg></div>
+    <div class="core-label">SAÍDA DE SON</div>
+   </div>
+   </div>
+   <div class="board-help"><span class="solo-help"><strong>SÓ</strong>: escoitar unha peza.</span><span><i class="marker"></i> Son</span><span><i class="marker mod"></i> Control</span><span>◯ Preme o punto amarelo: seguinte posición</span></div>
+   <div class="composer-launch"><button type="button" class="btn composer-launch-button" id="composerToggle" aria-expanded="false" aria-controls="composer">♫ Abrir compositor</button></div>
+   <div id="melodyPicker" class="melody-picker" role="group" aria-label="Compositores das pezas melódicas"></div>
+    <section id="composer" class="composer" hidden aria-label="Compositor de melodías">
+      <div class="composer-top">
+        <div><h2 id="composerHeading">Melodía 1 · 16 pasos</h2><p>Ata 3 notas por paso. Preme para engadir ou quitar.</p></div>
+        <span id="composerPresetName" class="composer-chip">Escala ascendente</span>
+      </div>
+      <div id="composerTabs" class="composer-tabs" role="group" aria-label="Escolle a melodía para editar"></div>
+      <div class="composer-actions">
+        <button type="button" class="smallbtn composer-btn" id="composerCopy">✎ Modificar frase</button>
+        <button type="button" class="smallbtn composer-btn" id="composerClear">◻ Baleirar</button>
+        <button type="button" class="smallbtn composer-btn" id="composerRandom">✦ Sorpresa</button>
+      </div>
+      <div class="piano-scroll" role="region" aria-label="Editor de notas de 16 pasos" tabindex="0">
+        <div id="pianoGrid" class="piano-grid"></div>
+      </div>
+      <div class="composer-bottom">
+        <span class="composer-help">Ata 3 notas por paso · Cada peza garda a súa melodía.</span>
+        <div class="composer-actions">
+          <button type="button" class="smallbtn composer-btn" id="composerSave">Gardar melodía</button>
+          <button type="button" class="smallbtn composer-btn" id="composerLoad">Abrir melodía</button>
+          <input type="file" id="composerFile" accept="application/json,.json" hidden aria-label="Abrir unha melodía gardada" />
+        </div>
+      </div>
+      <p class="composer-message" id="composerMessage" role="status" aria-live="polite">Escolle notas ou acordes.</p>
+    </section>
+  </section>
+  <aside class="side">
+   <section class="card">
+    <h2>Engadir pezas</h2>
+    <div id="palette" class="palette"></div>
+    <div class="status" id="status" role="status" aria-live="polite">Activa o son para comezar.</div>
+    <div class="controls"><label for="vol">Volume xeral</label><output id="volText">88 %</output><input type="range" min="0" max="100" value="88" id="vol"></div>
+    <div class="controls"><label for="drumMix">Percusión na mestura</label><output id="drumMixText">145 %</output><input type="range" min="0" max="180" value="145" step="5" id="drumMix" aria-label="Volume xeral da percusión"></div>
+    <div class="controls"><label for="bpm">Pulso</label><output id="bpmText">100 BPM</output><input type="range" min="60" max="160" value="100" id="bpm"></div>
+   </section>
+   <section class="card">
+    <h2>Pezas e rotación</h2>
+    <div id="selection">
+     <p>Selecciona unha peza.</p>
+    </div>
+   </section>
+   <section class="card">
+    <h2>Capas de ritmo</h2>
+    
+    <div id="rhythmSummary" class="rhythm-mini" aria-label="Resumo de capas de percusión"></div>
+   </section>
+   <section class="card">
+    <h2>Melodías</h2>
+    <div id="melodySummary" class="melody-summary" aria-label="Pezas melódicas"></div>
+   </section>
+   <details class="card howto">
+    <summary>Como tocar <span class="howto-arrow" aria-hidden="true">⌄</span></summary>
+    <div class="howto-content">
+    <ol class="guide">
+     <li>Activa o son.</li>
+     <li>Move as pezas para conectalas.</li>
+     <li>Preme o punto amarelo para cambiar de posición.</li>
+     <li>Preme «SÓ» para illar unha peza.</li>
+     <li>Combina ritmos ou abre o compositor para crear acordes.</li>
+    </ol>
+    </div>
+   </details>
+   <section class="card">
+    <h2>Gravar</h2>
+    <div class="record-actions"><button id="record" class="btn pink">● Gravar</button><a id="save" class="download" hidden>Gardar audio</a></div>
+    <audio id="playback" class="recorded-audio" hidden controls></audio>
+   </section>
+  </aside>
+ </div>
+ <div class="footnote">Sons creados por síntese Web Audio. Non son gravacións reais.</div>
+</div>
+<style id="agm-common-recorder-css">
+#agm-common-recorder{box-sizing:border-box;flex:0 0 100%;grid-column:1/-1;width:100%;max-width:980px;margin:12px auto;padding:10px 12px;border:2px solid #c9dfc1;border-radius:14px;background:#f4faef;color:#304d3c;font:14px/1.35 Arial,sans-serif;touch-action:manipulation;user-select:none;position:relative}
+#agm-common-recorder .agm-rec-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px}
+#agm-common-recorder #agm-rec-clock{font-variant-numeric:tabular-nums;font-weight:bold}
+#agm-common-recorder .agm-rec-buttons{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+#agm-common-recorder button{appearance:none;box-sizing:border-box;min-height:40px;padding:7px 12px;border:1px solid #8eae88;border-radius:10px;background:#fff;color:#304d3c;font:bold 14px/1.2 Arial,sans-serif;cursor:pointer;touch-action:manipulation;white-space:normal;box-shadow:none}
+#agm-common-recorder button:disabled{opacity:.47;cursor:default}
+#agm-common-recorder #agm-rec-start{background:#fce2e1;border-color:#d19a99;color:#803d3a}
+#agm-common-recorder #agm-rec-start[aria-pressed=true]{background:#e8a29e;color:#702d29}
+#agm-common-recorder #agm-rec-mp3{background:#dcefd4}
+#agm-common-recorder audio{width:100%;max-width:450px;margin-top:8px}
+#agm-common-recorder [hidden],.agm-legacy-rec{display:none!important}
+#agm-common-recorder p{font:12px/1.4 Arial,sans-serif;color:#506657;margin:8px 0 0;min-height:17px}
+#agm-common-recorder .agm-legacy-toggle{font:11px/1.3 Arial,sans-serif;min-height:24px;padding:2px 6px;margin-top:5px;border:0;background:transparent;text-decoration:underline;color:#536d58;box-shadow:none}
+</style>
+<script id="agm-common-recorder-script">
+window.AGMInstrumentName="Reactable";window.AGMOldRecordingSelectors="#record,#save,#playback";
+(function(){
+'use strict';
+if(window.AGMRecorder)return;
+const contexts=new Map(), limit=300;
+let mode='idle',capture=null,blocks=[],frames=0,rate=44100,peak=0,wavURL='',mp3=null,serial=0,worker=null,ui=null;
+const title=document.title||'Instrumento';
+const name=(window.AGMInstrumentName||title).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-zA-Z0-9]+/g,'-').replace(/^-|-$/g,'')||'instrumento';
+function status(s){if(ui)ui.status.textContent=s;}
+function refresh(){if(!ui)return;const busy=mode==='recording'||mode==='stopping',has=frames>0;ui.start.disabled=busy||mode==='encoding';ui.stop.disabled=mode!=='recording';ui.listen.disabled=busy||!has;ui.mp3.disabled=busy||!has||mode==='encoding';ui.clear.disabled=busy||(!has&&mode!=='encoding');ui.wav.disabled=busy||!has;ui.start.setAttribute('aria-pressed',String(busy));ui.clock.textContent=String(Math.floor(frames/rate/60)).padStart(2,'0')+':'+String(Math.floor(frames/rate)%60).padStart(2,'0');}
+function attach(ctx,entry){if(mode!=='recording'||capture||ctx.state==='closed')return;try{
+ const mix=ctx.createGain(),proc=ctx.createScriptProcessor(4096,2,2),mute=ctx.createGain();mute.gain.value=0;
+ mix.connect(proc);proc.connect(mute);mute.connect(ctx.destination);
+ capture={ctx,entry,mix,proc,mute,connected:new Set()};rate=ctx.sampleRate;
+ for(const source of entry.sources)connectTap(source);
+ proc.onaudioprocess=function(e){if(!capture||capture.proc!==proc||(mode!=='recording'&&mode!=='stopping'))return;
+ const input=e.inputBuffer,l=input.getChannelData(0),r=input.numberOfChannels>1?input.getChannelData(1):l;
+ const n=Math.min(l.length,Math.max(0,Math.floor(limit*rate)-frames));if(n<=0)return;
+ const left=new Int16Array(n),right=new Int16Array(n);for(let i=0;i<n;i++){let a=Math.max(-1,Math.min(1,l[i])),b=Math.max(-1,Math.min(1,r[i]));peak=Math.max(peak,Math.abs(a),Math.abs(b));left[i]=a<0?a*32768:a*32767;right[i]=b<0?b*32768:b*32767;}
+ blocks.push({left,right});frames+=n;refresh();if(mode==='recording'&&frames>=limit*rate)finish('Límite de 5 minutos alcanzado.');};
+ status('Gravando o son do instrumento…');
+ }catch(e){cleanup();mode='idle';status('Non se puido iniciar a gravación neste navegador.');refresh();}}
+function connectTap(source){if(!capture||capture.connected.has(source))return;source.connect(capture.mix);capture.connected.add(source);}
+// Preserves the original connection and return value; taps only live output, never offline rendering.
+function connect(source,ctx){const result=source.connect(ctx.destination);let entry=contexts.get(ctx);if(!entry){entry={sources:new Set()};contexts.set(ctx,entry);}entry.sources.add(source);if(mode==='recording'){if(!capture)attach(ctx,entry);if(capture&&capture.ctx===ctx)connectTap(source);}return result;}
+window.AGMRecorder={connect};
+function cleanup(){if(!capture)return;const c=capture;capture=null;c.proc.onaudioprocess=null;for(const n of c.connected){try{n.disconnect(c.mix);}catch(e){}}for(const n of [c.mix,c.proc,c.mute]){try{n.disconnect();}catch(e){}}}
+function reset(){serial++;if(worker){worker.terminate();worker=null;}if(ui){ui.player.pause();ui.player.removeAttribute('src');ui.player.load();ui.player.hidden=true;ui.listen.textContent='Escoitar';ui.wav.hidden=true;}if(wavURL){URL.revokeObjectURL(wavURL);wavURL='';}blocks=[];frames=0;peak=0;mp3=null;}
+function start(){if(mode==='recording'||mode==='stopping'||mode==='encoding')return;if(frames&&!confirm('Queres substituír a gravación anterior?'))return;reset();mode='recording';status('Preparado: toca o instrumento para comezar.');let live=[...contexts].reverse().find(([c])=>c.state==='running')||[...contexts].reverse().find(([c])=>c.state!=='closed');if(live){attach(...live);if(live[0].state==='suspended')live[0].resume().catch(()=>{});}refresh();}
+function finish(note){if(mode!=='recording'&&mode!=='stopping')return;cleanup();mode=frames?'ready':'idle';if(frames){status(peak<.0001?'Non se detectou son. Podes escoitar ou repetir.':(note||'Gravación lista. Podes escoitala ou descargala.'));}else status('Non se gravou audio. Toca o instrumento e volve probar.');refresh();}
+function stop(){if(mode!=='recording')return;mode='stopping';refresh();const id=serial;setTimeout(()=>{if(serial===id&&mode==='stopping')finish();},capture?Math.ceil(4096/rate*1000)+25:0);}
+function wav(){const buf=new ArrayBuffer(44+frames*4),d=new DataView(buf);const str=(p,s)=>{for(let i=0;i<s.length;i++)d.setUint8(p+i,s.charCodeAt(i));};str(0,'RIFF');d.setUint32(4,36+frames*4,true);str(8,'WAVE');str(12,'fmt ');d.setUint32(16,16,true);d.setUint16(20,1,true);d.setUint16(22,2,true);d.setUint32(24,rate,true);d.setUint32(28,rate*4,true);d.setUint16(32,4,true);d.setUint16(34,16,true);str(36,'data');d.setUint32(40,frames*4,true);let pos=44;for(const b of blocks){for(let i=0;i<b.left.length;i++){d.setInt16(pos,b.left[i],true);d.setInt16(pos+2,b.right[i],true);pos+=4;}}return new Blob([buf],{type:'audio/wav'});}
+function listen(){if(!frames)return;if(!ui.player.paused){ui.player.pause();return;}if(!wavURL){wavURL=URL.createObjectURL(wav());ui.player.src=wavURL;}ui.player.hidden=false;ui.player.play().catch(()=>status('Preme no reprodutor para escoitar.'));}
+function download(blob,ext){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='AGM-'+name+'-'+new Date().toISOString().slice(0,10)+'.'+ext;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);}
+function encode(){if(!frames||mode==='encoding')return;if(mp3){download(mp3,'mp3');return;}mode='encoding';refresh();status('Preparando MP3…');const id=serial;
+const workerSource=`self.onmessage=function(e){try{let last;for(const url of [e.data.localEncoder,'https://cdnjs.cloudflare.com/ajax/libs/lamejs/1.2.1/lame.min.js','https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js','https://cdn.jsdelivr.net/npm/beacon-lamejs@1.2.1-hotfix-2/lame.min.js'].filter(Boolean)){try{importScripts(url);if(typeof lamejs!=='undefined'&&lamejs.Mp3Encoder){new lamejs.Mp3Encoder(2,44100,128);break;}}catch(err){last=err;}}if(typeof lamejs==='undefined'||!lamejs.Mp3Encoder)throw last||Error('encoder');const {blocks,rate}=e.data;let sr=rate;const valid=[8000,11025,12000,16000,22050,24000,32000,44100,48000];if(!valid.includes(sr)){sr=44100;const n=blocks.reduce((a,b)=>a+b.left.length,0),l=new Int16Array(n),r=new Int16Array(n);let p=0;for(const b of blocks){l.set(b.left,p);r.set(b.right,p);p+=b.left.length;}const outN=Math.max(1,Math.round(n*sr/rate)),L=new Int16Array(outN),R=new Int16Array(outN);for(let i=0;i<outN;i++){const j=Math.min(n-1,i*rate/sr),k=Math.floor(j),f=j-k;L[i]=l[k]*(1-f)+l[Math.min(n-1,k+1)]*f;R[i]=r[k]*(1-f)+r[Math.min(n-1,k+1)]*f;}blocks.splice(0,blocks.length,{left:L,right:R});}const enc=new lamejs.Mp3Encoder(2,sr,128),parts=[];let count=0;for(const b of blocks){for(let i=0;i<b.left.length;i+=1152){const data=enc.encodeBuffer(b.left.subarray(i,i+1152),b.right.subarray(i,i+1152));if(data.length)parts.push(new Uint8Array(data));}if(++count%30===0)self.postMessage({progress:Math.round(count/blocks.length*100)});}const end=enc.flush();if(end.length)parts.push(new Uint8Array(end));const blob=new Blob(parts,{type:'audio/mpeg'});if(!blob.size)throw Error('empty');self.postMessage({blob});}catch(e){self.postMessage({error:String(e)});}};`;
+ function fail(){if(serial!==id||mode!=='encoding')return;if(worker){worker.terminate();worker=null;}mode='ready';ui.wav.hidden=false;status('Non foi posible cargar o codificador MP3. Podes descargar o WAV ou volver intentar.');refresh();}
+ try{const u=URL.createObjectURL(new Blob([workerSource],{type:'text/javascript'}));worker=new Worker(u);URL.revokeObjectURL(u);worker.onmessage=e=>{if(serial!==id||mode!=='encoding')return;if(e.data.error){fail();return;}if(e.data.blob){mp3=e.data.blob;worker.terminate();worker=null;mode='ready';refresh();status('MP3 preparado. Se non se descarga, preme de novo.');download(mp3,'mp3');}else if(e.data.progress!==undefined)status('Codificando MP3: '+e.data.progress+' %');};worker.onerror=fail;worker.postMessage({blocks,rate,localEncoder:/^https?:$/.test(location.protocol)?new URL('lame.min.js',location.href).href:null});setTimeout(()=>{if(serial===id&&mode==='encoding')fail();},180000);}catch(e){fail();}}
+function mount(){if(document.getElementById('agm-common-recorder'))return;const section=document.createElement('section');section.id='agm-common-recorder';section.setAttribute('aria-label','Gravación de audio');section.innerHTML='<div class="agm-rec-head"><strong>Gravación de audio</strong><span id="agm-rec-clock" aria-label="Tempo gravado">00:00</span></div><div class="agm-rec-buttons"><button type="button" id="agm-rec-start">Gravar</button><button type="button" id="agm-rec-stop" disabled>Deter</button><button type="button" id="agm-rec-listen" disabled>Escoitar</button><button type="button" id="agm-rec-mp3" disabled>Descargar MP3</button><button type="button" id="agm-rec-clear" disabled>Borrar</button><button type="button" id="agm-rec-wav" hidden disabled>Descargar WAV</button></div><audio id="agm-rec-player" controls hidden preload="none"></audio><p id="agm-rec-status" role="status" aria-live="polite">Grava o son do instrumento (ata 5 minutos).</p>';
+ const legacy=[...document.querySelectorAll(window.AGMOldRecordingSelectors||'[data-agm-never-match]')];for(const el of legacy)el.classList.add('agm-legacy-rec');
+ const first=legacy.find(el=>el.tagName==='BUTTON'), group=first&&first.parentElement;
+ // Put the shared bar adjacent to the existing recording controls, not on the musical surface.
+ if(group&&group!==document.body&&group.parentNode){group.insertAdjacentElement('afterend',section);}else{const main=document.querySelector('main')||document.body;main.appendChild(section);}
+ const $=s=>section.querySelector('#agm-rec-'+s);ui={start:$('start'),stop:$('stop'),listen:$('listen'),mp3:$('mp3'),clear:$('clear'),wav:$('wav'),clock:$('clock'),status:$('status'),player:$('player')};
+ ui.start.onclick=start;ui.stop.onclick=stop;ui.listen.onclick=listen;ui.mp3.onclick=encode;ui.wav.onclick=()=>download(wav(),'wav');ui.clear.onclick=()=>{reset();mode='idle';status('Gravación borrada.');refresh();};ui.player.onplay=()=>{ui.listen.textContent='Pausar';};ui.player.onpause=ui.player.onended=()=>{ui.listen.textContent='Escoitar';};
+ if(legacy.length){const toggle=document.createElement('button');toggle.type='button';toggle.className='agm-legacy-toggle';toggle.textContent='Controis de gravación orixinais';toggle.setAttribute('aria-expanded','false');toggle.onclick=()=>{const show=toggle.getAttribute('aria-expanded')==='false';toggle.setAttribute('aria-expanded',String(show));for(const el of legacy)el.classList.toggle('agm-legacy-rec',!show);};section.appendChild(toggle);}refresh();}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();
+})();
+
+</script>
+<script>
+(()=>{
+'use strict';
+const $=s=>document.querySelector(s), board=$('#board'),svg=$('#wires'),status=$('#status');
+const symbols={
+ osc:'<path d="M3 16c4-17 8 17 13 0s8-17 13 0"/>',
+ melody:'<path d="M12 7v16M12 7l14-3v16"/><ellipse cx="8" cy="24" rx="5" ry="3"/><ellipse cx="22" cy="21" rx="5" ry="3"/>',
+ drum:'<ellipse cx="16" cy="9" rx="12" ry="5"/><path d="M4 9v14c0 7 24 7 24 0V9M4 23c7-5 17-5 24 0"/>',
+ filter:'<path d="M3 7h26M3 25h26M8 7l8 11 8-11M8 25l8-11 8 11"/>',
+ echo:'<path d="M6 15q7-10 14-1t-1 8M10 9l-6 6 6 6M23 7q9 9 0 18"/>',
+ seq:'<path d="M3 8h26M3 24h26M7 8v16M13 8v16M19 8v16M25 8v16"/><path d="M5 14h4M17 18h4" stroke-width="4"/>',
+ lfo:'<path d="M2 17c4-16 10-16 14 0s10 16 14 0"/><path d="M5 27h22"/>'
+};
+const svgIcon=t=>`<svg class="symbol" viewBox="0 0 32 32" aria-hidden="true">${symbols[t]}</svg>`;
+const config={
+ melody:{label:'Melodía',color:'#ffd49b',description:'Melodías e acordes: 16 pasos e seis timbres.',unit:'frase',max:3},
+ osc:{label:'Oscilador',color:'#96d6ff',description:'Xéra notas. Xira para cambiar a altura.',unit:'nota',max:3},
+ drum:{label:'Percusión',color:'#ffb0a4',description:'Escolle instrumento, timbre e patrón de 16 pasos.',unit:'patrón',max:6},
+ filter:{label:'Filtro',color:'#b4eea8',description:'Suaviza ou abrillanta o son conectado.',unit:'brillo',max:3},
+ echo:{label:'Eco',color:'#ffe49a',description:'Repite o son. Xira para axustar o eco.',unit:'eco',max:2},
+ seq:{label:'Secuenciador',color:'#ffc7ed',description:'Controla as notas dun oscilador próximo.',unit:'melodía',max:2},
+ lfo:{label:'LFO',color:'#d1c0ff',description:'Fai oscilar a afinación ou o filtro.',unit:'velocidade',max:2}
+};
+const notes=[
+ ['Do3',130.81],['Re3',146.83],['Mi3',164.81],['Fa3',174.61],['Sol3',196],['La3',220],['Si3',246.94],
+ ['Do4',261.63],['Re4',293.66],['Mi4',329.63],['Fa4',349.23],['Sol4',392],['La4',440],['Si4',493.88]
+];
+// Cada percusión é unha capa de 16 pasos (semicorcheas); non un kit completo.
+const drumVoices=[['bombo','Bombo'],['caixa','Caixa'],['pratos','Pratos'],['palmas','Palmas'],['chocalho','Chocalho'],['tom','Tom']];
+const drumTimbres={bombo:['Grave e redondo','Seco e curto','Electrónico'],caixa:['Acústica','Brillante','Electrónica'],pratos:['Pechados','Abertos','Brillantes'],palmas:['Secas','Grupo','Suaves'],chocalho:['Lixeiro','Grave','Metálico'],tom:['Grave','Medio','Electrónico']};
+const drumTimbreName=m=>(drumTimbres[m.voice||'bombo']||drumTimbres.bombo)[m.drumTimbre??0];
+const rhythmNames=['Pulso','Alterno','Contratempo','Síncopa','3+3+2','Libre'];
+const rhythms={
+ bombo:[[0,4,8,12],[0,8],[2,6,10,14],[0,7,10,14],[0,3,6,8,11,14]],
+ caixa:[[4,12],[0,8],[2,6,10,14],[3,7,11,15],[0,3,6,8,11,14]],
+ pratos:[[0,2,4,6,8,10,12,14],[0,4,8,12],[1,3,5,7,9,11,13,15],[0,3,6,8,11,14],[0,3,6,8,11,14]],
+ palmas:[[4,12],[0,8],[2,6,10,14],[3,11,14],[0,3,6,8,11,14]],
+ chocalho:[[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],[0,2,4,6,8,10,12,14],[1,3,5,7,9,11,13,15],[0,3,5,8,10,13,15],[0,3,6,8,11,14]],
+ tom:[[0,8],[0,4,8,12],[2,10],[0,6,11,15],[0,3,6,8,11,14]]
+};
+const rhythmIndex=m=>clamp(Math.floor(angNorm(m.angle)/360*rhythmNames.length),0,rhythmNames.length-1);
+const drumLabel=m=>drumVoices.find(([key])=>key===m.voice)?.[1]||'Bombo';
+const stepsFor=m=>{
+ const i=rhythmIndex(m);
+ if(i===5)return Array.isArray(m.custom)?m.custom:Array.from({length:16},(_,k)=>rhythms[m.voice||'bombo'][0].includes(k));
+ const hits=rhythms[m.voice||'bombo'][i];
+ return Array.from({length:16},(_,k)=>hits.includes(k));
+};
+const chooseRhythm=(m,i)=>{if(i===5&&!m.custom)m.custom=stepsFor(m).slice();m.angle=(i+.5)*360/rhythmNames.length;};
+const seqPatterns=[[0,2,4,7,4,2,0,2],[0,4,7,9,7,4,2,4],[0,3,5,7,5,3,2,0],[0,7,0,9,7,4,2,0]];
+// Cada melodía ten 16 pasos (null = silencio). Os intervalos son semitóns sobre Do4.
+const melodyPatterns=[
+ {name:'Escala ascendente',steps:[0,null,2,null,4,null,5,null,7,null,9,null,11,null,12,null]},
+ {name:'Arpexo maior',steps:[0,null,4,null,7,null,12,null,7,null,4,null,0,null,4,null]},
+ {name:'Pentatónica',steps:[0,null,2,4,null,7,null,9,null,7,4,null,2,null,0,null]},
+ {name:'Melodía menor',steps:[0,null,3,null,7,10,null,7,null,5,null,3,null,0,null,null]},
+ {name:'Pregunta e resposta',steps:[0,2,4,null,7,null,null,null,7,4,2,null,0,null,null,null]},
+ {name:'Saltos',steps:[0,null,12,null,5,null,9,null,2,null,11,null,7,null,0,null]}
+];
+const melodyTimbres=[
+ ['xilo','Xilófono'],['kalimba','Kalimba'],['frauta','Frauta'],
+ ['campas','Campás'],['corda','Corda pulsada'],['sinte','Sintetizador']
+];
+const MY_MELODY=melodyPatterns.length;
+const melodyNames=[...melodyPatterns.map(m=>m.name),'A miña melodía'];
+const melodyIndex=m=>clamp(Math.floor(angNorm(m.angle)/360*melodyNames.length),0,melodyNames.length-1);
+const toChord=x=>Array.isArray(x)?x.slice():Number.isInteger(x)?[x]:[];
+const cloneScore=steps=>steps.map(toChord);
+const melodyStepsFor=m=>cloneScore(melodyIndex(m)===MY_MELODY?(m.customMelody||Array.from({length:16},()=>[])):melodyPatterns[melodyIndex(m)].steps);
+const chooseMelody=(m,i)=>{
+ if(i===MY_MELODY&&!Array.isArray(m.customMelody))m.customMelody=melodyStepsFor(m);
+ m.angle=(i+.5)*360/melodyNames.length;
+};
+// Código de cores de A Guía Musical (naturais: Do Re Mi Fa Sol La Si).
+const naturalNoteColors={0:'#ee0000',2:'#e57d00',4:'#cfcd00',5:'#00cd00',7:'#00cdff',9:'#0000fe',11:'#ed00fe',12:'#ee0000'};
+const naturalNoteColor=p=>naturalNoteColors[p]||null;
+const naturalNoteText=p=>(p===4||p===5||p===7)?'#28445c':'#ffffff';
+const melodyNoteName=interval=>{
+ const names=['Do','Do♯','Re','Mi♭','Mi','Fa','Fa♯','Sol','Sol♯','La','Si♭','Si'];
+ return interval===null?'·':names[((interval%12)+12)%12]+(4+Math.floor(interval/12));
+};
+const clamp=(n,a,b)=>Math.min(b,Math.max(a,n));
+const angNorm=a=>(a%360+360)%360;
+const noteAt=m=>notes[Math.round(m.angle/359*(notes.length-1))];
+const param=m=>{
+ const v=m.angle/359;
+ switch(m.type){
+  case 'osc':return noteAt(m)[0];
+  case 'drum':return drumLabel(m)+' · '+rhythmNames[rhythmIndex(m)];
+  case 'melody':return melodyNames[melodyIndex(m)];
+  case 'filter':return Math.round(230*Math.pow(25,v))+' Hz';
+  case 'echo':return (0.12+v*.44).toFixed(2)+' s';
+  case 'seq':return 'Melodía '+(clamp(Math.floor(v*4),0,3)+1);
+  case 'lfo':return (0.5+v*6.5).toFixed(1)+' Hz';
+ }
+};
+const startSet=[
+ {id:'osc1',type:'osc',x:16,y:54,angle:194},
+ {id:'filter1',type:'filter',x:33,y:51,angle:220},
+ {id:'osc2',type:'osc',x:58,y:14,angle:255},
+ {id:'echo1',type:'echo',x:56,y:31,angle:120},
+ {id:'seq1',type:'seq',x:16,y:34,angle:10},
+ {id:'lfo1',type:'lfo',x:31,y:69,angle:45},
+ {id:'drum1',type:'drum',x:64,y:67,angle:30,voice:'bombo',level:85,muted:false}
+];
+const rhythmSet=[
+ {id:'drum1',type:'drum',x:69,y:50,angle:30,voice:'bombo',level:90,muted:false},
+ {id:'drum2',type:'drum',x:50,y:69,angle:30,voice:'caixa',level:82,muted:false},
+ {id:'drum3',type:'drum',x:31,y:50,angle:30,voice:'pratos',level:65,muted:false},
+ {id:'drum4',type:'drum',x:50,y:31,angle:208,voice:'palmas',level:70,muted:false}
+];
+const melodySet=[...rhythmSet.map(p=>({...p})),
+ {id:'melody1',type:'melody',x:35,y:35,angle:30,timbre:'kalimba',octave:0,level:83,muted:false},
+ {id:'melody2',type:'melody',x:65,y:35,angle:92,timbre:'xilo',octave:1,level:70,muted:false},
+ {id:'melody3',type:'melody',x:65,y:65,angle:172,timbre:'campas',octave:-1,level:62,muted:false}];
+let soloId=null;
+let pieces=[],selectedId='drum1',counter=20,routing={audio:[],control:[],audible:new Set(),seqTargets:new Map(),lfoTargets:new Map()};
+let audioCtx=null,master=null,recDestination=null,recorder=null,recordBlob=null,recordURL=null;
+let playing=false,rig=null,tickTimer=null,nextTick=0,step=0,schedulerRunning=false;
+const get=id=>pieces.find(p=>p.id===id);
+const melodyNumber=m=>pieces.filter(p=>p.type==='melody').findIndex(p=>p.id===m.id)+1;
+const melodyTitle=m=>'Melodía '+melodyNumber(m);
+const isGen=t=>t==='osc'||t==='drum'||t==='melody',isFx=t=>t==='filter'||t==='echo';
+const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+const fromCenter=p=>Math.hypot(p.x-50,p.y-50);
+const OUT={id:'out',x:50,y:50,type:'out'};
+function calculateRouting(){
+ const audio=[],control=[]; const maxD=23.2;
+ for(const m of pieces){
+  if(!isGen(m.type)&&!isFx(m.type))continue;
+  const choices=[OUT,...pieces.filter(p=>isFx(p.type)&&p.id!==m.id)].filter(t=>fromCenter(t)<fromCenter(m)-2.0 && dist(m,t)<maxD);
+  choices.sort((a,b)=>(dist(m,a)-(isFx(a.type)?1.5:0))-(dist(m,b)-(isFx(b.type)?1.5:0)));
+  if(choices.length)audio.push({from:m.id,to:choices[0].id});
+ }
+ const seqTargets=new Map(),lfoTargets=new Map();
+ for(const m of pieces.filter(p=>p.type==='seq'||p.type==='lfo')){
+  let candidates=pieces.filter(p=>m.type==='seq'?p.type==='osc':(p.type==='filter'||p.type==='osc'));
+  candidates=candidates.filter(p=>dist(m,p)<23.5).sort((a,b)=>dist(m,a)-dist(m,b));
+  if(candidates[0]){
+   control.push({from:m.id,to:candidates[0].id});
+   (m.type==='seq'?seqTargets:lfoTargets).set(m.id,candidates[0].id);
+  }
+ }
+ const reaches=(id,seen=new Set())=>{
+  if(id==='out')return true;
+  if(seen.has(id))return false;
+  seen.add(id);
+  const edge=audio.find(e=>e.from===id);
+  return edge?reaches(edge.to,seen):false;
+ };
+ const audible=new Set(pieces.filter(p=>reaches(p.id)).map(p=>p.id));
+ const relevantControl=control.filter(e=>audible.has(e.to));
+ return {audio,control:relevantControl,audible,seqTargets,lfoTargets};
+}
+function audioPathContains(generatorId,targetId){
+ let id=generatorId,visited=new Set();
+ while(id&&!visited.has(id)){
+  if(id===targetId)return true;
+  visited.add(id); const edge=routing.audio.find(e=>e.from===id);
+  id=edge?.to;
+ }
+ return false;
+}
+function soloGenerators(){
+ if(!soloId)return null;
+ const m=get(soloId),set=new Set();if(!m)return set;
+ if(isGen(m.type)){if(routing.audible.has(m.id))set.add(m.id);return set}
+ if(isFx(m.type)){
+  for(const g of pieces.filter(p=>isGen(p.type)&&routing.audible.has(p.id)))if(audioPathContains(g.id,m.id))set.add(g.id);
+  return set;
+ }
+ const link=routing.control.find(e=>e.from===m.id);
+ if(!link)return set;
+ const target=get(link.to);if(!target)return set;
+ for(const g of pieces.filter(p=>isGen(p.type)&&routing.audible.has(p.id))){
+  if(g.id===target.id||(isFx(target.type)&&audioPathContains(g.id,target.id)))set.add(g.id);
+ }
+ return set;
+}
+function toggleSolo(id){
+ soloId=soloId===id?null:id;
+ draw();updateParameterNodes();updateSelection();
+ const m=get(soloId);
+ if(!m)status.textContent='Mestura completa recuperada.';
+ else if(soloGenerators()?.size)status.textContent='Escoitando só: '+(m.type==='drum'?drumLabel(m):config[m.type].label)+'. Volve premer «SÓ» para recuperar a mestura.';
+ else status.textContent='«SÓ» activado, pero esta peza non ten un xerador conectado. Achégaa ao centro ou a outra peza sonora.';
+}
+function wirePath(a,b){
+ const dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy)||1;
+ const mx=(a.x+b.x)/2, my=(a.y+b.y)/2;
+ const bump=Math.min(1.8,len*.06);
+ return `M ${a.x.toFixed(2)} ${a.y.toFixed(2)} Q ${(mx-dy/len*bump).toFixed(2)} ${(my+dx/len*bump).toFixed(2)} ${b.x.toFixed(2)} ${b.y.toFixed(2)}`;
+}
+function draw(){
+ routing=calculateRouting();
+ const wires=[];
+ for(const e of routing.audio){
+  const a=get(e.from),b=e.to==='out'?OUT:get(e.to);if(!a||!b)continue;
+  const path=wirePath(a,b); const active=routing.audible.has(a.id);
+  wires.push(`<path class="wire halo" d="${path}" stroke="${active?'#90ecf5':'#95a2c9'}" />`);
+  wires.push(`<path class="wire core" d="${path}" style="opacity:${active?'.94':'.28'}"/>`);
+ }
+ for(const e of routing.control){const a=get(e.from),b=get(e.to);if(!a||!b)continue;
+  wires.push(`<path class="wire control" d="${wirePath(a,b)}"/>`);
+ }
+ svg.innerHTML=wires.join('');
+ const soloSources=soloGenerators();
+ for(const p of pieces){
+  const el=board.querySelector(`[data-id="${p.id}"]`);if(!el)continue;
+  el.style.left=p.x+'%';el.style.top=p.y+'%';el.style.setProperty('--accent',config[p.type].color);el.style.setProperty('--turn',p.angle+'deg');
+  el.classList.toggle('selected',selectedId===p.id);
+  el.classList.toggle('solo-dim',!!soloSources&&isGen(p.type)&&!soloSources.has(p.id));
+  const sb=el.querySelector('.solo-btn');if(sb){sb.setAttribute('aria-pressed',soloId===p.id?'true':'false');sb.title=soloId===p.id?'Recuperar toda a mestura':'Escoitar só esta peza';}
+  el.classList.toggle('inactive',!routing.audible.has(p.id)&&isGen(p.type)||isFx(p.type)&&!routing.audible.has(p.id));
+  const name=el.querySelector('.piece-name');if(name&&(p.type==='drum'||p.type==='melody'))name.textContent=p.type==='drum'?drumLabel(p):melodyTitle(p);
+  const val=el.querySelector('.piece-value');if(val)val.textContent=p.type==='drum'?rhythmNames[rhythmIndex(p)]:param(p);
+ }
+ const activeGens=pieces.filter(p=>isGen(p.type)&&routing.audible.has(p.id));
+ const controlCount=routing.control.length;
+ const info=activeGens.length?`${activeGens.length} xerador(es) con saída · ${routing.audio.length} conexión(s) de audio · ${controlCount} de control`:'Sen xeradores conectados ao centro. Aproxima un oscilador ou unha percusión.';
+ $('#liveHint').textContent=info;
+ updateRhythmSummary();
+ updateMelodySummary();
+ if(playing)status.textContent=activeGens.length?'Son activo. Move e xira as pezas para modificalo.':'Son activo, pero aínda non chega ningún xerador ao centro.';
+ return routing;
+}
+function createPieceElement(m){
+ const el=document.createElement('div');
+ el.className='piece';el.dataset.id=m.id;el.tabIndex=0;el.setAttribute('role','button');
+ el.setAttribute('aria-label',`${config[m.type].label}. Arrastra para conectar. Preme o punto amarelo para cambiar á seguinte posición.`);
+ el.innerHTML=`<span class="glow"></span><span class="dial"></span><span class="puck">${svgIcon(m.type)}<span class="piece-name">${config[m.type].label}</span><span class="piece-value"></span></span><button type="button" class="rotate-handle" title="Seguinte posición" aria-label="Seguinte posición desta peza"></button><button type="button" class="solo-btn" aria-label="Escoitar só ${config[m.type].label}" aria-pressed="false" title="Escoitar só esta peza">SÓ</button>`;
+ const rotateButton=el.querySelector('.rotate-handle');
+ // O botón amarelo avanza unha posición; nunca inicia o arrastre da peza.
+ for(const type of ['pointerdown','pointermove','pointerup','pointercancel','keydown']){
+  rotateButton.addEventListener(type,e=>e.stopPropagation());
+ }
+ rotateButton.addEventListener('click',e=>{e.stopPropagation();select(m.id);rotate(m.id,1)});
+ const soloButton=el.querySelector('.solo-btn');
+ soloButton.addEventListener('pointerdown',e=>e.stopPropagation());
+ soloButton.addEventListener('pointerup',e=>e.stopPropagation());
+ soloButton.addEventListener('pointermove',e=>e.stopPropagation());
+ soloButton.addEventListener('pointercancel',e=>e.stopPropagation());
+ soloButton.addEventListener('click',e=>{e.stopPropagation();toggleSolo(m.id)});
+ soloButton.addEventListener('keydown',e=>e.stopPropagation());
+ el.addEventListener('pointerdown',onPointerDown);
+ el.addEventListener('pointermove',onPointerMove);
+ el.addEventListener('pointerup',onPointerUp);
+ el.addEventListener('pointercancel',onPointerUp);
+ el.addEventListener('click',()=>select(m.id));
+ el.addEventListener('keydown',e=>{
+  if(e.key==='Enter'||e.key===' '){e.preventDefault();select(m.id)}
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();rotate(m.id,e.key==='ArrowRight'?1:-1)}
+  if(e.key==='Delete'){e.preventDefault();removePiece(m.id)}
+ });
+ el.addEventListener('wheel',e=>{e.preventDefault();select(m.id);rotate(m.id,e.deltaY>0?-1:1)},{passive:false});
+ board.append(el);
+}
+let pointerState=null;
+function onPointerDown(e){
+ if(e.button!==0)return;
+ const el=e.currentTarget,m=get(el.dataset.id);if(!m)return;
+ e.preventDefault();select(m.id);
+ pointerState={id:m.id,pointerId:e.pointerId,startX:m.x,startY:m.y,startClientX:e.clientX,startClientY:e.clientY};
+ el.classList.add('dragging');
+ el.setPointerCapture(e.pointerId);
+}
+function onPointerMove(e){
+ const s=pointerState;if(!s||s.pointerId!==e.pointerId||s.id!==e.currentTarget.dataset.id)return;
+ const m=get(s.id);if(!m)return;
+ {
+  const b=board.getBoundingClientRect();
+  let x=s.startX+(e.clientX-s.startClientX)/b.width*100;
+  let y=s.startY+(e.clientY-s.startClientY)/b.height*100;
+  let dx=x-50,dy=y-50,d=Math.hypot(dx,dy);
+  if(d>41){x=50+dx/d*41;y=50+dy/d*41}
+  m.x=clamp(x,7,93);m.y=clamp(y,7,93);
+  draw();syncConnections();
+ }
+}
+function onPointerUp(e){
+ const s=pointerState;if(!s||s.pointerId!==e.pointerId||s.id!==e.currentTarget.dataset.id)return;
+ try{e.currentTarget.releasePointerCapture(e.pointerId)}catch{}
+ e.currentTarget.classList.remove('dragging');pointerState=null;syncConnections();
+}
+function select(id){selectedId=id;if(composerOpen&&get(id)?.type==='melody')composerTargetId=id;draw();updateSelection()}
+// Cada pulsación = unha posición discreta. A última volve á primeira.
+const rotationCounts={osc:notes.length,drum:rhythmNames.length,melody:melodyNames.length,seq:seqPatterns.length,filter:9,echo:8,lfo:8};
+function rotationIndex(m){
+ const count=rotationCounts[m.type]||8;
+ if(m.type==='drum')return rhythmIndex(m);
+ if(m.type==='melody')return melodyIndex(m);
+ if(m.type==='osc')return clamp(Math.round(angNorm(m.angle)/359*(count-1)),0,count-1);
+ if(m.type==='seq')return clamp(Math.floor(angNorm(m.angle)/359*count),0,count-1);
+ return clamp(Math.round(angNorm(m.angle)/359*(count-1)),0,count-1);
+}
+function quantizeRotation(m){
+ if(!['osc','seq','filter','echo','lfo'].includes(m.type))return;
+ const count=rotationCounts[m.type],index=rotationIndex(m);
+ m.angle=m.type==='seq'?(index+.5)*360/count:index*359/(count-1);
+}
+function rotate(id,direction=1){
+ const m=get(id);if(!m)return;
+ const count=rotationCounts[m.type]||8;
+ const next=(rotationIndex(m)+(direction<0?-1:1)+count)%count;
+ if(m.type==='drum')chooseRhythm(m,next);
+ else if(m.type==='melody')chooseMelody(m,next);
+ else if(m.type==='seq')m.angle=(next+.5)*360/count;
+ else m.angle=next*359/(count-1);
+ draw();updateParameterNodes();updateSelection();
+}
+
+let uiStep=-1;
+function paintStep(k){
+ uiStep=k;
+ document.querySelectorAll('#rhythmSteps .step, #melodySteps .step, #pianoGrid .piano-cell, #pianoGrid .piano-count').forEach(el=>{
+  const idx=Number(el.dataset.step);
+  el.classList.toggle('playing',playing&&k===idx);
+  if(el.classList.contains('piano-cell'))el.setAttribute('aria-current',playing&&k===idx?'step':'false');
+ });
+}
+function updateRhythmSummary(){
+ const target=$('#rhythmSummary');if(!target)return;
+ const drums=pieces.filter(m=>m.type==='drum');
+ target.innerHTML=drums.length?drums.map(m=>`<span class="pill ${routing.audible.has(m.id)?'active':''} ${m.muted?'off':''}">${drumLabel(m)} (${drumTimbreName(m)}) · ${rhythmNames[rhythmIndex(m)]}${soloId===m.id?' · SÓ':''}${routing.audible.has(m.id)?'':' · sen conexión'}</span>`).join(''):'<span class="help">Non hai capas. Engade unha percusión.</span>';
+}
+function drawRhythmEditor(m){
+ const box=$('#selection');
+ const editor=document.createElement('div');editor.className='rhythm-controls';
+ const opts=drumVoices.map(([value,label])=>`<option value="${value}" ${m.voice===value?'selected':''}>${label}</option>`).join('');
+ const timbreOptions=(drumTimbres[m.voice||'bombo']||drumTimbres.bombo).map((name,i)=>`<option value="${i}" ${(m.drumTimbre??0)===i?'selected':''}>${name}</option>`).join('');
+ const rhythmsOpts=rhythmNames.map((name,i)=>`<option value="${i}" ${rhythmIndex(m)===i?'selected':''}>${name}</option>`).join('');
+ editor.innerHTML=`<div class="connected-note ${routing.audible.has(m.id)?'':'no'}">${routing.audible.has(m.id)?'● Conectada ao centro':'○ Sen conexión: achégaa ao centro'}</div>
+ <div class="pair"><div><label for="rhythmVoice">Instrumento</label><select id="rhythmVoice">${opts}</select></div>
+ <div><label for="rhythmPattern">Patrón</label><select id="rhythmPattern">${rhythmsOpts}</select></div></div>
+ <label for="drumTimbre">Timbre da percusión</label><select id="drumTimbre">${timbreOptions}</select>
+ <div class="value-row"><label for="rhythmLevel">Volume da capa <span id="rhythmLevelValue" class="readout">${m.level??80}%</span></label><button id="rhythmMute" class="smallbtn mute" aria-pressed="${!!m.muted}">${m.muted?'Activar capa':'Silenciar capa'}</button></div>
+ <input id="rhythmLevel" type="range" min="0" max="100" value="${m.level??80}" aria-label="Volume desta capa">
+ <label>Os 16 pasos do ritmo</label><div id="rhythmSteps" class="rhythm-steps"></div>
+ `;
+ box.appendChild(editor);
+ const grid=$('#rhythmSteps');
+ stepsFor(m).forEach((on,i)=>{
+  const btn=document.createElement('button');btn.className='step'+(on?' on':'')+(playing&&i===uiStep?' playing':'');
+  btn.textContent=i%4===0?String(Math.floor(i/4)+1):'·';
+  btn.title='Paso '+(i+1)+(on?' · golpe':' · silencio');
+  btn.setAttribute('aria-label','Paso '+(i+1)+(on?' con golpe':' en silencio'));
+  btn.setAttribute('aria-pressed',on?'true':'false');
+  btn.addEventListener('click',()=>{
+   if(rhythmIndex(m)!==5){m.custom=stepsFor(m).slice();chooseRhythm(m,5)}
+   else if(!m.custom)m.custom=stepsFor(m).slice();
+   m.custom[i]=!m.custom[i];draw();updateSelection();
+  });grid.appendChild(btn);
+ });
+ $('#rhythmVoice').addEventListener('change',e=>{m.voice=e.target.value;m.drumTimbre=0;draw();updateSelection()});
+ $('#drumTimbre').addEventListener('change',e=>{m.drumTimbre=Number(e.target.value);draw();updateSelection()});
+ $('#rhythmPattern').addEventListener('change',e=>{
+  const i=Number(e.target.value);
+  if(i===5&&!m.custom)m.custom=stepsFor(m).slice();
+  chooseRhythm(m,i);draw();updateSelection();
+ });
+ $('#rhythmMute').addEventListener('click',()=>{m.muted=!m.muted;updateParameterNodes();draw();updateSelection()});
+ $('#rhythmLevel').addEventListener('input',e=>{m.level=Number(e.target.value);$('#rhythmLevelValue').textContent=m.level+'%';updateParameterNodes()});
+}
+
+
+function updateMelodySummary(){
+ const target=$('#melodySummary');if(!target)return;
+ const list=pieces.filter(m=>m.type==='melody');
+ target.innerHTML=list.length?list.map(m=>`<div class="melody-mini ${composerOpen&&composerTargetId===m.id?'focused':''}"><div class="melody-mini-name"><strong>♫ ${melodyTitle(m)}</strong><small>${melodyTimbres.find(t=>t[0]===m.timbre)?.[1]||'Kalimba'}${routing.audible.has(m.id)?'':' · sen conexión'}</small></div><button type="button" class="smallbtn melody-open" data-mid="${m.id}" aria-label="Editar ${melodyTitle(m)}">Editar</button></div>`).join(''):'<span class="help">Engade unha melodía.</span>';
+ target.querySelectorAll('.melody-open').forEach(btn=>btn.addEventListener('click',()=>openComposerFor(btn.dataset.mid)));
+}
+function drawMelodyEditor(m){
+ const box=$('#selection'), editor=document.createElement('div');editor.className='rhythm-controls melody-controls';
+ const patOpts=melodyNames.map((name,i)=>`<option value="${i}" ${melodyIndex(m)===i?'selected':''}>${name}</option>`).join('');
+ const timOpts=melodyTimbres.map(([key,label])=>`<option value="${key}" ${m.timbre===key?'selected':''}>${label}</option>`).join('');
+ editor.innerHTML=`<div class="connected-note ${routing.audible.has(m.id)?'':'no'}">${routing.audible.has(m.id)?'● Conectada ao centro':'○ Sen conexión: achégaa ao centro'}</div>
+ <div class="pair"><div><label for="melodyPattern">Melodía</label><select id="melodyPattern">${patOpts}</select></div>
+ <div><label for="melodyTimbre">Timbre</label><select id="melodyTimbre">${timOpts}</select></div></div>
+ <div class="pair"><div><label for="melodyOctave">Rexistro</label><select id="melodyOctave"><option value="-1" ${m.octave===-1?'selected':''}>Grave (Do3)</option><option value="0" ${(m.octave??0)===0?'selected':''}>Medio (Do4)</option><option value="1" ${m.octave===1?'selected':''}>Agudo (Do5)</option></select></div>
+ <div><label>Estado da peza</label><button id="melodyMute" class="smallbtn mute" aria-pressed="${!!m.muted}">${m.muted?'Activar peza':'Silenciar peza'}</button></div></div>
+ <label for="melodyLevel">Volume da melodía <span id="melodyLevelValue" class="readout">${m.level??85}%</span></label>
+ <input id="melodyLevel" type="range" min="0" max="100" value="${m.level??85}" aria-label="Volume da peza melódica">
+ <div class="value-row"><label>16 pasos</label><button type="button" id="melodyEdit" class="smallbtn melody-edit" aria-label="Abrir compositor desta peza">✎ Editar</button></div><div id="melodySteps" class="melody-steps"></div>`;
+ box.appendChild(editor);
+ const grid=$('#melodySteps');
+ melodyStepsFor(m).forEach((chord,i)=>{
+  const btn=document.createElement('span');btn.className='step'+(chord.length?' on':'')+(playing&&uiStep===i?' playing':'');btn.dataset.step=String(i);
+  const names=chord.map(melodyNoteName).join(' + ');
+  btn.title='Paso '+(i+1)+' · '+(names||'silencio');
+  btn.textContent=chord.length?chord.map(p=>melodyNoteName(p).replace(/4$|5$/,'')).join('+'):'·';
+  grid.append(btn);
+ });
+ $('#melodyEdit').addEventListener('click',()=>openComposerFor(m.id));
+ $('#melodyPattern').addEventListener('change',e=>{chooseMelody(m,Number(e.target.value));draw();updateSelection()});
+ $('#melodyTimbre').addEventListener('change',e=>{m.timbre=e.target.value;draw();updateSelection()});
+ $('#melodyOctave').addEventListener('change',e=>{m.octave=Number(e.target.value);draw();updateSelection()});
+ $('#melodyMute').addEventListener('click',()=>{m.muted=!m.muted;updateParameterNodes();draw();updateSelection()});
+ $('#melodyLevel').addEventListener('input',e=>{m.level=Number(e.target.value);$('#melodyLevelValue').textContent=m.level+'%';updateParameterNodes()});
+}
+
+// V2.9: acordes de ata tres notas por paso, cores por nota e compositor despregable.
+const allowedPitches=[12,11,10,9,8,7,6,5,4,3,2,1,0];
+const isSharp=p=>[1,3,6,8,10].includes(p);
+const safeMelody=xs=>Array.isArray(xs)&&xs.length===16&&xs.every(x=>
+ x===null||(Number.isInteger(x)&&x>=0&&x<=12)||
+ (Array.isArray(x)&&x.length<=3&&new Set(x).size===x.length&&x.every(p=>Number.isInteger(p)&&p>=0&&p<=12)));
+function getSelectedMelody(){const m=get(selectedId);return m?.type==='melody'?m:null}
+let composerOpen=false,composerTargetId=null;
+function getComposerMelody(){
+ const chosen=get(composerTargetId);
+ if(chosen?.type==='melody')return chosen;
+ return getSelectedMelody()||pieces.find(p=>p.type==='melody')||null;
+}
+function buildComposerPicker(){
+ const list=pieces.filter(p=>p.type==='melody');
+ const markup=list.map(m=>`<button type="button" class="piece-composer-tab ${composerOpen&&getComposerMelody()?.id===m.id?'active':''}" data-mid="${m.id}" aria-pressed="${composerOpen&&getComposerMelody()?.id===m.id}"><span class="tab-crayon"></span>${melodyTitle(m)} <span class="tab-kind">${melodyTimbres.find(t=>t[0]===m.timbre)?.[1]||''}</span></button>`).join('');
+ for(const id of ['melodyPicker','composerTabs']){
+  const target=$('#'+id);if(!target)continue;
+  target.innerHTML=markup;
+  target.querySelectorAll('button[data-mid]').forEach(button=>button.addEventListener('click',()=>openComposerFor(button.dataset.mid,false)));
+ }
+}
+function openComposerFor(id,scroll=true){
+ const m=get(id);if(!m||m.type!=='melody')return;
+ composerTargetId=id;composerOpen=true;selectedId=id;
+ draw();updateSelection();
+ if(scroll)$('#composer').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function editMelody(m,options={}){
+ if(!m)return;
+ const was=melodyStepsFor(m);
+ if(options.blank)m.customMelody=Array.from({length:16},()=>[]);
+ else if(options.random){const scale=[0,2,4,5,7,9,11,12];m.customMelody=Array.from({length:16},(_,i)=>Math.random()<(i%4===0?.06:.3)?[]:[scale[Math.floor(Math.random()*scale.length)]]);}
+ else if(melodyIndex(m)!==MY_MELODY||!Array.isArray(m.customMelody))m.customMelody=was;
+ chooseMelody(m,MY_MELODY);
+}
+function composerMessage(msg){$('#composerMessage').textContent=msg}
+function drawComposer(){
+ const m=getComposerMelody(),composer=$('#composer');
+ const visible=!!(m&&composerOpen);
+ composer.hidden=!visible;
+ const toggle=$('#composerToggle');
+ toggle.textContent=visible?'♫ Pechar compositor':'♫ Abrir compositor';
+ toggle.setAttribute('aria-expanded',String(visible));
+ toggle.classList.toggle('active',visible);
+ buildComposerPicker();
+ if(!visible)return;
+ $('#composerHeading').textContent=melodyTitle(m)+' · 16 pasos';
+ const custom=melodyIndex(m)===MY_MELODY;
+ $('#composerPresetName').textContent=melodyNames[melodyIndex(m)];
+ $('#composerCopy').textContent=custom?'✓ Melodía propia':'✎ Modificar frase';
+ $('#composerCopy').disabled=custom;
+ const chords=melodyStepsFor(m),html=[];
+ html.push('<div class="piano-label">NOTA</div>');
+ for(let i=0;i<16;i++)html.push(`<div class="piano-count ${i%4===0?'downbeat':''} ${playing&&uiStep===i?'playing':''}" data-step="${i}">${i+1}</div>`);
+ for(const pitch of allowedPitches){
+  const natural=naturalNoteColor(pitch);
+  const style=natural?`style="--note-color:${natural};--note-ink:${naturalNoteText(pitch)}"`:'';
+  html.push(`<div class="piano-label ${natural?'natural':'sharp'}" ${style}>${melodyNoteName(pitch)}</div>`);
+  for(let i=0;i<16;i++){
+   const on=chords[i].includes(pitch);
+   html.push(`<button type="button" class="piano-cell ${natural?'natural':'sharp'} ${i%4===0?'downbeat':''} ${on?'on':''} ${playing&&uiStep===i?'playing':''}" ${style} data-step="${i}" data-pitch="${pitch}" aria-label="Paso ${i+1}: ${melodyNoteName(pitch)}${on?', marcada':''}" aria-pressed="${on}" title="Paso ${i+1} · ${melodyNoteName(pitch)}"></button>`);
+  }
+ }
+ $('#pianoGrid').innerHTML=html.join('');
+}
+$('#composerToggle').addEventListener('click',()=>{
+ if(composerOpen){composerOpen=false;draw();updateSelection();return;}
+ let m=getSelectedMelody()||getComposerMelody();
+ if(!m){addPiece('melody');m=getSelectedMelody();}
+ if(!m)return;
+ openComposerFor(m.id);
+});
+$('#pianoGrid').addEventListener('click',e=>{
+ const cell=e.target.closest('.piano-cell'),m=getComposerMelody();if(!m||!cell)return;
+ const col=Number(cell.dataset.step),pitch=Number(cell.dataset.pitch);
+ editMelody(m);
+ const chord=m.customMelody[col];
+ if(chord.includes(pitch))m.customMelody[col]=chord.filter(n=>n!==pitch);
+ else if(chord.length>=3){composerMessage('Máximo: 3 notas no paso '+(col+1)+'.');return;}
+ else m.customMelody[col]=[...chord,pitch].sort((a,b)=>a-b);
+ draw();updateSelection();
+ composerMessage(`Paso ${col+1}: ${m.customMelody[col].length?m.customMelody[col].map(melodyNoteName).join(' + '):'silencio'}.`);
+});
+$('#composerCopy').addEventListener('click',()=>{const m=getComposerMelody();if(!m)return;editMelody(m);draw();updateSelection();composerMessage('Frase lista para modificar.')});
+$('#composerClear').addEventListener('click',()=>{const m=getComposerMelody();if(!m)return;editMelody(m,{blank:true});draw();updateSelection();composerMessage('Compositor baleiro.')});
+$('#composerRandom').addEventListener('click',()=>{const m=getComposerMelody();if(!m)return;editMelody(m,{random:true});draw();updateSelection();composerMessage('Melodía sorpresa creada.')});
+$('#composerSave').addEventListener('click',()=>{
+ const m=getComposerMelody();if(!m)return;
+ const data={format:'A-Guia-Musical-reactable-melodia',version:2,steps:melodyStepsFor(m),timbre:m.timbre||'kalimba',octave:m.octave??0,level:m.level??85,bpm:+$('#bpm').value};
+ const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob);
+ const a=document.createElement('a');a.href=url;a.download='a-guia-musical-a-mina-melodia.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ composerMessage('Melodía gardada.');
+});
+$('#composerLoad').addEventListener('click',()=>$('#composerFile').click());
+$('#composerFile').addEventListener('change',async e=>{
+ const m=getComposerMelody(),file=e.target.files?.[0];if(!m||!file)return;
+ try{
+  if(file.size>100000)throw new Error('Arquivo demasiado grande.');
+  const data=JSON.parse(await file.text());
+  if(data.format!=='A-Guia-Musical-reactable-melodia'||![1,2].includes(data.version)||!safeMelody(data.steps))throw new Error('Formato non válido.');
+  m.customMelody=cloneScore(data.steps);chooseMelody(m,MY_MELODY);
+  if(melodyTimbres.some(t=>t[0]===data.timbre))m.timbre=data.timbre;
+  if([-1,0,1].includes(data.octave))m.octave=data.octave;
+  if(Number.isFinite(data.level))m.level=clamp(Math.round(data.level),0,100);
+  if(Number.isFinite(data.bpm)){$('#bpm').value=clamp(Math.round(data.bpm),60,160);$('#bpmText').textContent=$('#bpm').value+' BPM'}
+  draw();updateParameterNodes();updateSelection();composerMessage('Melodía cargada.');
+ }catch(err){composerMessage('Non se puido abrir: '+err.message)}
+ finally{e.target.value=''}
+});
+
+function updateSelection(){
+ const m=get(selectedId),box=$('#selection');
+ if(!m){box.innerHTML='<p>Selecciona unha peza.</p>';drawComposer();return}
+ const conf=config[m.type];
+ box.innerHTML=`<div class="selected-title">${m.type==='drum'?drumLabel(m):conf.label}</div><p>${conf.description}</p><div class="minihead">${conf.unit}</div><div class="value-row"><span id="selectedValue" class="value-big">${param(m)}</span><div class="angle-buttons"><button class="smallbtn" id="minus" aria-label="Xirar á esquerda">−</button><button class="smallbtn" id="plus" aria-label="Xirar á dereita">+</button></div></div><div class="value-row"><button class="smallbtn remove" id="remove">Retirar peza</button></div>`;
+ $('#minus').addEventListener('click',()=>rotate(m.id,-1));$('#plus').addEventListener('click',()=>rotate(m.id,1));
+ $('#remove').addEventListener('click',()=>removePiece(m.id));
+ const soloRow=document.createElement('div');soloRow.className='solo-row';soloRow.innerHTML=`<span class="solo-description">${isFx(m.type)?'Só o son deste efecto.':m.type==='seq'||m.type==='lfo'?'Só o son controlado.':'Só esta peza.'}</span><button type="button" id="selectedSolo" class="solo-editor-btn" aria-pressed="${soloId===m.id}">${soloId===m.id?'✓ SÓ':'SÓ'}</button>`;
+ box.appendChild(soloRow);
+ $('#selectedSolo').addEventListener('click',()=>toggleSolo(m.id));
+ if(m.type==='drum')drawRhythmEditor(m);
+ if(m.type==='melody')drawMelodyEditor(m);
+ drawComposer();
+}
+function rebuildPieces(){pieces.forEach(quantizeRotation);if(!get(composerTargetId))composerTargetId=null;board.querySelectorAll('.piece').forEach(el=>el.remove());pieces.forEach(createPieceElement);draw();updateSelection();updatePalette();syncConnections();updateParameterNodes()}
+function restore(){soloId=null;composerOpen=false;composerTargetId=null;pieces=startSet.map(p=>({...p}));selectedId='osc1';rebuildPieces()}
+function rhythmExample(){soloId=null;composerOpen=false;composerTargetId=null;pieces=rhythmSet.map(p=>({...p}));selectedId='drum1';rebuildPieces();status.textContent='Catro capas conectadas. Activa o son e cambia os ritmos de cada peza.'}
+function melodyExample(){soloId=null;composerTargetId='melody1';pieces=melodySet.map(p=>({...p}));selectedId='melody1';rebuildPieces();status.textContent='Tres melodías e catro ritmos.'}
+function empty(){soloId=null;composerOpen=false;composerTargetId=null;pieces=[];selectedId=null;rebuildPieces();status.textContent='Mesa baleira. Engade un oscilador e achégao á saída central.'}
+function removePiece(id){if(soloId===id)soloId=null;if(composerTargetId===id)composerTargetId=null;pieces=pieces.filter(p=>p.id!==id);if(selectedId===id)selectedId=pieces[0]?.id||null;rebuildPieces()}
+const newPlace=()=>{
+ const spots=[[65,49],[37,36],[62,66],[35,65],[74,40],[51,24],[20,55],[50,75],[32,22],[73,72]];
+ let c=spots.find(([x,y])=>pieces.every(p=>Math.hypot(x-p.x,y-p.y)>15))||spots[0];return {x:c[0],y:c[1]};
+};
+function addPiece(type){if(pieces.filter(p=>p.type===type).length>=config[type].max)return;
+ const count=pieces.filter(p=>p.type==='drum').length;
+ const p={id:type+(++counter),type,...newPlace(),angle:type==='osc'?195:type==='filter'?200:type==='echo'?90:30};
+ if(type==='melody'){Object.assign(p,{timbre:'kalimba',octave:0,level:85,muted:false});const spots=[[35,35],[65,65],[35,65],[65,35],[27,50],[73,50]];const best=spots.find(([x,y])=>pieces.every(q=>Math.hypot(x-q.x,y-q.y)>13));if(best){p.x=best[0];p.y=best[1]}}
+ if(type==='drum'){Object.assign(p,{voice:drumVoices[count%drumVoices.length][0],drumTimbre:0,level:80,muted:false});const spots=[[64,64],[36,64],[64,36],[36,36],[70,50],[50,70],[30,50],[50,30]];const best=spots.find(([x,y])=>pieces.every(q=>Math.hypot(x-q.x,y-q.y)>13));if(best){p.x=best[0];p.y=best[1]}}
+ pieces.push(p);
+ if(type==='drum'&&pieces.every(q=>q.type==='drum')&&pieces.length>=5){
+  // Distribución radial: ata seis capas sen superpoñerse e todas conectadas ao centro.
+  const n=pieces.length;
+  pieces.forEach((d,i)=>{const a=-Math.PI/2+(2*Math.PI*i/n);d.x=50+22*Math.cos(a);d.y=50+22*Math.sin(a)});
+ }
+ selectedId=p.id;rebuildPieces();}
+function updatePalette(){
+ const palette=$('#palette');palette.innerHTML='';
+ for(const type of ['osc','drum','melody','filter','echo','seq','lfo']){
+  const btn=document.createElement('button');btn.className='add';btn.innerHTML=svgIcon(type)+`<span>+ ${config[type].label}</span>`;
+  btn.title='Engadir '+config[type].label;btn.disabled=pieces.filter(p=>p.type===type).length>=config[type].max;
+  btn.addEventListener('click',()=>addPiece(type));palette.appendChild(btn);
+ }
+}
+// Audio: o grafo de conexións do interface é o mesmo que conecta realmente os nodos Web Audio.
+const makeGain=v=>{const g=audioCtx.createGain();g.gain.value=v;return g};
+const freq=m=>noteAt(m)[1];
+const drumMixGain=()=>1.08*(Number($('#drumMix').value)/100);
+function initAudio(){
+ if(audioCtx)return;
+ audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+ const compressor=audioCtx.createDynamicsCompressor();compressor.threshold.value=-24;compressor.knee.value=24;compressor.ratio.value=7;compressor.attack.value=.005;compressor.release.value=.25;
+ // Maior presenza sonora, cun limitador suave despois do volume xeral.
+ const limiter=audioCtx.createDynamicsCompressor();limiter.threshold.value=-6;limiter.knee.value=2;limiter.ratio.value=18;limiter.attack.value=.003;limiter.release.value=.17;
+ master=makeGain((+$('#vol').value/100)*.68);
+ compressor.connect(master);master.connect(limiter);window.AGMRecorder.connect(limiter,audioCtx);
+ if(typeof MediaRecorder!=='undefined'){recDestination=audioCtx.createMediaStreamDestination();limiter.connect(recDestination)}
+ master._input=compressor;
+}
+const atTarget=(param,value,seconds=.06)=>{if(!audioCtx)return;const now=audioCtx.currentTime;param.cancelScheduledValues(now);param.setTargetAtTime(value,now,seconds)};
+function stopRig(r){if(!r)return;
+ const t=audioCtx.currentTime;
+ try{r.out.gain.cancelScheduledValues(t);r.out.gain.setTargetAtTime(0,t,.02)}catch{}
+ setTimeout(()=>{
+  r.oscs?.forEach(o=>{try{o.stop()}catch{};try{o.disconnect()}catch{}});
+  r.lfos?.forEach(o=>{try{o.stop()}catch{};try{o.disconnect()}catch{}});
+  r.nodes?.forEach(n=>{try{n.disconnect()}catch{}});
+ },140);
+}
+function buildRig(){
+ if(!audioCtx||!playing)return;
+ const old=rig;
+ const rout=calculateRouting();
+ const now=audioCtx.currentTime;
+ const r={nodes:[],oscs:[],lfos:[],inputs:new Map(),outputs:new Map(),oscVoices:new Map(),oscGains:new Map(),drumInputs:new Map(),melodyInputs:new Map(),filters:new Map(),echoes:new Map(),lfogains:new Map(),seqTargets:new Map(),routing:rout,signature:''};
+ const track=n=>{r.nodes.push(n);return n};
+ r.out=track(makeGain(0));r.out.connect(master._input);
+ for(const m of pieces){
+  if(m.type==='osc'){
+   const o=audioCtx.createOscillator();o.type=m.id.endsWith('2')?'sawtooth':'triangle';o.frequency.value=freq(m);
+   const g=track(makeGain(m.id.endsWith('2') ? .044 : .072));o.connect(g);o.start();r.oscs.push(o);
+   r.oscVoices.set(m.id,o);r.oscGains.set(m.id,g);r.outputs.set(m.id,g);
+  }else if(m.type==='drum'){
+   const out=track(makeGain(m.muted?0:drumMixGain()*(m.level??80)/100));r.outputs.set(m.id,out);r.drumInputs.set(m.id,out);
+  }else if(m.type==='melody'){
+   const out=track(makeGain(m.muted?0:.8*(m.level??85)/100));r.outputs.set(m.id,out);r.melodyInputs.set(m.id,out);
+  }else if(m.type==='filter'){
+   const input=track(makeGain(1)),filt=track(audioCtx.createBiquadFilter()),out=track(makeGain(1));
+   filt.type='lowpass';input.connect(filt);filt.connect(out);r.inputs.set(m.id,input);r.outputs.set(m.id,out);r.filters.set(m.id,filt);
+  }else if(m.type==='echo'){
+   const input=track(makeGain(1)),dry=track(makeGain(1)),delay=track(audioCtx.createDelay(1.5)),wet=track(makeGain(.25)),feed=track(makeGain(.22)),out=track(makeGain(1));
+   input.connect(dry);dry.connect(out);input.connect(delay);delay.connect(wet);wet.connect(out);delay.connect(feed);feed.connect(delay);
+   r.inputs.set(m.id,input);r.outputs.set(m.id,out);r.echoes.set(m.id,{delay,wet,feed});
+  }
+ }
+ for(const e of rout.audio){
+  const source=r.outputs.get(e.from),target=e.to==='out'?r.out:r.inputs.get(e.to);
+  if(source&&target)source.connect(target);
+ }
+ for(const e of rout.control){
+  const from=get(e.from),target=get(e.to);
+  if(from?.type==='seq'&&target?.type==='osc')r.seqTargets.set(e.to,from.id);
+  if(from?.type==='lfo'&&target){
+   const lfo=audioCtx.createOscillator();lfo.type='sine';const g=track(makeGain(0));lfo.connect(g);
+   const paramNode=target.type==='filter'?r.filters.get(target.id)?.frequency:r.oscVoices.get(target.id)?.frequency;
+   if(paramNode){g.connect(paramNode);lfo.start();r.lfos.push(lfo);r.lfogains.set(from.id,{osc:lfo,gain:g,target:target.type});}
+  }
+ }
+ r.out.gain.setValueAtTime(0,now);r.out.gain.setTargetAtTime(1,now,.025);
+ rig=r;updateParameterNodes();
+ stopRig(old);
+}
+function updateParameterNodes(){
+ if(!audioCtx||!rig)return;
+ const r=rig,solo=soloGenerators();
+ for(const [id,g] of r.oscGains){atTarget(g.gain,solo&&!solo.has(id)?0:(id.endsWith('2')?.044:.072),.025)}
+ for(const m of pieces){
+  if(m.type==='osc' && r.oscVoices.has(m.id)&&!r.seqTargets.has(m.id)){atTarget(r.oscVoices.get(m.id).frequency,freq(m),.015)}
+  if(m.type==='drum'&&r.drumInputs.has(m.id)){atTarget(r.drumInputs.get(m.id).gain,m.muted||(solo&&!solo.has(m.id))?0:drumMixGain()*(m.level??80)/100,.03)}
+  if(m.type==='melody'&&r.melodyInputs.has(m.id)){atTarget(r.melodyInputs.get(m.id).gain,m.muted||(solo&&!solo.has(m.id))?0:.8*(m.level??85)/100,.03)}
+  if(m.type==='filter'&&r.filters.has(m.id)){atTarget(r.filters.get(m.id).frequency,230*Math.pow(25,m.angle/359),.04)}
+  if(m.type==='echo'&&r.echoes.has(m.id)){
+   const d=r.echoes.get(m.id),v=m.angle/359;atTarget(d.delay.delayTime,.12+.44*v,.05);atTarget(d.wet.gain,.14+.24*v,.05);atTarget(d.feed.gain,.18+.35*v,.05);
+  }
+  if(m.type==='lfo'&&r.lfogains.has(m.id)){
+   const l=r.lfogains.get(m.id),v=m.angle/359;atTarget(l.osc.frequency,.5+6.5*v,.05);atTarget(l.gain.gain,l.target==='filter'?120+650*v:2+19*v,.05);
+  }
+ }
+}
+let lastSignature='';
+function syncConnections(){
+ routing=calculateRouting();
+ const signature=[...routing.audio.map(e=>e.from+'>'+e.to).sort(),...routing.control.map(e=>e.from+'~'+e.to).sort(),...pieces.filter(p=>p.type==='osc'||p.type==='drum'||p.type==='melody'||isFx(p.type)).map(p=>p.id+':'+p.type).sort()].join('|');
+ if(signature!==lastSignature){lastSignature=signature;if(playing)buildRig()}
+}
+function kick(t,out,variant=0){
+ const o=audioCtx.createOscillator(),g=audioCtx.createGain();
+ const start=[155,180,240][variant],end=[48,68,42][variant],pitchDur=[.15,.07,.25][variant],dur=[.20,.10,.31][variant];
+ o.type=variant===2?'triangle':'sine';o.frequency.setValueAtTime(start,t);o.frequency.exponentialRampToValueAtTime(end,t+pitchDur);
+ g.gain.setValueAtTime([.55,.52,.47][variant],t);g.gain.exponentialRampToValueAtTime(.001,t+dur);
+ o.connect(g);g.connect(out);o.start(t);o.stop(t+dur+.01);o.onended=()=>{o.disconnect();g.disconnect()};
+}
+let noiseBuf=null;
+function noise(){if(noiseBuf)return noiseBuf;const n=Math.round(audioCtx.sampleRate*.32),b=audioCtx.createBuffer(1,n,audioCtx.sampleRate),data=b.getChannelData(0);
+ for(let i=0;i<n;i++)data[i]=(Math.random()*2-1);noiseBuf=b;return b}
+function snare(t,out,hat=false,variant=0){
+ const src=audioCtx.createBufferSource(),filt=audioCtx.createBiquadFilter(),g=audioCtx.createGain();src.buffer=noise();
+ filt.type=hat&&variant===2?'bandpass':'highpass';filt.frequency.value=hat?[5400,7300,9000][variant]:[1400,2900,1100][variant];
+ const dur=hat?[.055,.22,.09][variant]:[.12,.085,.24][variant];
+ g.gain.setValueAtTime(hat?[.15,.13,.19][variant]:[.26,.23,.28][variant],t);
+ g.gain.exponentialRampToValueAtTime(.001,t+dur);src.connect(filt);filt.connect(g);g.connect(out);
+ src.start(t);src.stop(t+dur+.01);src.onended=()=>{src.disconnect();filt.disconnect();g.disconnect()};
+ if(!hat&&variant===2){const o=audioCtx.createOscillator(),v=audioCtx.createGain();o.type='triangle';o.frequency.setValueAtTime(210,t);o.frequency.exponentialRampToValueAtTime(75,t+.12);v.gain.setValueAtTime(.18,t);v.gain.exponentialRampToValueAtTime(.001,t+.13);o.connect(v);v.connect(out);o.start(t);o.stop(t+.14);o.onended=()=>{o.disconnect();v.disconnect()}}
+}
+function clap(t,out,variant=0){
+ const hits=[2,4,2][variant],gap=[.012,.017,.028][variant],filters=[1550,1250,1900],duration=[.075,.13,.055][variant];
+ for(let i=0;i<hits;i++){
+  const when=t+i*gap,src=audioCtx.createBufferSource(),f=audioCtx.createBiquadFilter(),g=audioCtx.createGain();
+  src.buffer=noise();f.type='bandpass';f.frequency.value=filters[variant];f.Q.value=.7;
+  g.gain.setValueAtTime(.001,when);g.gain.linearRampToValueAtTime([.32,.26,.19][variant]/(1+i*.5),when+.002);
+  g.gain.exponentialRampToValueAtTime(.001,when+duration);
+  src.connect(f);f.connect(g);g.connect(out);src.start(when);src.stop(when+duration+.01);
+  src.onended=()=>{src.disconnect();f.disconnect();g.disconnect()};
+ }
+}
+function shaker(t,out,variant=0){
+ const src=audioCtx.createBufferSource(),f=audioCtx.createBiquadFilter(),g=audioCtx.createGain();
+ src.buffer=noise();f.type=variant===2?'bandpass':'highpass';f.frequency.value=[4200,1900,6800][variant];f.Q.value=variant===2?3:.7;
+ const dur=[.047,.085,.068][variant];g.gain.setValueAtTime([.16,.24,.22][variant],t);g.gain.exponentialRampToValueAtTime(.001,t+dur);
+ src.connect(f);f.connect(g);g.connect(out);src.start(t);src.stop(t+dur+.01);
+ src.onended=()=>{src.disconnect();f.disconnect();g.disconnect()};
+}
+function tom(t,out,variant=0){
+ const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=variant===2?'triangle':'sine';
+ o.frequency.setValueAtTime([185,295,390][variant],t);o.frequency.exponentialRampToValueAtTime([65,142,102][variant],t+[.22,.17,.27][variant]);
+ const dur=[.30,.22,.39][variant];g.gain.setValueAtTime([.36,.33,.31][variant],t);g.gain.exponentialRampToValueAtTime(.001,t+dur);
+ o.connect(g);g.connect(out);o.start(t);o.stop(t+dur+.01);o.onended=()=>{o.disconnect();g.disconnect()};
+}
+function triggerDrum(voice,t,out,variant=0){
+ switch(voice){case 'bombo':kick(t,out,variant);break;case 'caixa':snare(t,out,false,variant);break;case 'pratos':snare(t,out,true,variant);break;case 'palmas':clap(t,out,variant);break;case 'chocalho':shaker(t,out,variant);break;case 'tom':tom(t,out,variant);break;}
+}
+
+// Sons melódicos por síntese. Diferentes envolventes e harmónicos para diferenciar os timbres.
+function triggerMelody(timbre,f,t,out,chordLevel=1){
+ const layers={
+  xilo:{parts:[['sine',1,1],['sine',2.98,.22]],attack:.003,decay:.33,amp:.16},
+  kalimba:{parts:[['sine',1,1],['sine',2.01,.19],['sine',4.07,.06]],attack:.002,decay:.58,amp:.16},
+  frauta:{parts:[['sine',1,1],['triangle',2,.10]],attack:.065,decay:.38,amp:.082},
+  campas:{parts:[['sine',1,1],['sine',2.03,.42],['sine',3.93,.18]],attack:.004,decay:1.12,amp:.125},
+  corda:{parts:[['triangle',1,1],['sine',2,.24]],attack:.004,decay:.52,amp:.135},
+  sinte:{parts:[['sawtooth',1,1],['sine',.5,.16]],attack:.015,decay:.48,amp:.165}
+ };
+ const spec=layers[timbre]||layers.kalimba;
+ const env=audioCtx.createGain();const peak=spec.amp*chordLevel;
+ env.gain.setValueAtTime(.0001,t);
+ env.gain.linearRampToValueAtTime(peak,t+spec.attack);
+ if(timbre==='frauta'){
+  env.gain.setValueAtTime(peak,t+.19);
+  env.gain.exponentialRampToValueAtTime(.0001,t+spec.decay+.14);
+ }else env.gain.exponentialRampToValueAtTime(.0001,t+spec.decay);
+ const filter=audioCtx.createBiquadFilter();filter.type='lowpass';filter.frequency.value=timbre==='sinte'?2100:8500;
+ filter.connect(env);env.connect(out);
+ const dur=spec.decay+(timbre==='frauta'?.17:.04);
+ const voices=[];
+ for(const [wave,mult,level] of spec.parts){
+  const osc=audioCtx.createOscillator(),g=audioCtx.createGain();
+  osc.type=wave;osc.frequency.setValueAtTime(Math.min(10000,f*mult),t);g.gain.value=level;
+  osc.connect(g);g.connect(filter);osc.start(t);osc.stop(t+dur);voices.push({osc,g});
+ }
+ let remaining=voices.length;
+ for(const v of voices)v.osc.onended=()=>{
+  v.osc.disconnect();v.g.disconnect();
+  if(--remaining===0){filter.disconnect();env.disconnect()}
+ };
+}
+
+function scheduler(){
+ if(!playing||!audioCtx||!rig)return;
+ let loops=0;
+ while(nextTick<audioCtx.currentTime+.10 && loops++<12){
+  const r=rig;
+  for(const [oscId,seqId] of r.seqTargets){
+   const voice=r.oscVoices.get(oscId),osc=get(oscId),seq=get(seqId);
+   if(!voice||!osc||!seq)continue;
+   const which=clamp(Math.floor(seq.angle/359*4),0,3),interval=seqPatterns[which][Math.floor(step/2)%8];
+   const f=freq(osc)*Math.pow(2,interval/12);
+   voice.frequency.setValueAtTime(Math.max(60,Math.min(1200,f)),nextTick);
+  }
+  for(const m of pieces.filter(p=>p.type==='melody'&&r.routing.audible.has(p.id))){
+   if(m.muted)continue;const out=r.melodyInputs.get(m.id);if(!out)continue;
+   const chord=melodyStepsFor(m)[step];if(!chord.length)continue;
+   const chordLevel=1/Math.sqrt(chord.length);
+   for(const interval of chord){
+    const f=261.625565*Math.pow(2,(interval+12*(m.octave??0))/12);
+    triggerMelody(m.timbre||'kalimba',f,nextTick,out,chordLevel);
+   }
+  }
+  for(const m of pieces.filter(p=>p.type==='drum'&&r.routing.audible.has(p.id))){
+   const out=r.drumInputs.get(m.id);if(!out)continue;
+   if(!m.muted&&stepsFor(m)[step])triggerDrum(m.voice||'bombo',nextTick,out,m.drumTimbre??0);
+  }
+  paintStep(step);
+  step=(step+1)%16;nextTick+=15/(+$('#bpm').value);
+ }
+ if(loops>=12)nextTick=audioCtx.currentTime+.025;
+}
+async function power(){
+ try{initAudio();await audioCtx.resume()}catch(e){status.textContent='Non se puido activar o audio neste navegador.';return}
+ if(!playing){playing=true;step=0;nextTick=audioCtx.currentTime+.03;buildRig();if(!tickTimer)tickTimer=setInterval(scheduler,25);$('#power').textContent='■ Silenciar';$('#power').classList.add('active');draw()}
+ else{stop();}
+}
+function stop(){if(!playing)return;playing=false;if(tickTimer){clearInterval(tickTimer);tickTimer=null}stopRig(rig);rig=null;$('#power').textContent='▶ Activar son';$('#power').classList.remove('active');paintStep(-1);status.textContent='Son silenciado. Podes seguir movendo as pezas.'}
+async function toggleRecord(){
+ if(recorder?.state==='recording'){recorder.stop();return}
+ try{initAudio();await audioCtx.resume()}catch(e){status.textContent='Non se pode usar o audio neste navegador.';return}
+ if(!recDestination||typeof MediaRecorder==='undefined'){status.textContent='Este navegador non admite a gravación.';return}
+ if(!playing)await power();
+ try{
+  const formats=['audio/webm;codecs=opus','audio/webm','audio/mp4'];const mime=formats.find(t=>MediaRecorder.isTypeSupported(t))||'';
+  const parts=[];recorder=new MediaRecorder(recDestination.stream,mime?{mimeType:mime}:undefined);
+  recorder.ondataavailable=e=>{if(e.data?.size)parts.push(e.data)};
+  recorder.onstop=()=>{
+   if(recordURL)URL.revokeObjectURL(recordURL);
+   recordBlob=new Blob(parts,{type:recorder.mimeType||mime||'audio/webm'});recordURL=URL.createObjectURL(recordBlob);
+   const play=$('#playback');play.src=recordURL;play.hidden=false;
+   const save=$('#save');save.hidden=false;save.href=recordURL;save.download='mesa-sonora-a-guia-musical.'+(recordBlob.type.includes('mp4')?'m4a':'webm');
+   $('#record').textContent='● Gravar';$('#record').classList.remove('active');status.textContent='Gravación lista para escoitar ou gardar.';
+  };
+  recorder.start();$('#record').textContent='■ Rematar';$('#record').classList.add('active');status.textContent='Gravando a túa creación…';
+ }catch(e){status.textContent='Non se puido comezar a gravación.'}
+}
+$('#power').addEventListener('click',power);
+$('#restore').addEventListener('click',()=>{restore();status.textContent='Exemplo sonoro recuperado. Xa podes experimentar.'});
+$('#rhythmDemo').addEventListener('click',rhythmExample);
+$('#melodyDemo').addEventListener('click',melodyExample);
+$('#clear').addEventListener('click',empty);
+$('#record').addEventListener('click',toggleRecord);
+$('#vol').addEventListener('input',e=>{$('#volText').textContent=e.target.value+' %';if(master)atTarget(master.gain,+e.target.value/100*.68,.03)});
+$('#drumMix').addEventListener('input',e=>{$('#drumMixText').textContent=e.target.value+' %';updateParameterNodes()});
+$('#bpm').addEventListener('input',e=>{$('#bpmText').textContent=e.target.value+' BPM'});
+window.addEventListener('blur',()=>{pointerState=null;board.querySelectorAll('.dragging').forEach(el=>el.classList.remove('dragging'))});
+melodyExample();
+})();
+</script>
+<script id="agm-touch-protection-script-v1">
+(function(){
+  'use strict';
+  if(window.__agmTouchProtectionV1) return;
+  window.__agmTouchProtectionV1=true;
+  function editable(el){return !!(el && el.closest && el.closest('textarea, input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=button]):not([type=submit]), [contenteditable]:not([contenteditable=false])'));}
+  function block(e){if(!editable(e.target)) e.preventDefault();}
+  for(const type of ['contextmenu','selectstart','dragstart']) document.addEventListener(type,block,{capture:true,passive:false});
+})();
+</script>
+</body>
+</html>

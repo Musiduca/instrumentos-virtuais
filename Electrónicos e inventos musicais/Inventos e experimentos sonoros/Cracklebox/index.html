@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="gl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ffffff"><title>Cracklebox V3 revisada · A Guía Musical</title>
+<style>
+:root{--ink:#35543e;--sage:#def0da;--gold:#dda740;--gold2:#f6cb68}*{box-sizing:border-box}html,body{margin:0;background:#fff;color:var(--ink);font:16px/1.45 'Trebuchet MS',Arial,sans-serif}button,input{font:inherit}button{cursor:pointer}main{max-width:1070px;margin:auto;padding:16px 13px 30px}.head{display:flex;align-items:center;justify-content:center;gap:16px;margin-bottom:12px}.head svg{width:93px;flex-shrink:0}.head h1{font-size:clamp(28px,4vw,39px);line-height:1.13;color:#4e8159;margin:0}.head p{font-size:14px;color:#667969;margin:5px 0 0}.scene{position:relative;isolation:isolate;background:#fff;border:3px solid #d5e8d2;border-radius:26px;padding:17px 18px 22px;overflow:hidden}.doodles{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1;opacity:.72}.device{max-width:800px;margin:6px auto 16px;filter:drop-shadow(8px 9px 0 #cebda37d);transform:rotate(-.6deg)}.pcb{position:relative;background:#fffdf1;border:10px solid #d09b66;outline:5px solid #f4d7b3;outline-offset:-15px;border-radius:25px;padding:14px 18px 20px;box-shadow:inset 0 0 0 2px #ad7652;overflow:hidden}.pcb:before,.pcb:after{content:'';position:absolute;top:11px;width:9px;height:9px;border-radius:50%;background:#a08b77;border:2px solid #e8d5b9}.pcb:before{left:12px}.pcb:after{right:12px}.scribbles{pointer-events:none;position:absolute;inset:0;width:100%;height:100%;opacity:.48}.parts{position:relative;display:flex;gap:9px;justify-content:center;align-items:end;flex-wrap:wrap;padding:6px 6px 14px;min-height:75px;border-bottom:3px dashed #d5b681}.part{width:30px;height:15px;position:relative;border:3px solid #7d7562;border-radius:9px;background:repeating-linear-gradient(90deg,#f3db7b 0 5px,#93bce2 5px 9px,#e6a46a 9px 13px);transform:rotate(var(--r,0deg))}.part:before,.part:after{content:'';position:absolute;top:5px;width:10px;height:2px;background:#a0a092}.part:before{left:-12px}.part:after{right:-12px}.part.tall{height:27px;width:14px;border-color:#538eb0;background:#89cde9;border-radius:4px}.part.black{width:19px;height:23px;border-color:#67685e;background:#555b51;border-radius:5px}.part.yellow{background:#f1d668;border-color:#d39d51;width:20px;height:24px}.led{width:13px;height:13px;border-radius:50%;background:#bec4aa;border:2px solid #798b78;box-shadow:0 2px 0 #b5a48e}.led.on{background:#76e489;box-shadow:0 0 9px #67d980}.name{font-size:clamp(13px,3vw,19px);font-weight:900;color:#a46d38;text-align:center;letter-spacing:1px;margin:12px auto 5px;position:relative}.pad-grid{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 12px;padding:8px 4px;touch-action:none}.pad{position:relative;min-width:0;min-height:132px;height:clamp(132px,19vw,194px);display:flex;align-items:center;justify-content:center;border:4px solid #c9933d;border-radius:32% 21% 28% 22% / 22% 30% 18% 28%;background:repeating-linear-gradient(114deg,#e5b657 0 4px,#f5d686 4px 8px,#d99d37 9px 12px,#f1c96f 13px 17px);box-shadow:inset 0 0 0 3px #f8e6ab,3px 4px 0 #b9a37f66;touch-action:none;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;outline-offset:3px;overflow:hidden;cursor:crosshair}.pad:nth-child(2){border-radius:20% 28% 21% 26% / 30% 20% 25% 19%;transform:rotate(1deg)}.pad:nth-child(3){border-radius:25% 31% 21% 28% / 18% 28% 26% 20%;transform:rotate(-1.3deg)}.pad:nth-child(4){border-radius:19% 23% 30% 25% / 27% 20% 30% 18%;transform:rotate(.7deg)}.pad:nth-child(5){border-radius:31% 20% 27% 24% / 21% 27% 17% 28%;transform:rotate(-1.2deg)}.pad:nth-child(6){border-radius:24% 26% 20% 28% / 21% 18% 31% 24%;transform:rotate(1.3deg)}.pad:before{content:'';position:absolute;inset:8px;border:3px dashed #fff4b8aa;border-radius:inherit}.pad:after{content:'';position:absolute;inset:0;opacity:.2;background:repeating-linear-gradient(-30deg,transparent 0 11px,#a77429 12px 14px,transparent 15px 25px);pointer-events:none}.pad .n{position:relative;z-index:2;color:#8f672d;background:#fff5cbaf;border:2px solid #fff3ba;border-radius:50%;width:35px;height:35px;display:grid;place-items:center;font-size:17px;font-weight:900;pointer-events:none}.pad .dot{position:absolute;left:var(--x,50%);top:var(--y,50%);width:29px;height:29px;background:#f9fff4dd;border:4px solid #70a874;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 5px #fce6a47d;z-index:3;display:none;pointer-events:none}.pad.on{border-color:#6aab7a;box-shadow:0 0 0 4px #aee4ad,0 0 16px #f2d578,inset 0 0 0 3px #fff3c2}.pad.on .dot{display:block}.note{text-align:center;color:#71816d;font-size:12px;margin:7px auto 0}.statusrow{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:9px;margin:8px auto}.status{border:2px solid #d3e6cf;border-radius:13px;background:#fffdf5;padding:7px 12px;font-size:13px;font-weight:800}#scope{width:100%;height:70px;max-width:650px;display:block;margin:10px auto 0;border-radius:12px;border:2px solid #d9e7d4;background:#fafdf7}.controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;align-items:stretch;margin-top:12px}.ctrl{border:2px solid #d0e4cb;border-radius:13px;min-width:167px;max-width:230px;flex:1;background:#fff;padding:7px 11px}.ctrl label{font-size:12px;font-weight:900;display:flex;justify-content:space-between}.ctrl input{width:100%;accent-color:#7bb782}.btn{border:2px solid #a6cba3;background:#e8f4e0;color:#3a6742;border-radius:13px;padding:10px 13px;min-height:45px;font-weight:900}.btn:hover{background:#d9eed0}.btn.rec{background:#ffe5e9;border-color:#e6b2ba}.btn.rec.on{background:#ffb1bd}.btn:disabled{opacity:.5;cursor:not-allowed}details{max-width:820px;margin:15px auto 0;padding:10px 12px;border-radius:13px;background:#fff;border:2px dashed #cee1c8}summary{cursor:pointer;font-weight:900}details p{font-size:14px;margin:8px 0 2px}.footer{text-align:center;font-size:12px;color:#748174;margin-top:12px}@media(max-width:600px){main{padding:10px 7px}.scene{padding:10px 6px}.head svg{width:65px}.pcb{border-width:7px;padding:9px 7px 12px}.parts{gap:7px;min-height:55px;padding:6px 4px 9px}.part{width:19px}.part.tall{width:10px;height:21px}.part.black{width:12px;height:17px}.pad-grid{gap:8px 6px;padding:7px 2px}.pad{min-height:96px;height:clamp(96px,24vw,140px);border-width:3px}.pad .n{width:26px;height:26px;font-size:13px}.pad .dot{width:23px;height:23px;border-width:3px}.device{filter:drop-shadow(4px 5px 0 #cebda37d)}}
+
+/* Referencia visual: xilófono de A Guía Musical, ceras de cores e fondo branco */
+body{background:#fff;font-family:"Trebuchet MS",Arial,sans-serif}
+main{max-width:1090px;padding-top:20px}
+.head{justify-content:flex-start;max-width:1010px;margin:0 auto 15px;gap:14px}
+.head h1{font-size:clamp(27px,3.8vw,36px);color:#32654b;letter-spacing:-.02em}
+.head p{max-width:780px;font-size:15px;color:#526b5c}
+.head svg{width:102px}
+.scene{border:2px solid #d5e6d3;border-radius:20px;background:#fff;padding:22px 26px 26px;box-shadow:4px 5px 0 #e7f2e4}
+.doodles{opacity:.55}
+.device{max-width:790px;transform:rotate(-.4deg);filter:drop-shadow(4px 6px 0 #d9e8d4a0);margin:14px auto 18px}
+.pcb{border:9px solid #bb845a;outline:0;border-radius:19px;background:repeating-linear-gradient(169deg,#dff0dc 0 16px,#e6f4df 17px 27px,#dbefdc 28px 42px);box-shadow:inset 0 0 0 5px #f4e3bf,0 0 0 2px #d2e7d0;padding:16px 21px 21px}
+.pcb:before,.pcb:after{background:#f8e6bf;border-color:#956e50}
+.parts{border-bottom:3px dashed #b3d2b0;min-height:71px}
+.part{box-shadow:2px 2px 0 #999b8060;outline:1px dashed #ffffffbb;outline-offset:-5px}
+.part.tall{border-color:#5c99ae}.part.black{background:#67746d;border-color:#506057}
+.name{color:#7d7651;letter-spacing:.025em;margin:12px auto 9px}
+.pad-grid{gap:13px 15px;padding:8px 8px}
+.pad{background:repeating-linear-gradient(151deg,#f9df84 0 4px,#efc56d 5px 10px,#e9ba5a 11px 13px,#f6d88c 14px 19px);border:4px solid #c18b45;box-shadow:inset 0 0 0 3px #fbeab8,3px 4px 0 #9c8b6b66;cursor:crosshair}
+.pad:before{border:3px solid #ffe6a9b5;inset:8px;transform:rotate(-2deg)}
+.pad:after{background:repeating-linear-gradient(29deg,transparent 0 6px,#b8793b 7px 8px,transparent 9px 18px);opacity:.19}
+.pad.on{border-color:#75a97e;box-shadow:0 0 0 4px #bde8b5,0 0 11px #f2d578,inset 0 0 0 3px #fff3c2}
+.pad .n{color:#705c39;background:#fff7d5d9;border:2px dashed #e1b876}
+.pad .dot{background:#f9fff1dd;border:4px solid #77aa79;box-shadow:0 0 0 4px #ffef9e94}
+.note{font-size:13px;color:#58745d;margin-top:8px}
+.status{background:#fffef9;border:2px solid #d2e7ce}
+.ctrl{background:#fff;border:2px solid #d2e5ce}
+.btn{background:#e8f4e5;border:2px solid #b2d3ac;color:#386b4a;font-size:14px;box-shadow:2px 2px 0 #dbe9d7}
+.btn:hover{background:#d9eed5}
+@media(max-width:600px){.head{gap:8px}.head svg{width:70px}.scene{padding:10px 8px}.pcb{padding:9px 8px 12px;border-width:7px}.pad-grid{gap:8px 7px;padding:5px 2px}.pad{height:clamp(98px,25vw,145px)}.name{font-size:13px}}
+</style><style id="agm-touch-protection-v1">
+/* A Guía Musical: protección fronte á pulsación prolongada. */
+body, body * {-webkit-touch-callout:none; -webkit-user-select:none; user-select:none;}
+body input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=button]):not([type=submit]), body textarea, body [contenteditable]:not([contenteditable=false]), body [contenteditable]:not([contenteditable=false]) * {-webkit-user-select:text; user-select:text; -webkit-touch-callout:default;}
+body img, body svg {-webkit-user-drag:none;}
+</style>
+</head><body><main><header class="head">
+<svg viewBox="0 0 120 112" role="img" aria-label="Cracklebox debuxado con ceras de cores, inspirado no instrumento real"><g stroke-linecap="round" stroke-linejoin="round">
+<path d="M11 25Q9 18 18 17L103 10Q111 10 112 18L117 89Q118 98 110 101L24 106Q14 108 12 99Z" fill="#d9b786" stroke="#a8794b" stroke-width="6"/>
+<path d="M19 26L102 18L108 92L23 98Z" fill="#e8f4dd" stroke="#90ac82" stroke-width="3"/>
+<g stroke="#bb8737" stroke-width="3" fill="#f1c866"><path d="M27 47Q23 40 31 37L43 36Q48 38 47 44L45 62Q43 69 36 68L29 66Z"/><path d="M53 39Q54 34 61 34L70 33Q76 36 75 42L73 63Q70 68 64 67L55 65Z"/><path d="M81 36Q85 31 93 33L99 38L99 61Q97 66 91 65L82 63Z"/><path d="M27 77Q27 70 34 70L42 71L45 91L29 92Z"/><path d="M54 74Q57 69 65 70L71 72L74 90L56 91Z"/><path d="M82 72Q84 68 92 69L99 72L100 88L84 90Z"/></g>
+<path d="M25 29L96 23" stroke="#eccd8e" stroke-width="4" stroke-dasharray="5 5"/>
+<g stroke="#6e8e91" stroke-width="3" fill="#81c3d6"><rect x="34" y="21" width="10" height="8" rx="2"/><rect x="64" y="19" width="10" height="9" rx="2"/></g>
+<path d="M2 14L12 19M89 4L91 12M113 6L109 12" stroke="#f1b6c4" stroke-width="5"/>
+</g></svg>
+<div><h1>Cracklebox virtual</h1><p>Desliza os dedos polos contactos e descubre como cambia o son</p></div></header>
+<section class="scene">
+<svg class="doodles" viewBox="0 0 1100 900" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke-linecap="round"><path d="M22 100Q105 25 195 112T350 92" stroke="#f3a9ba" stroke-width="16"/><path d="M805 92Q888 13 976 97T1090 84" stroke="#8ed2e8" stroke-width="16"/><path d="M20 340Q100 265 195 350" stroke="#93cf89" stroke-width="19"/><path d="M888 338Q965 260 1080 342" stroke="#e9ce64" stroke-width="15"/><path d="M30 720Q104 635 188 729" stroke="#bcace2" stroke-width="18"/><path d="M810 702Q900 624 1050 712" stroke="#f1a5b4" stroke-width="17"/></g></svg>
+<div class="device"><div class="pcb"><svg class="scribbles" viewBox="0 0 780 580" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-width="9"><path d="M26 38Q120 9 207 47" stroke="#f4c968"/><path d="M515 30Q608 8 752 43" stroke="#9fd8b6"/><path d="M18 530Q130 487 224 540" stroke="#8fd1ea"/><path d="M496 549Q625 492 760 541" stroke="#efaec0"/></g></svg>
+<div class="parts" aria-hidden="true"><span class="part tall"></span><span class="part" style="--r:-6deg"></span><span class="part black"></span><span class="part"></span><span class="part yellow"></span><span class="part" style="--r:6deg"></span><span class="part black"></span><span class="part"></span><span class="part tall"></span><span class="part yellow"></span><span class="part"></span><span id="led" class="led"></span></div>
+<div class="name">CRACKLEBOX · A GUÍA MUSICAL</div>
+<div class="pad-grid" id="padGrid"><button class="pad" data-i="0" aria-label="Contacto 1" aria-pressed="false"><span class="n">1</span><span class="dot"></span></button><button class="pad" data-i="1" aria-label="Contacto 2" aria-pressed="false"><span class="n">2</span><span class="dot"></span></button><button class="pad" data-i="2" aria-label="Contacto 3" aria-pressed="false"><span class="n">3</span><span class="dot"></span></button><button class="pad" data-i="3" aria-label="Contacto 4" aria-pressed="false"><span class="n">4</span><span class="dot"></span></button><button class="pad" data-i="4" aria-label="Contacto 5" aria-pressed="false"><span class="n">5</span><span class="dot"></span></button><button class="pad" data-i="5" aria-label="Contacto 6" aria-pressed="false"><span class="n">6</span><span class="dot"></span></button></div>
+<div class="note">Mantén dous contactos e desliza os dedos: cada zona inflúe de maneira diferente no son</div>
+</div></div>
+<div class="statusrow"><div class="status" id="status">Toca dous contactos para crear son</div><div class="status" id="count">0 contactos</div></div>
+<canvas id="scope" width="900" height="120" aria-label="Onda sonora"></canvas>
+<div class="controls"><div class="ctrl"><label for="volume">Volume <output id="volumeOut">45 %</output></label><input id="volume" type="range" min="0" max="100" value="45"></div><div class="ctrl"><label for="unstable">Inestabilidade <output id="unstableOut">60 %</output></label><input id="unstable" type="range" min="0" max="100" value="60"></div><button class="btn" id="surprise">Combinar contactos</button><button class="btn" id="stop">Parar todo</button><button class="btn rec" id="record" disabled>Gravar</button><button class="btn" id="listen" disabled>Escoitar</button><button class="btn" id="save" disabled>Gardar audio</button></div>
+<details><summary>Como tocar</summary><p><strong>Pantalla táctil:</strong> apoia dous ou máis dedos en zonas douradas diferentes e deslizaos sen levantalos. A posición horizontal e vertical modifica o son continuamente. Cando soltas os dedos, o circuíto ábrese e cala.</p><p><strong>Ordenador con rato:</strong> fai clic nunha zona para deixala conectada. Despois mantén premido e desliza o rato sobre outra zona: o son cambia segundo a posición. Podes deixar varias zonas conectadas facendo clic. Preme outra vez para desconectalas. As teclas <strong>1–6</strong> tamén activan ou desactivan contactos.</p><p>O instrumento real responde á resistencia da pel e ás conexións entre varias partes dun mesmo circuíto. Aquí simulamos ese comportamento coa posición dos dedos e coa combinación de contactos.</p></details>
+<div class="footer">Recreación educativa inspirada na Disintegrated Cracklebox de Rakit e na Kraakdoos de Michel Waisvisz. Non reproduce exactamente o circuíto analóxico.</div></section></main>
+<style id="agm-common-recorder-css">
+#agm-common-recorder{box-sizing:border-box;flex:0 0 100%;grid-column:1/-1;width:100%;max-width:980px;margin:12px auto;padding:10px 12px;border:2px solid #c9dfc1;border-radius:14px;background:#f4faef;color:#304d3c;font:14px/1.35 Arial,sans-serif;touch-action:manipulation;user-select:none;position:relative}
+#agm-common-recorder .agm-rec-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px}
+#agm-common-recorder #agm-rec-clock{font-variant-numeric:tabular-nums;font-weight:bold}
+#agm-common-recorder .agm-rec-buttons{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+#agm-common-recorder button{appearance:none;box-sizing:border-box;min-height:40px;padding:7px 12px;border:1px solid #8eae88;border-radius:10px;background:#fff;color:#304d3c;font:bold 14px/1.2 Arial,sans-serif;cursor:pointer;touch-action:manipulation;white-space:normal;box-shadow:none}
+#agm-common-recorder button:disabled{opacity:.47;cursor:default}
+#agm-common-recorder #agm-rec-start{background:#fce2e1;border-color:#d19a99;color:#803d3a}
+#agm-common-recorder #agm-rec-start[aria-pressed=true]{background:#e8a29e;color:#702d29}
+#agm-common-recorder #agm-rec-mp3{background:#dcefd4}
+#agm-common-recorder audio{width:100%;max-width:450px;margin-top:8px}
+#agm-common-recorder [hidden],.agm-legacy-rec{display:none!important}
+#agm-common-recorder p{font:12px/1.4 Arial,sans-serif;color:#506657;margin:8px 0 0;min-height:17px}
+#agm-common-recorder .agm-legacy-toggle{font:11px/1.3 Arial,sans-serif;min-height:24px;padding:2px 6px;margin-top:5px;border:0;background:transparent;text-decoration:underline;color:#536d58;box-shadow:none}
+</style>
+<script id="agm-common-recorder-script">
+window.AGMInstrumentName="Cracklebox";window.AGMOldRecordingSelectors="#record,#listen,#save";
+(function(){
+'use strict';
+if(window.AGMRecorder)return;
+const contexts=new Map(), limit=300;
+let mode='idle',capture=null,blocks=[],frames=0,rate=44100,peak=0,wavURL='',mp3=null,serial=0,worker=null,ui=null;
+const title=document.title||'Instrumento';
+const name=(window.AGMInstrumentName||title).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-zA-Z0-9]+/g,'-').replace(/^-|-$/g,'')||'instrumento';
+function status(s){if(ui)ui.status.textContent=s;}
+function refresh(){if(!ui)return;const busy=mode==='recording'||mode==='stopping',has=frames>0;ui.start.disabled=busy||mode==='encoding';ui.stop.disabled=mode!=='recording';ui.listen.disabled=busy||!has;ui.mp3.disabled=busy||!has||mode==='encoding';ui.clear.disabled=busy||(!has&&mode!=='encoding');ui.wav.disabled=busy||!has;ui.start.setAttribute('aria-pressed',String(busy));ui.clock.textContent=String(Math.floor(frames/rate/60)).padStart(2,'0')+':'+String(Math.floor(frames/rate)%60).padStart(2,'0');}
+function attach(ctx,entry){if(mode!=='recording'||capture||ctx.state==='closed')return;try{
+ const mix=ctx.createGain(),proc=ctx.createScriptProcessor(4096,2,2),mute=ctx.createGain();mute.gain.value=0;
+ mix.connect(proc);proc.connect(mute);mute.connect(ctx.destination);
+ capture={ctx,entry,mix,proc,mute,connected:new Set()};rate=ctx.sampleRate;
+ for(const source of entry.sources)connectTap(source);
+ proc.onaudioprocess=function(e){if(!capture||capture.proc!==proc||(mode!=='recording'&&mode!=='stopping'))return;
+ const input=e.inputBuffer,l=input.getChannelData(0),r=input.numberOfChannels>1?input.getChannelData(1):l;
+ const n=Math.min(l.length,Math.max(0,Math.floor(limit*rate)-frames));if(n<=0)return;
+ const left=new Int16Array(n),right=new Int16Array(n);for(let i=0;i<n;i++){let a=Math.max(-1,Math.min(1,l[i])),b=Math.max(-1,Math.min(1,r[i]));peak=Math.max(peak,Math.abs(a),Math.abs(b));left[i]=a<0?a*32768:a*32767;right[i]=b<0?b*32768:b*32767;}
+ blocks.push({left,right});frames+=n;refresh();if(mode==='recording'&&frames>=limit*rate)finish('Límite de 5 minutos alcanzado.');};
+ status('Gravando o son do instrumento…');
+ }catch(e){cleanup();mode='idle';status('Non se puido iniciar a gravación neste navegador.');refresh();}}
+function connectTap(source){if(!capture||capture.connected.has(source))return;source.connect(capture.mix);capture.connected.add(source);}
+// Preserves the original connection and return value; taps only live output, never offline rendering.
+function connect(source,ctx){const result=source.connect(ctx.destination);let entry=contexts.get(ctx);if(!entry){entry={sources:new Set()};contexts.set(ctx,entry);}entry.sources.add(source);if(mode==='recording'){if(!capture)attach(ctx,entry);if(capture&&capture.ctx===ctx)connectTap(source);}return result;}
+window.AGMRecorder={connect};
+function cleanup(){if(!capture)return;const c=capture;capture=null;c.proc.onaudioprocess=null;for(const n of c.connected){try{n.disconnect(c.mix);}catch(e){}}for(const n of [c.mix,c.proc,c.mute]){try{n.disconnect();}catch(e){}}}
+function reset(){serial++;if(worker){worker.terminate();worker=null;}if(ui){ui.player.pause();ui.player.removeAttribute('src');ui.player.load();ui.player.hidden=true;ui.listen.textContent='Escoitar';ui.wav.hidden=true;}if(wavURL){URL.revokeObjectURL(wavURL);wavURL='';}blocks=[];frames=0;peak=0;mp3=null;}
+function start(){if(mode==='recording'||mode==='stopping'||mode==='encoding')return;if(frames&&!confirm('Queres substituír a gravación anterior?'))return;reset();mode='recording';status('Preparado: toca o instrumento para comezar.');let live=[...contexts].reverse().find(([c])=>c.state==='running')||[...contexts].reverse().find(([c])=>c.state!=='closed');if(live){attach(...live);if(live[0].state==='suspended')live[0].resume().catch(()=>{});}refresh();}
+function finish(note){if(mode!=='recording'&&mode!=='stopping')return;cleanup();mode=frames?'ready':'idle';if(frames){status(peak<.0001?'Non se detectou son. Podes escoitar ou repetir.':(note||'Gravación lista. Podes escoitala ou descargala.'));}else status('Non se gravou audio. Toca o instrumento e volve probar.');refresh();}
+function stop(){if(mode!=='recording')return;mode='stopping';refresh();const id=serial;setTimeout(()=>{if(serial===id&&mode==='stopping')finish();},capture?Math.ceil(4096/rate*1000)+25:0);}
+function wav(){const buf=new ArrayBuffer(44+frames*4),d=new DataView(buf);const str=(p,s)=>{for(let i=0;i<s.length;i++)d.setUint8(p+i,s.charCodeAt(i));};str(0,'RIFF');d.setUint32(4,36+frames*4,true);str(8,'WAVE');str(12,'fmt ');d.setUint32(16,16,true);d.setUint16(20,1,true);d.setUint16(22,2,true);d.setUint32(24,rate,true);d.setUint32(28,rate*4,true);d.setUint16(32,4,true);d.setUint16(34,16,true);str(36,'data');d.setUint32(40,frames*4,true);let pos=44;for(const b of blocks){for(let i=0;i<b.left.length;i++){d.setInt16(pos,b.left[i],true);d.setInt16(pos+2,b.right[i],true);pos+=4;}}return new Blob([buf],{type:'audio/wav'});}
+function listen(){if(!frames)return;if(!ui.player.paused){ui.player.pause();return;}if(!wavURL){wavURL=URL.createObjectURL(wav());ui.player.src=wavURL;}ui.player.hidden=false;ui.player.play().catch(()=>status('Preme no reprodutor para escoitar.'));}
+function download(blob,ext){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='AGM-'+name+'-'+new Date().toISOString().slice(0,10)+'.'+ext;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);}
+function encode(){if(!frames||mode==='encoding')return;if(mp3){download(mp3,'mp3');return;}mode='encoding';refresh();status('Preparando MP3…');const id=serial;
+const workerSource=`self.onmessage=function(e){try{let last;for(const url of [e.data.localEncoder,'https://cdnjs.cloudflare.com/ajax/libs/lamejs/1.2.1/lame.min.js','https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js','https://cdn.jsdelivr.net/npm/beacon-lamejs@1.2.1-hotfix-2/lame.min.js'].filter(Boolean)){try{importScripts(url);if(typeof lamejs!=='undefined'&&lamejs.Mp3Encoder){new lamejs.Mp3Encoder(2,44100,128);break;}}catch(err){last=err;}}if(typeof lamejs==='undefined'||!lamejs.Mp3Encoder)throw last||Error('encoder');const {blocks,rate}=e.data;let sr=rate;const valid=[8000,11025,12000,16000,22050,24000,32000,44100,48000];if(!valid.includes(sr)){sr=44100;const n=blocks.reduce((a,b)=>a+b.left.length,0),l=new Int16Array(n),r=new Int16Array(n);let p=0;for(const b of blocks){l.set(b.left,p);r.set(b.right,p);p+=b.left.length;}const outN=Math.max(1,Math.round(n*sr/rate)),L=new Int16Array(outN),R=new Int16Array(outN);for(let i=0;i<outN;i++){const j=Math.min(n-1,i*rate/sr),k=Math.floor(j),f=j-k;L[i]=l[k]*(1-f)+l[Math.min(n-1,k+1)]*f;R[i]=r[k]*(1-f)+r[Math.min(n-1,k+1)]*f;}blocks.splice(0,blocks.length,{left:L,right:R});}const enc=new lamejs.Mp3Encoder(2,sr,128),parts=[];let count=0;for(const b of blocks){for(let i=0;i<b.left.length;i+=1152){const data=enc.encodeBuffer(b.left.subarray(i,i+1152),b.right.subarray(i,i+1152));if(data.length)parts.push(new Uint8Array(data));}if(++count%30===0)self.postMessage({progress:Math.round(count/blocks.length*100)});}const end=enc.flush();if(end.length)parts.push(new Uint8Array(end));const blob=new Blob(parts,{type:'audio/mpeg'});if(!blob.size)throw Error('empty');self.postMessage({blob});}catch(e){self.postMessage({error:String(e)});}};`;
+ function fail(){if(serial!==id||mode!=='encoding')return;if(worker){worker.terminate();worker=null;}mode='ready';ui.wav.hidden=false;status('Non foi posible cargar o codificador MP3. Podes descargar o WAV ou volver intentar.');refresh();}
+ try{const u=URL.createObjectURL(new Blob([workerSource],{type:'text/javascript'}));worker=new Worker(u);URL.revokeObjectURL(u);worker.onmessage=e=>{if(serial!==id||mode!=='encoding')return;if(e.data.error){fail();return;}if(e.data.blob){mp3=e.data.blob;worker.terminate();worker=null;mode='ready';refresh();status('MP3 preparado. Se non se descarga, preme de novo.');download(mp3,'mp3');}else if(e.data.progress!==undefined)status('Codificando MP3: '+e.data.progress+' %');};worker.onerror=fail;worker.postMessage({blocks,rate,localEncoder:/^https?:$/.test(location.protocol)?new URL('lame.min.js',location.href).href:null});setTimeout(()=>{if(serial===id&&mode==='encoding')fail();},180000);}catch(e){fail();}}
+function mount(){if(document.getElementById('agm-common-recorder'))return;const section=document.createElement('section');section.id='agm-common-recorder';section.setAttribute('aria-label','Gravación de audio');section.innerHTML='<div class="agm-rec-head"><strong>Gravación de audio</strong><span id="agm-rec-clock" aria-label="Tempo gravado">00:00</span></div><div class="agm-rec-buttons"><button type="button" id="agm-rec-start">Gravar</button><button type="button" id="agm-rec-stop" disabled>Deter</button><button type="button" id="agm-rec-listen" disabled>Escoitar</button><button type="button" id="agm-rec-mp3" disabled>Descargar MP3</button><button type="button" id="agm-rec-clear" disabled>Borrar</button><button type="button" id="agm-rec-wav" hidden disabled>Descargar WAV</button></div><audio id="agm-rec-player" controls hidden preload="none"></audio><p id="agm-rec-status" role="status" aria-live="polite">Grava o son do instrumento (ata 5 minutos).</p>';
+ const legacy=[...document.querySelectorAll(window.AGMOldRecordingSelectors||'[data-agm-never-match]')];for(const el of legacy)el.classList.add('agm-legacy-rec');
+ const first=legacy.find(el=>el.tagName==='BUTTON'), group=first&&first.parentElement;
+ // Put the shared bar adjacent to the existing recording controls, not on the musical surface.
+ if(group&&group!==document.body&&group.parentNode){group.insertAdjacentElement('afterend',section);}else{const main=document.querySelector('main')||document.body;main.appendChild(section);}
+ const $=s=>section.querySelector('#agm-rec-'+s);ui={start:$('start'),stop:$('stop'),listen:$('listen'),mp3:$('mp3'),clear:$('clear'),wav:$('wav'),clock:$('clock'),status:$('status'),player:$('player')};
+ ui.start.onclick=start;ui.stop.onclick=stop;ui.listen.onclick=listen;ui.mp3.onclick=encode;ui.wav.onclick=()=>download(wav(),'wav');ui.clear.onclick=()=>{reset();mode='idle';status('Gravación borrada.');refresh();};ui.player.onplay=()=>{ui.listen.textContent='Pausar';};ui.player.onpause=ui.player.onended=()=>{ui.listen.textContent='Escoitar';};
+ if(legacy.length){const toggle=document.createElement('button');toggle.type='button';toggle.className='agm-legacy-toggle';toggle.textContent='Controis de gravación orixinais';toggle.setAttribute('aria-expanded','false');toggle.onclick=()=>{const show=toggle.getAttribute('aria-expanded')==='false';toggle.setAttribute('aria-expanded',String(show));for(const el of legacy)el.classList.toggle('agm-legacy-rec',!show);};section.appendChild(toggle);}refresh();}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();
+})();
+
+</script>
+<script>
+(()=>{'use strict';
+const $=s=>document.querySelector(s),pads=[...document.querySelectorAll('.pad')],status=$('#status'),counter=$('#count'),vol=$('#volume'),inst=$('#unstable'),led=$('#led');
+// Contact data are continuous positions, not individual note triggers.
+const touchPointers=new Map(),fixed=new Map(),dragMouse=new Map(),keyFixed=new Set();
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+let ac=null,osc1,osc2,osc3,g1,g2,g3,noiseSource,noiseGain,band,highpass,shaper,env,master,limiter,analyser,stream,recorder,parts=[],recordUrl=null,loop=null,raf=0,modN=0,modDrift=0;
+function makeCurve(){const n=1024,a=new Float32Array(n);for(let i=0;i<n;i++){const x=i/(n-1)*2-1;a[i]=Math.tanh(x*5)/Math.tanh(5)}return a}
+function noiseBuffer(){const b=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return b}
+async function audio(){try{if(ac){if(ac.state==='suspended')await ac.resume();return true}const C=window.AudioContext||window.webkitAudioContext;if(!C)throw Error('Web Audio non dispoñible');ac=new C();osc1=ac.createOscillator();osc2=ac.createOscillator();osc3=ac.createOscillator();osc1.type='sawtooth';osc2.type='square';osc3.type='triangle';g1=ac.createGain();g2=ac.createGain();g3=ac.createGain();g1.gain.value=.18;g2.gain.value=.11;g3.gain.value=.09;shaper=ac.createWaveShaper();shaper.curve=makeCurve();shaper.oversample='2x';osc1.connect(g1);osc2.connect(g2);osc3.connect(g3);g1.connect(shaper);g2.connect(shaper);g3.connect(shaper);noiseSource=ac.createBufferSource();noiseSource.buffer=noiseBuffer();noiseSource.loop=true;noiseGain=ac.createGain();noiseGain.gain.value=.17;band=ac.createBiquadFilter();band.type='bandpass';band.frequency.value=1200;band.Q.value=3;highpass=ac.createBiquadFilter();highpass.type='highpass';highpass.frequency.value=180;noiseSource.connect(highpass);highpass.connect(band);band.connect(noiseGain);noiseGain.connect(shaper);env=ac.createGain();env.gain.value=0;master=ac.createGain();master.gain.value=Number(vol.value)/100*.8;limiter=ac.createDynamicsCompressor();limiter.threshold.value=-19;limiter.ratio.value=12;limiter.knee.value=6;limiter.attack.value=.002;limiter.release.value=.13;analyser=ac.createAnalyser();analyser.fftSize=1024;stream=ac.createMediaStreamDestination();shaper.connect(env);env.connect(master);master.connect(limiter);limiter.connect(analyser);window.AGMRecorder.connect(analyser,ac);analyser.connect(stream);osc1.start();osc2.start();osc3.start();noiseSource.start();await ac.resume();$('#record').disabled=!window.MediaRecorder;loop=setInterval(tick,42);draw();return true}catch(e){console.error(e);status.textContent='Audio non dispoñible: abre o HTML en Chrome, Edge ou Firefox';return false}}
+function pos(e,p){const r=p.getBoundingClientRect();return {x:clamp((e.clientX-r.left)/r.width),y:clamp((e.clientY-r.top)/r.height)}}
+function contacts(){const result=new Map(fixed);for(const [id,p] of touchPointers){result.set(p.i,{x:p.x,y:p.y})}for(const [id,p] of dragMouse){result.set(p.i,{x:p.x,y:p.y})}for(const i of keyFixed)if(!result.has(i))result.set(i,{x:.5,y:.5});return result}
+function paint(){const c=contacts();for(let i=0;i<6;i++){const p=pads[i],v=c.get(i);p.classList.toggle('on',!!v);p.setAttribute('aria-pressed',String(!!v));if(v){p.style.setProperty('--x',(v.x*100).toFixed(1)+'%');p.style.setProperty('--y',(v.y*100).toFixed(1)+'%')}}counter.textContent=c.size+' '+(c.size===1?'contacto':'contactos');status.textContent=c.size>=2?'Circuíto activo · desliza os dedos':c.size===1?'Un contacto · conecta outro':'Toca dous contactos para crear son';led.classList.toggle('on',c.size>=2);return c}
+function tick(){
+ if(!ac)return;
+ const c=paint(),a=[...c.entries()].sort((q,r)=>q[0]-r[0]),ct=a.length,t=ac.currentTime,chaos=Number(inst.value)/100;
+ master.gain.setTargetAtTime(Number(vol.value)/100*.8,t,.025);
+ if(ct<2){env.gain.setTargetAtTime(0,t,.018);return}
+ // Cada superficie ten unha influencia diferente, pero todas alimentan un só circuíto.
+ // 1 grave, 2 asubíos, 3 crepitación, 4 interferencias, 5 ruído filtrado, 6 inestabilidade.
+ const weights=[.93,1.08,.82,1.03,1.14,.99];
+ let mask=0,sx=0,sy=0,sw=0,pitch=0,rough=0,whistle=0,buzz=0,crackle=0,radio=0,staticAmt=0,feedback=0,link=0,distance=0;
+ for(let j=0;j<a.length;j++){
+   const [i,p]=a[j],w=weights[i];mask|=1<<i;sw+=w;sx+=p.x*w;sy+=p.y*w;
+   const lateral=2*p.x-1,vertical=1-2*p.y;
+   switch(i){
+    case 0:buzz+=.55+.45*(1-p.y);pitch-=110*(1-p.y)+35*lateral;rough+=.1+p.x*.18;break;
+    case 1:whistle+=.45+.7*p.x;pitch+=260*p.x+70*vertical;break;
+    case 2:crackle+=.35+.7*p.y;rough+=.8*p.y+.4*p.x;pitch+=35*lateral;break;
+    case 3:radio+=.35+.75*(1-p.x);pitch+=95*Math.sin(6.283*p.y);rough+=.25+.3*p.x;break;
+    case 4:staticAmt+=.35+.75*p.x;rough+=.35+.5*p.x;pitch+=60*vertical;break;
+    case 5:feedback+=.4+.7*(1-p.y);pitch+=160*Math.sin(7*p.x+4*p.y);rough+=.2+.65*p.y;break;
+   }
+   for(let k=j+1;k<a.length;k++){
+     const [h,q]=a[k],dist=Math.hypot(p.x-q.x,p.y-q.y);
+     distance+=dist;link+=Math.sin((i+1)*(h+2)*.79+7*p.x-6*q.y+3*q.x*p.y)*.37 + (1-dist)*.30;
+   }
+ }
+ const x=sx/sw,y=sy/sw;
+ const coupled=Math.max(0,link/Math.max(1,ct-1));
+ modDrift=modDrift*.88+(Math.random()*2-1)*.12;
+ const tremor=modDrift*chaos*(13+80*feedback)+Math.sin(t*(.4+chaos*1.6)+mask)*(5+chaos*40);
+ const glide=Math.pow(2, x*2.7 + (1-y)*.9);
+ const bassBias=buzz*66;
+ const base=clamp(38+glide*62+pitch*.85-bassBias+coupled*105+tremor,35,4200);
+ const whistRatio=1.05+whistle*(1.9+1.6*x)+.12*distance;
+ const ringRatio=.32+radio*(.52+1.6*y)+feedback*.19;
+ osc1.frequency.setTargetAtTime(base,t,.012);
+ osc2.frequency.setTargetAtTime(clamp(base*whistRatio,48,11000),t,.015);
+ osc3.frequency.setTargetAtTime(clamp(base*ringRatio,24,7400),t,.018);
+ g1.gain.setTargetAtTime(clamp(.08+.06*buzz+.03*radio,.08,.28),t,.03);
+ g2.gain.setTargetAtTime(clamp(.015+.075*whistle+.02*feedback,.025,.27),t,.03);
+ g3.gain.setTargetAtTime(clamp(.025+.065*radio+.04*feedback,.025,.25),t,.03);
+ const center=clamp(250+5000*x+1700*whistle+2100*staticAmt+800*coupled+Math.abs(tremor)*10,150,9500);
+ band.frequency.setTargetAtTime(center,t,.018);
+ band.Q.setTargetAtTime(clamp(1.0+chaos*6+crackle*2.5+whistle*2,1,16),t,.026);
+ // Estalos de distinta intensidade e cambios discontinuos nun circuíto compartido.
+ modN=modN*.65+(Math.random()*2-1)*.35;
+ const burstChance=.025+chaos*.10+crackle*.17+feedback*.055;
+ const burst=Math.random()<burstChance ? (.10+Math.random()*.32)*(1+.4*crackle) : 0;
+ noiseGain.gain.setTargetAtTime(clamp(.018+.055*rough+.11*staticAmt+.055*radio+chaos*.09+modN*(.03+.09*chaos)+burst,.015,.72),t,.012);
+ const moving=.05*Math.sin(t*(4+crackle*12+radio*5)+mask);
+ const level=clamp(.19+.05*Math.min(ct,4)+.04*chaos+moving,.14,.53);
+ env.gain.setTargetAtTime(level,t,.02);
+}
+function clear(){touchPointers.clear();fixed.clear();dragMouse.clear();keyFixed.clear();paint();if(ac)env.gain.setTargetAtTime(0,ac.currentTime,.015)}
+for(const pad of pads){const i=Number(pad.dataset.i);pad.addEventListener('contextmenu',e=>e.preventDefault());pad.addEventListener('dragstart',e=>e.preventDefault());pad.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;e.preventDefault();audio();const p=pos(e,pad);try{pad.setPointerCapture(e.pointerId)}catch{}if(e.pointerType==='touch'||e.pointerType==='pen'){touchPointers.set(e.pointerId,{i,...p})}else{if(fixed.has(i)){fixed.delete(i);dragMouse.set(e.pointerId,{i,...p})}else{fixed.set(i,p);dragMouse.set(e.pointerId,{i,...p})}}paint()});pad.addEventListener('pointermove',e=>{const p=pos(e,pad);if(touchPointers.has(e.pointerId)){touchPointers.set(e.pointerId,{i,...p});paint()}if(dragMouse.has(e.pointerId)){dragMouse.set(e.pointerId,{i,...p});paint()}});for(const type of ['pointerup','pointercancel','lostpointercapture'])pad.addEventListener(type,e=>{if(touchPointers.has(e.pointerId))touchPointers.delete(e.pointerId);if(dragMouse.has(e.pointerId)){const p=dragMouse.get(e.pointerId);dragMouse.delete(e.pointerId);if(type==='pointerup'&&fixed.has(i))fixed.set(i,{x:p.x,y:p.y})}paint()})}
+document.addEventListener('keydown',e=>{if(e.repeat||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)||e.ctrlKey||e.altKey||e.metaKey)return;if(/^[1-6]$/.test(e.key)){e.preventDefault();audio();const i=+e.key-1;if(keyFixed.has(i))keyFixed.delete(i);else keyFixed.add(i);paint()}else if(e.code==='Space'){e.preventDefault();clear()}});
+$('#stop').addEventListener('click',clear);$('#surprise').addEventListener('click',()=>{audio();clear();const n=2+Math.floor(Math.random()*3);while(fixed.size<n)fixed.set(Math.floor(Math.random()*6),{x:Math.random()*.8+.1,y:Math.random()*.8+.1});paint()});vol.addEventListener('input',()=>{$('#volumeOut').textContent=vol.value+' %';if(ac)master.gain.setTargetAtTime(Number(vol.value)/100*.8,ac.currentTime,.02)});inst.addEventListener('input',()=>{$('#unstableOut').textContent=inst.value+' %'});
+$('#record').addEventListener('click',async()=>{if(!await audio())return;if(recorder&&recorder.state==='recording'){recorder.stop();return}if(!window.MediaRecorder)return;try{const mime=['audio/webm;codecs=opus','audio/webm','audio/mp4'].find(x=>MediaRecorder.isTypeSupported(x));parts=[];recorder=new MediaRecorder(stream.stream,mime?{mimeType:mime}:undefined);recorder.ondataavailable=e=>{if(e.data.size)parts.push(e.data)};recorder.onstop=()=>{if(recordUrl)URL.revokeObjectURL(recordUrl);recordUrl=URL.createObjectURL(new Blob(parts,{type:recorder.mimeType}));$('#record').textContent='Gravar';$('#record').classList.remove('on');$('#listen').disabled=false;$('#save').disabled=false};recorder.start();$('#record').textContent='Deter gravación';$('#record').classList.add('on')}catch(e){status.textContent='Non se puido iniciar a gravación'}});$('#listen').addEventListener('click',()=>{if(recordUrl)new Audio(recordUrl).play()});$('#save').addEventListener('click',()=>{if(!recordUrl)return;const a=document.createElement('a');a.href=recordUrl;a.download='cracklebox-aguia-musical.'+((recorder?.mimeType||'').includes('mp4')?'m4a':'webm');a.click()});window.addEventListener('blur',clear);document.addEventListener('visibilitychange',()=>{if(document.hidden)clear()});
+const c=$('#scope'),g=c.getContext('2d'),samples=new Uint8Array(1024);function draw(){if(raf)return;const f=()=>{raf=0;const w=c.clientWidth,h=c.clientHeight,dpr=Math.min(devicePixelRatio||1,2);if(c.width!==Math.round(w*dpr)||c.height!==Math.round(h*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr)}g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);g.fillStyle='#fafdf7';g.fillRect(0,0,w,h);g.beginPath();g.strokeStyle='#7fa78c';g.lineWidth=2.5;if(ac){analyser.getByteTimeDomainData(samples);for(let i=0;i<samples.length;i++){const x=i/(samples.length-1)*w,y=samples[i]/255*h;if(i===0)g.moveTo(x,y);else g.lineTo(x,y)}}else{g.moveTo(0,h/2);g.lineTo(w,h/2)}g.stroke();raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}paint();
+})();
+</script><script id="agm-touch-protection-script-v1">
+(function(){
+  'use strict';
+  if(window.__agmTouchProtectionV1) return;
+  window.__agmTouchProtectionV1=true;
+  function editable(el){return !!(el && el.closest && el.closest('textarea, input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=button]):not([type=submit]), [contenteditable]:not([contenteditable=false])'));}
+  function block(e){if(!editable(e.target)) e.preventDefault();}
+  for(const type of ['contextmenu','selectstart','dragstart']) document.addEventListener(type,block,{capture:true,passive:false});
+})();
+</script>
+</body></html>
